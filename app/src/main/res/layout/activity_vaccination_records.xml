@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7FAF7"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Vaccination Records"
+            android:textColor="#287451"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Keep track of your pet's vaccination history"
+            android:textColor="#52645A"
+            android:textSize="15sp"
+            android:gravity="center"
+            android:layout_marginBottom="25dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select Pet"
+            android:textColor="#263A30"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <Spinner
+            android:id="@+id/spVaccinationPet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Vaccine Name"
+            android:textColor="#263A30"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/etVaccineName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="e.g. Rabies Vaccine"
+            android:inputType="textCapSentences"
+            android:layout_marginBottom="15dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Vaccination Date"
+            android:textColor="#263A30"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/etVaccinationDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Select vaccination date"
+            android:focusable="false"
+            android:clickable="true"
+            android:layout_marginBottom="15dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Next Vaccination Date"
+            android:textColor="#263A30"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/etNextVaccinationDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Select next vaccination date"
+            android:focusable="false"
+            android:clickable="true"
+            android:layout_marginBottom="15dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Vet / Doctor Name"
+            android:textColor="#263A30"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/etVaccinationVetName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter vet name"
+            android:inputType="textPersonName"
+            android:layout_marginBottom="25dp" />
+
+        <Button
+            android:id="@+id/btnSaveVaccination"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save Vaccination Record"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#287451" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Vaccination History"
+            android:textColor="#287451"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="15dp" />
+
+        <TextView
+            android:id="@+id/tvNoVaccinations"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No vaccination records available."
+            android:textColor="#52645A"
+            android:gravity="center"
+            android:padding="16dp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/vaccinationContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+    </LinearLayout>
+
+</ScrollView>

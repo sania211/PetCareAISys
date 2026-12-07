@@ -1,0 +1,18 @@
+
+<resources>
+    <string name="app_name">PetCareAISys</string>
+
+    <string-array name="pet_types">
+        <item>Select Pet Type</item>
+        <item>Dog</item>
+        <item>Cat</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="pet_genders">
+        <item>Select Gender</item>
+        <item>Male</item>
+        <item>Female</item>
+    </string-array>
+
+</resources>
