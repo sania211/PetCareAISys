@@ -3,9 +3,12 @@ package com.example.petcareaisys
 
 import android.app.DatePickerDialog
 import android.graphics.Color
+import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.view.Gravity
 import android.view.View
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
@@ -18,6 +21,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import java.util.Calendar
+import java.util.Locale
 
 class MedicalRecordsActivity : AppCompatActivity() {
 
@@ -36,6 +40,16 @@ class MedicalRecordsActivity : AppCompatActivity() {
 
     private val petIds = mutableListOf<String>()
     private val petNames = mutableListOf<String>()
+
+    private val brown = Color.rgb(73, 53, 42)
+    private val mutedBrown = Color.rgb(128, 99, 79)
+    private val cream = Color.rgb(248, 240, 229)
+    private val softSage = Color.rgb(232, 239, 229)
+    private val softPink = Color.rgb(245, 226, 225)
+    private val borderBrown = Color.rgb(220, 199, 177)
+
+    private var historyRequestNumber = 0
+    private var petsRequestNumber = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -59,33 +73,34 @@ class MedicalRecordsActivity : AppCompatActivity() {
         }
 
         spMedicalPet.onItemSelectedListener =
-            object : android.widget.AdapterView.OnItemSelectedListener {
+            object : AdapterView.OnItemSelectedListener {
 
                 override fun onItemSelected(
-                    parent: android.widget.AdapterView<*>?,
+                    parent: AdapterView<*>?,
                     view: View?,
                     position: Int,
                     id: Long
                 ) {
-                    if (petIds.isNotEmpty() && position < petIds.size) {
+                    if (position in petIds.indices) {
                         loadMedicalHistory(petIds[position])
                     }
                 }
 
-                override fun onNothingSelected(
-                    parent: android.widget.AdapterView<*>?
-                ) {}
+                override fun onNothingSelected(parent: AdapterView<*>?) {}
             }
 
         btnSaveMedicalRecord.setOnClickListener {
             saveMedicalRecord()
         }
+    }
 
+    // Reload pets every time this screen becomes active.
+    override fun onResume() {
+        super.onResume()
         loadPets()
     }
 
     private fun loadPets() {
-
         val currentUser = auth.currentUser
 
         if (currentUser == null) {
@@ -94,24 +109,46 @@ class MedicalRecordsActivity : AppCompatActivity() {
             return
         }
 
+        val requestNumber = ++petsRequestNumber
+
+        btnSaveMedicalRecord.isEnabled = false
+
         db.collection("users")
             .document(currentUser.uid)
             .collection("pets")
             .get()
             .addOnSuccessListener { documents ->
 
+                if (requestNumber != petsRequestNumber || isFinishing || isDestroyed) {
+                    return@addOnSuccessListener
+                }
+
                 petIds.clear()
                 petNames.clear()
 
                 for (document in documents) {
                     petIds.add(document.id)
-                    petNames.add(document.getString("petName") ?: "Unknown Pet")
+                    petNames.add(
+                        document.getString("petName") ?: "Unknown Pet"
+                    )
                 }
 
                 if (petNames.isEmpty()) {
+                    historyRequestNumber++
+
                     petNames.add("No pets available")
+
                     btnSaveMedicalRecord.isEnabled = false
-                    tvNoMedicalRecords.text = "Please add a pet first."
+
+                    medicalRecordsContainer.removeAllViews()
+
+                    tvNoMedicalRecords.text =
+                        "No pets found yet.\nAdd your lovely pet first to start a health journal."
+
+                    tvNoMedicalRecords.visibility = View.VISIBLE
+                } else {
+                    btnSaveMedicalRecord.isEnabled = true
+                    tvNoMedicalRecords.text = "Loading health history..."
                     tvNoMedicalRecords.visibility = View.VISIBLE
                 }
 
@@ -126,8 +163,27 @@ class MedicalRecordsActivity : AppCompatActivity() {
                 )
 
                 spMedicalPet.adapter = adapter
+
+                // Explicitly load the first pet's history.
+                // Do not depend only on Spinner's selection callback.
+                if (petIds.isNotEmpty()) {
+                    spMedicalPet.setSelection(0)
+                    loadMedicalHistory(petIds[0])
+                }
             }
             .addOnFailureListener { exception ->
+
+                if (requestNumber != petsRequestNumber || isFinishing || isDestroyed) {
+                    return@addOnFailureListener
+                }
+
+                btnSaveMedicalRecord.isEnabled = false
+
+                tvNoMedicalRecords.text =
+                    "Could not load your pets. Please check your internet connection."
+
+                tvNoMedicalRecords.visibility = View.VISIBLE
+
                 Toast.makeText(
                     this,
                     "Failed to load pets: ${exception.message}",
@@ -137,15 +193,14 @@ class MedicalRecordsActivity : AppCompatActivity() {
     }
 
     private fun showDatePicker() {
-
         val calendar = Calendar.getInstance()
 
-        DatePickerDialog(
+        val datePicker = DatePickerDialog(
             this,
             { _, year, month, day ->
 
                 val selectedDate = String.format(
-                    java.util.Locale.US,
+                    Locale.US,
                     "%04d-%02d-%02d",
                     year,
                     month + 1,
@@ -157,11 +212,13 @@ class MedicalRecordsActivity : AppCompatActivity() {
             calendar.get(Calendar.YEAR),
             calendar.get(Calendar.MONTH),
             calendar.get(Calendar.DAY_OF_MONTH)
-        ).show()
+        )
+
+        datePicker.datePicker.maxDate = System.currentTimeMillis()
+        datePicker.show()
     }
 
     private fun saveMedicalRecord() {
-
         val currentUser = auth.currentUser
 
         if (currentUser == null) {
@@ -184,6 +241,7 @@ class MedicalRecordsActivity : AppCompatActivity() {
 
         if (vetName.isEmpty()) {
             etVetName.error = "Enter doctor name"
+            etVetName.requestFocus()
             return
         }
 
@@ -194,16 +252,19 @@ class MedicalRecordsActivity : AppCompatActivity() {
 
         if (visitReason.isEmpty()) {
             etVisitReason.error = "Enter visit reason"
+            etVisitReason.requestFocus()
             return
         }
 
         if (diagnosis.isEmpty()) {
             etDiagnosis.error = "Enter diagnosis"
+            etDiagnosis.requestFocus()
             return
         }
 
         if (treatment.isEmpty()) {
             etTreatment.error = "Enter treatment details"
+            etTreatment.requestFocus()
             return
         }
 
@@ -219,6 +280,7 @@ class MedicalRecordsActivity : AppCompatActivity() {
         )
 
         btnSaveMedicalRecord.isEnabled = false
+        btnSaveMedicalRecord.text = "Saving..."
 
         db.collection("users")
             .document(currentUser.uid)
@@ -240,12 +302,16 @@ class MedicalRecordsActivity : AppCompatActivity() {
                 etDiagnosis.text.clear()
                 etTreatment.text.clear()
 
-                loadMedicalHistory(selectedPetId)
                 btnSaveMedicalRecord.isEnabled = true
+                btnSaveMedicalRecord.text = "Save Medical Record"
+
+                // Refresh the saved pet's history immediately.
+                loadMedicalHistory(selectedPetId)
             }
             .addOnFailureListener { exception ->
 
                 btnSaveMedicalRecord.isEnabled = true
+                btnSaveMedicalRecord.text = "Save Medical Record"
 
                 Toast.makeText(
                     this,
@@ -256,10 +322,14 @@ class MedicalRecordsActivity : AppCompatActivity() {
     }
 
     private fun loadMedicalHistory(petId: String) {
-
         val currentUser = auth.currentUser ?: return
 
+        val requestNumber = ++historyRequestNumber
+
         medicalRecordsContainer.removeAllViews()
+
+        tvNoMedicalRecords.text = "Loading health history..."
+        tvNoMedicalRecords.visibility = View.VISIBLE
 
         db.collection("users")
             .document(currentUser.uid)
@@ -269,60 +339,240 @@ class MedicalRecordsActivity : AppCompatActivity() {
             .get()
             .addOnSuccessListener { documents ->
 
+                // Ignore old requests if another pet was selected.
+                if (requestNumber != historyRequestNumber ||
+                    isFinishing || isDestroyed
+                ) {
+                    return@addOnSuccessListener
+                }
+
                 medicalRecordsContainer.removeAllViews()
 
                 if (documents.isEmpty) {
+                    tvNoMedicalRecords.text =
+                        "No medical visits yet.\nYour pet's health journey will appear here!"
+
                     tvNoMedicalRecords.visibility = View.VISIBLE
                     return@addOnSuccessListener
                 }
 
                 tvNoMedicalRecords.visibility = View.GONE
 
-                for (document in documents) {
+                // Newest visit first.
+                val sortedDocuments = documents.documents.sortedByDescending {
+                    it.getString("visitDate") ?: ""
+                }
 
-                    val vetName = document.getString("vetName") ?: ""
-                    val visitDate = document.getString("visitDate") ?: ""
-                    val visitReason = document.getString("visitReason") ?: ""
-                    val diagnosis = document.getString("diagnosis") ?: ""
-                    val treatment = document.getString("treatment") ?: ""
+                for (document in sortedDocuments) {
+                    val vetName =
+                        document.getString("vetName") ?: "Not provided"
 
-                    val recordCard = TextView(this).apply {
+                    val visitDate =
+                        document.getString("visitDate") ?: "Not provided"
 
-                        text = "Medical Visit\n\n" +
-                                "Doctor: $vetName\n" +
-                                "Date: $visitDate\n" +
-                                "Reason: $visitReason\n" +
-                                "Diagnosis: $diagnosis\n" +
-                                "Treatment: $treatment"
+                    val visitReason =
+                        document.getString("visitReason") ?: "Not provided"
 
-                        textSize = 15f
-                        setTextColor(Color.rgb(38, 58, 48))
-                        setPadding(22, 22, 22, 22)
+                    val diagnosis =
+                        document.getString("diagnosis") ?: "Not provided"
 
-                        background = GradientDrawable().apply {
-                            setColor(Color.WHITE)
-                            cornerRadius = 20f
-                            setStroke(2, Color.rgb(40, 116, 81))
-                        }
+                    val treatment =
+                        document.getString("treatment") ?: "Not provided"
 
-                        val params = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        )
-
-                        params.setMargins(0, 0, 0, 18)
-                        layoutParams = params
-                    }
-
-                    medicalRecordsContainer.addView(recordCard)
+                    addMedicalRecordCard(
+                        vetName,
+                        visitDate,
+                        visitReason,
+                        diagnosis,
+                        treatment
+                    )
                 }
             }
             .addOnFailureListener { exception ->
+
+                if (requestNumber != historyRequestNumber ||
+                    isFinishing || isDestroyed
+                ) {
+                    return@addOnFailureListener
+                }
+
+                medicalRecordsContainer.removeAllViews()
+
+                tvNoMedicalRecords.text =
+                    "Unable to load history. Please check your connection."
+
+                tvNoMedicalRecords.visibility = View.VISIBLE
+
                 Toast.makeText(
                     this,
                     "Failed to load history: ${exception.message}",
                     Toast.LENGTH_LONG
                 ).show()
             }
+    }
+
+    private fun addMedicalRecordCard(
+        vetName: String,
+        visitDate: String,
+        visitReason: String,
+        diagnosis: String,
+        treatment: String
+    ) {
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(18), dp(18), dp(18), dp(18))
+            background = roundedBackground(cream, borderBrown, 22)
+        }
+
+        val cardParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply {
+            bottomMargin = dp(16)
+        }
+
+        val topRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+
+        val iconCircle = TextView(this).apply {
+            text = "✚"
+            textSize = 23f
+            gravity = Gravity.CENTER
+            setTextColor(brown)
+            background = roundedBackground(softSage, softSage, 50)
+        }
+
+        topRow.addView(
+            iconCircle,
+            LinearLayout.LayoutParams(dp(48), dp(48))
+        )
+
+        val titleColumn = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12), 0, 0, 0)
+        }
+
+        val title = TextView(this).apply {
+            text = "Vet Visit"
+            textSize = 18f
+            setTextColor(brown)
+            setTypeface(null, Typeface.BOLD)
+        }
+
+        val date = TextView(this).apply {
+            text = "📅  $visitDate"
+            textSize = 13f
+            setTextColor(mutedBrown)
+            setPadding(0, dp(4), 0, 0)
+        }
+
+        titleColumn.addView(title)
+        titleColumn.addView(date)
+
+        topRow.addView(
+            titleColumn,
+            LinearLayout.LayoutParams(
+                0,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                1f
+            )
+        )
+
+        val badge = TextView(this).apply {
+            text = "SAVED"
+            textSize = 10f
+            setTextColor(Color.rgb(65, 105, 76))
+            setTypeface(null, Typeface.BOLD)
+            setPadding(dp(10), dp(6), dp(10), dp(6))
+            background = roundedBackground(softSage, softSage, 30)
+        }
+
+        topRow.addView(badge)
+        card.addView(topRow)
+
+        addCardDivider(card)
+
+        addDetail(card, "Doctor", vetName)
+        addDetail(card, "Visit reason", visitReason, softPink)
+        addDetail(card, "Diagnosis", diagnosis)
+        addDetail(card, "Treatment / Medicines", treatment, softSage)
+
+        medicalRecordsContainer.addView(card, cardParams)
+    }
+
+    private fun addDetail(
+        parent: LinearLayout,
+        heading: String,
+        value: String,
+        accent: Int = Color.TRANSPARENT
+    ) {
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12), dp(10), dp(12), dp(10))
+
+            if (accent != Color.TRANSPARENT) {
+                background = roundedBackground(accent, accent, 14)
+            }
+        }
+
+        val headingView = TextView(this).apply {
+            text = heading
+            textSize = 13f
+            setTextColor(mutedBrown)
+            setTypeface(null, Typeface.BOLD)
+        }
+
+        val valueView = TextView(this).apply {
+            text = value
+            textSize = 15f
+            setTextColor(brown)
+            setPadding(0, dp(4), 0, 0)
+        }
+
+        container.addView(headingView)
+        container.addView(valueView)
+
+        val params = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply {
+            bottomMargin = dp(8)
+        }
+
+        parent.addView(container, params)
+    }
+
+    private fun addCardDivider(parent: LinearLayout) {
+        val divider = View(this).apply {
+            setBackgroundColor(borderBrown)
+        }
+
+        val params = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            dp(1)
+        ).apply {
+            topMargin = dp(14)
+            bottomMargin = dp(12)
+        }
+
+        parent.addView(divider, params)
+    }
+
+    private fun roundedBackground(
+        fillColor: Int,
+        strokeColor: Int,
+        radius: Int
+    ): GradientDrawable {
+        return GradientDrawable().apply {
+            setColor(fillColor)
+            cornerRadius = dp(radius).toFloat()
+            setStroke(dp(1), strokeColor)
+        }
+    }
+
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
     }
 }

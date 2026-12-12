@@ -2,150 +2,238 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7FAF7"
+    android:background="#EADBC8"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="20dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
             android:text="Daily Pet Care"
-            android:textColor="#287451"
+            android:textColor="#49352A"
             android:textSize="28sp"
-            android:textStyle="bold"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:layout_marginBottom="20dp"
             android:gravity="center"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="10dp" />
+            android:text="Make every day a little healthier for your pet"
+            android:textColor="#806A59"
+            android:textSize="14sp" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_daily_image"
+            android:clipToOutline="true"
+            android:contentDescription="Cat receiving daily care"
+            android:scaleType="centerCrop"
+            android:src="@drawable/catcare" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_daily_banner"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="A Happy Pet Starts With Daily Care 🐾"
+                android:textColor="#FFF8EF"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:text="Plan feeding, water, walks, grooming and medicines in one place."
+                android:textColor="#F3E5D6"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_daily_card"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:text="Create Care Schedule"
+                android:textColor="#49352A"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Select Pet"
+                android:textColor="#604A3A"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spCarePet"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="7dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_daily_input"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Care Activity Type"
+                android:textColor="#604A3A"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spCareType"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="7dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_daily_input"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Activity Details"
+                android:textColor="#604A3A"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etCareTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_daily_input"
+                android:gravity="top"
+                android:hint="e.g. Give breakfast or morning walk"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minHeight="85dp"
+                android:minLines="2"
+                android:padding="14dp"
+                android:textColor="#49352A"
+                android:textColorHint="#A28E7D" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Activity Time"
+                android:textColor="#604A3A"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etCareTime"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="7dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_daily_input"
+                android:clickable="true"
+                android:focusable="false"
+                android:hint="Select activity time"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="#49352A"
+                android:textColorHint="#A28E7D" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Additional Notes (Optional)"
+                android:textColor="#604A3A"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etCareNotes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/bg_daily_input"
+                android:gravity="top"
+                android:hint="Enter any additional details"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minHeight="80dp"
+                android:minLines="2"
+                android:padding="14dp"
+                android:textColor="#49352A"
+                android:textColorHint="#A28E7D" />
+
+            <Button
+                android:id="@+id/btnSaveCare"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:background="@drawable/bg_daily_button"
+                android:text="Save Care Schedule"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Manage your pet's daily care activities"
-            android:textColor="#52645A"
-            android:textSize="15sp"
-            android:gravity="center"
-            android:layout_marginBottom="25dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Select Pet"
-            android:textColor="#263A30"
-            android:textStyle="bold"
-            android:textSize="16sp" />
-
-        <Spinner
-            android:id="@+id/spCarePet"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="18dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Care Activity Type"
-            android:textColor="#263A30"
-            android:textStyle="bold"
-            android:textSize="16sp" />
-
-        <Spinner
-            android:id="@+id/spCareType"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="18dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Activity Details"
-            android:textColor="#263A30"
-            android:textStyle="bold"
-            android:textSize="16sp" />
-
-        <EditText
-            android:id="@+id/etCareTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="e.g. Give breakfast or morning walk"
-            android:inputType="textCapSentences|textMultiLine"
-            android:minLines="2"
-            android:gravity="top"
-            android:layout_marginBottom="15dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Activity Time"
-            android:textColor="#263A30"
-            android:textStyle="bold"
-            android:textSize="16sp" />
-
-        <EditText
-            android:id="@+id/etCareTime"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Select activity time"
-            android:focusable="false"
-            android:clickable="true"
-            android:layout_marginBottom="15dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Additional Notes (Optional)"
-            android:textColor="#263A30"
-            android:textStyle="bold"
-            android:textSize="16sp" />
-
-        <EditText
-            android:id="@+id/etCareNotes"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter any additional details"
-            android:inputType="textCapSentences|textMultiLine"
-            android:minLines="2"
-            android:gravity="top"
-            android:layout_marginBottom="25dp" />
-
-        <Button
-            android:id="@+id/btnSaveCare"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Save Care Schedule"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#287451" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Daily Care History"
-            android:textColor="#287451"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="7dp"
+            android:text="Daily Care History 🐾"
+            android:textColor="#49352A"
             android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginTop="30dp"
-            android:layout_marginBottom="15dp" />
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvNoCare"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="No care activities available."
-            android:textColor="#52645A"
+            android:background="@drawable/bg_daily_card"
             android:gravity="center"
-            android:padding="16dp"
+            android:padding="20dp"
+            android:text="No care activities available yet."
+            android:textColor="#806A59"
+            android:textSize="14sp"
             android:visibility="gone" />
 
         <LinearLayout
             android:id="@+id/careContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:orientation="vertical" />
 
-    </LinearLayout>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="15dp" />
 
+    </LinearLayout>
 </ScrollView>

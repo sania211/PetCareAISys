@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EADBC8"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- TOP SPACING -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="22dp" />
+
+        <!-- PET IMAGE -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:src="@drawable/feedcat"
+            android:scaleType="centerCrop"
+            android:background="@drawable/bg_feeding_image"
+            android:clipToOutline="true"
+            android:contentDescription="Pet feeding" />
+
+        <!-- BROWN STRIP WITH FEEDING QUOTE -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_feeding_banner"
+            android:gravity="center"
+            android:padding="17dp"
+            android:text="Good food, happy tummy, healthy paws! 🐾"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <!-- PAGE TITLE -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="Feeding Schedule"
+            android:textColor="#49352A"
+            android:textSize="27sp"
+            android:textStyle="bold" />
+
+        <!-- ADD MEAL FORM -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_feeding_card"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ADD A MEAL"
+                android:textColor="#49352A"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="20dp"
+                android:text="Enter your pet's meal details."
+                android:textColor="#806B5B"
+                android:textSize="13sp" />
+
+            <!-- PET NAME -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🐾 Pet Name"
+                android:textColor="#49352A"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etFeedingPetName"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_feeding_input"
+                android:hint="Enter pet name"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="#49352A"
+                android:textColorHint="#A28D7B"
+                android:textSize="14sp"
+                android:singleLine="true" />
+
+            <!-- MEAL NAME -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🍽️ Meal Name"
+                android:textColor="#49352A"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etMealName"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_feeding_input"
+                android:hint="Breakfast, Lunch, Dinner"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="#49352A"
+                android:textColorHint="#A28D7B"
+                android:textSize="14sp"
+                android:singleLine="true" />
+
+            <!-- FOOD NAME -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🥣 Food Name"
+                android:textColor="#49352A"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etFoodName"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_feeding_input"
+                android:hint="e.g. Chicken, Dry Food"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="#49352A"
+                android:textColorHint="#A28D7B"
+                android:textSize="14sp"
+                android:singleLine="true" />
+
+            <!-- FOOD QUANTITY -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚖️ Food Quantity"
+                android:textColor="#49352A"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etFoodQuantity"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="18dp"
+                android:background="@drawable/bg_feeding_input"
+                android:hint="e.g. 1 cup, 200 grams"
+                android:inputType="text"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="#49352A"
+                android:textColorHint="#A28D7B"
+                android:textSize="14sp"
+                android:singleLine="true" />
+
+            <!-- FEEDING TIME -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🕒 Feeding Time"
+                android:textColor="#49352A"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnSelectMealTime"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/bg_feeding_time_button"
+                android:backgroundTint="@null"
+                android:text="Select Meal Time"
+                android:textAllCaps="false"
+                android:textColor="#49352A"
+                android:textSize="15sp" />
+
+            <!-- SAVE BUTTON -->
+            <Button
+                android:id="@+id/btnSaveMeal"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:background="@drawable/bg_feeding_button"
+                android:backgroundTint="@null"
+                android:text="Save Feeding Schedule"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- SAVED SCHEDULES -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="MY FEEDING SCHEDULES"
+            android:textColor="#49352A"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvFeedingEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_feeding_empty"
+            android:gravity="center"
+            android:padding="22dp"
+            android:text="No feeding schedules yet. Add your first meal!"
+            android:textColor="#806B5B"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:id="@+id/feedingListContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="20dp" />
+
+    </LinearLayout>
+
+</ScrollView>

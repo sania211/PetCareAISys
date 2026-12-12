@@ -1,66 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:name=".PetCareApplication"
         android:allowBackup="true"
-        android:dataExtractionRules="@xml/data_extraction_rules"
-        android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="PetCare AI"
         android:supportsRtl="true"
         android:theme="@style/Theme.PetCareAISys">
 
-        <activity
-            android:name=".ChatbotActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".AIBreedActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".DailyCareActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".VaccinationRecordsActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".MedicalRecordsActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".MyPetsActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".AddPetActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".DashboardActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".SignupActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
+        <!-- Login -->
         <activity
             android:name=".LoginActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:exported="true">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -68,6 +24,92 @@
             </intent-filter>
 
         </activity>
+
+        <!-- Dashboard -->
+        <activity
+            android:name=".DashboardActivity"
+            android:exported="false" />
+
+        <!-- Pet Management -->
+        <activity
+            android:name=".AddPetActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MyPetsActivity"
+            android:exported="false" />
+
+        <!-- Medical Records -->
+        <activity
+            android:name=".MedicalRecordsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".VaccinationRecordsActivity"
+            android:exported="false" />
+
+        <!-- Daily Care -->
+        <activity
+            android:name=".DailyCareActivity"
+            android:exported="false" />
+
+        <!-- AI Features -->
+        <activity
+            android:name=".AIBreedActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ChatbotActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PetEmotionActivity"
+            android:exported="false" />
+
+        <!-- Reminders and Appointments -->
+        <activity
+            android:name=".MedicineReminderActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".VetAppointmentActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".FeedingScheduleActivity"
+            android:exported="false" />
+
+        <!-- Pet Tools -->
+        <activity
+            android:name=".PetExpenseActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PetGrowthActivity"
+            android:exported="false" />
+
+        <!-- PawSpin -->
+        <activity
+            android:name=".PawSpinActivity"
+            android:exported="false" />
+
+        <!-- Pet Personality Quiz -->
+        <activity
+            android:name=".PetPersonalityQuizActivity"
+            android:exported="false" />
+
+        <!-- Notification Receivers -->
+        <receiver
+            android:name=".MedicineReminderReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".VetAppointmentReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".FeedingReminderReceiver"
+            android:exported="false" />
 
     </application>
 

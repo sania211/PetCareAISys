@@ -2,118 +2,400 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7FAF7"
-    android:fillViewport="true">
+    android:background="#EADBC8"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:scrollbars="none">
 
     <LinearLayout
-        android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:background="#F7FAF7"
-        android:padding="24dp">
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="40dp"
+        android:paddingBottom="28dp">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <!-- CENTERED BRAND HEADER -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="🐾 PetCare AI"
-            android:textColor="#287451"
-            android:textSize="30sp"
-            android:textStyle="bold"
-            android:layout_marginTop="50dp" />
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginBottom="22dp">
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="YOUR LITTLE PET COMPANION"
+                android:textColor="#8B6246"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.18"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PetCare AI"
+                android:textColor="#49352A"
+                android:textSize="34sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.01"
+                android:layout_marginTop="5dp"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="A little care. A lot of love."
+                android:textColor="#806B5A"
+                android:textSize="13sp"
+                android:layout_marginTop="5dp"
+                android:gravity="center" />
+
+            <View
+                android:layout_width="42dp"
+                android:layout_height="3dp"
+                android:background="#B58B63"
+                android:layout_marginTop="13dp" />
+        </LinearLayout>
+
+        <!-- HERO CARD WITH DOG IMAGE -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="18dp"
+            android:background="@drawable/bg_dashboard_hero">
+
+            <!-- HERO TEXT -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="WELCOME, PET PARENT"
+                    android:textColor="#EEDCCB"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Every paw deserves the best care."
+                    android:textColor="#FFF8EF"
+                    android:textSize="21sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="10dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Keep your furry friend healthy, happy and loved."
+                    android:textColor="#F0DFCF"
+                    android:textSize="12sp"
+                    android:lineSpacingExtra="3dp"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CARE  •  LOVE  •  PROTECT"
+                    android:textColor="#F4D3AE"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08"
+                    android:layout_marginTop="12dp" />
+            </LinearLayout>
+
+            <!-- DOG IMAGE -->
+            <ImageView
+                android:id="@+id/ivDashboardDog"
+                android:layout_width="100dp"
+                android:layout_height="105dp"
+                android:src="@drawable/dogpic"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:contentDescription="Cute dog illustration"
+                android:layout_marginStart="4dp" />
+
+        </LinearLayout>
+
+        <!-- PET MANAGEMENT -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Welcome to your PetCare Dashboard!"
-            android:textColor="#263A30"
+            android:text="Pet Management"
+            android:textColor="#49352A"
             android:textSize="21sp"
             android:textStyle="bold"
-            android:gravity="center"
-            android:layout_marginTop="35dp" />
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="12dp" />
 
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:useDefaultMargins="true">
+
+            <Button
+                android:id="@+id/btnAddPet"
+                android:layout_width="0dp"
+                android:layout_height="104dp"
+                android:layout_columnWeight="1"
+                android:text="🐾&#10;Add Pet"
+                style="@style/DashboardFeatureButton" />
+
+            <Button
+                android:id="@+id/btnMyPets"
+                android:layout_width="0dp"
+                android:layout_height="104dp"
+                android:layout_columnWeight="1"
+                android:text="🐶&#10;My Pets"
+                style="@style/DashboardFeatureButton" />
+        </GridLayout>
+
+        <!-- HEALTH & WELLNESS -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Manage your pets, track their health and explore smart AI assistance."
-            android:textColor="#52645A"
-            android:textSize="16sp"
-            android:gravity="center"
-            android:layout_marginTop="14dp" />
+            android:text="Health &amp; Wellness"
+            android:textColor="#49352A"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="12dp" />
 
-        <Button
-            android:id="@+id/btnAddPet"
+        <GridLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Add Pet"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#287451"
-            android:layout_marginTop="35dp" />
+            android:columnCount="2"
+            android:useDefaultMargins="true">
 
-        <Button
-            android:id="@+id/btnMyPets"
+            <Button
+                android:id="@+id/btnMedicalRecords"
+                android:layout_width="0dp"
+                android:layout_height="104dp"
+                android:layout_columnWeight="1"
+                android:text="📋&#10;Medical Records"
+                style="@style/DashboardFeatureButton" />
+
+            <Button
+                android:id="@+id/btnVaccinationRecords"
+                android:layout_width="0dp"
+                android:layout_height="104dp"
+                android:layout_columnWeight="1"
+                android:text="💉&#10;Vaccination Records"
+                style="@style/DashboardFeatureButton" />
+        </GridLayout>
+
+        <!-- DAILY CARE -->
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="My Pets"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#287451"
-            android:layout_marginTop="15dp" />
+            android:text="Daily Care"
+            android:textColor="#49352A"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="12dp" />
 
-        <Button
-            android:id="@+id/btnMedicalRecords"
+        <GridLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Medical Records"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#287451"
-            android:layout_marginTop="15dp" />
+            android:columnCount="2"
+            android:useDefaultMargins="true">
 
-        <Button
-            android:id="@+id/btnVaccinationRecords"
+            <Button
+                android:id="@+id/btnDailyCare"
+                android:layout_width="0dp"
+                android:layout_height="104dp"
+                android:layout_columnWeight="1"
+                android:text="🌼&#10;Daily Care"
+                style="@style/DashboardFeatureButton" />
+
+            <Button
+                android:id="@+id/btnFeedingSchedule"
+                android:layout_width="0dp"
+                android:layout_height="104dp"
+                android:layout_columnWeight="1"
+                android:text="🥣&#10;Feeding Schedule"
+                style="@style/DashboardFeatureButton" />
+        </GridLayout>
+
+        <!-- REMINDERS & APPOINTMENTS -->
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Vaccination Records"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#287451"
-            android:layout_marginTop="15dp" />
+            android:text="Reminders &amp; Appointments"
+            android:textColor="#49352A"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="12dp" />
 
-        <Button
-            android:id="@+id/btnDailyCare"
+        <GridLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Daily Care Schedule"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#287451"
-            android:layout_marginTop="15dp" />
+            android:columnCount="2"
+            android:useDefaultMargins="true">
 
-        <Button
-            android:id="@+id/btnAIBreed"
+            <Button
+                android:id="@+id/btnMedicineReminder"
+                android:layout_width="0dp"
+                android:layout_height="104dp"
+                android:layout_columnWeight="1"
+                android:text="💊&#10;Medicine Reminder"
+                style="@style/DashboardFeatureButton" />
+
+            <Button
+                android:id="@+id/btnVetAppointment"
+                android:layout_width="0dp"
+                android:layout_height="104dp"
+                android:layout_columnWeight="1"
+                android:text="🩺&#10;Vet Appointment"
+                style="@style/DashboardFeatureButton" />
+        </GridLayout>
+
+        <!-- PET PROGRESS -->
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="AI Breed Identification"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#287451"
-            android:layout_marginTop="15dp" />
+            android:text="Pet Progress"
+            android:textColor="#49352A"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="12dp" />
 
-        <Button
-            android:id="@+id/btnChatbot"
+        <GridLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="AI Pet Care Chatbot"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#287451"
-            android:layout_marginTop="15dp" />
+            android:columnCount="2"
+            android:useDefaultMargins="true">
 
+            <Button
+                android:id="@+id/btnPetExpenses"
+                android:layout_width="0dp"
+                android:layout_height="104dp"
+                android:layout_columnWeight="1"
+                android:text="💰&#10;Pet Expenses"
+                style="@style/DashboardFeatureButton" />
+
+            <Button
+                android:id="@+id/btnPetGrowth"
+                android:layout_width="0dp"
+                android:layout_height="104dp"
+                android:layout_columnWeight="1"
+                android:text="📈&#10;Pet Growth"
+                style="@style/DashboardFeatureButton" />
+        </GridLayout>
+
+        <!-- SMART AI STUDIO -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Smart AI Studio ✨"
+            android:textColor="#49352A"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="12dp" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:useDefaultMargins="true">
+
+            <Button
+                android:id="@+id/btnAIBreed"
+                android:layout_width="0dp"
+                android:layout_height="108dp"
+                android:layout_columnWeight="1"
+                android:text="🐕&#10;AI Breed Identification"
+                style="@style/DashboardAIButton" />
+
+            <Button
+                android:id="@+id/btnChatbot"
+                android:layout_width="0dp"
+                android:layout_height="108dp"
+                android:layout_columnWeight="1"
+                android:text="🤖&#10;AI Pet Chatbot"
+                style="@style/DashboardAIButton" />
+
+            <Button
+                android:id="@+id/btnPetEmotion"
+                android:layout_width="0dp"
+                android:layout_height="108dp"
+                android:layout_columnWeight="1"
+                android:text="🐾&#10;Pet Emotion Detective"
+                style="@style/DashboardAIButton" />
+        </GridLayout>
+
+        <!-- FUN & PERSONALITY -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Fun &amp; Personality"
+            android:textColor="#49352A"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="12dp" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:useDefaultMargins="true">
+
+            <Button
+                android:id="@+id/btnPawSpin"
+                android:layout_width="0dp"
+                android:layout_height="104dp"
+                android:layout_columnWeight="1"
+                android:text="🎡&#10;PawSpin"
+                style="@style/DashboardFunButton" />
+
+            <Button
+                android:id="@+id/btnPetPersonalityQuiz"
+                android:layout_width="0dp"
+                android:layout_height="104dp"
+                android:layout_columnWeight="1"
+                android:text="🐱&#10;Personality Quiz"
+                style="@style/DashboardFunButton" />
+        </GridLayout>
+
+        <!-- LOGOUT -->
         <Button
             android:id="@+id/btnLogout"
             android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="↪   Sign Out"
+            android:textAllCaps="false"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#8F4039"
+            android:background="@drawable/bg_dashboard_logout"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Logout"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#287451"
-            android:layout_marginTop="15dp" />
+            android:text="Made with ♡ for every furry friend"
+            android:textColor="#8A7564"
+            android:textSize="11sp"
+            android:gravity="center"
+            android:layout_marginTop="4dp" />
 
     </LinearLayout>
-
 </ScrollView>

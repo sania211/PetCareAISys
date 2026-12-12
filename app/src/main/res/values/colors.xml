@@ -1,5 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- Main Brand Colors -->
+    <color name="pet_green">#24543D</color>
+    <color name="pet_green_light">#39765A</color>
+    <color name="pet_green_dark">#193D2D</color>
+
+    <!-- Beige and Cream -->
+    <color name="pet_beige">#B58B63</color>
+    <color name="pet_cream">#F7F6F0</color>
+    <color name="pet_background">#F7FAF7</color>
+    <color name="pet_card">#FFFFFF</color>
+
+    <!-- Text Colors -->
+    <color name="pet_text_dark">#26352C</color>
+    <color name="pet_text_secondary">#718074</color>
+    <color name="pet_text_light">#FFFFFF</color>
+
+    <!-- Supporting Colors -->
+    <color name="pet_border">#E4EAE3</color>
+    <color name="pet_soft_green">#E4F4EC</color>
+    <color name="pet_soft_beige">#FFF0DF</color>
+    <color name="pet_red">#B64242</color>
+
+    <!-- Default Colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
 </resources>

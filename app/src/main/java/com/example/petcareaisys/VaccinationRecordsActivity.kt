@@ -2,7 +2,11 @@
 package com.example.petcareaisys
 
 import android.app.DatePickerDialog
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.view.Gravity
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
@@ -35,6 +39,14 @@ class VaccinationRecordsActivity : AppCompatActivity() {
 
     private val petIds = mutableListOf<String>()
     private val petNames = mutableListOf<String>()
+
+    private var currentLoadedPetId: String? = null
+    private var screenInitialized = false
+
+    private val brown = Color.rgb(73, 53, 42)
+    private val cream = Color.rgb(248, 240, 229)
+    private val caramel = Color.rgb(224, 203, 181)
+    private val mutedBrown = Color.rgb(139, 118, 98)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -70,7 +82,11 @@ class VaccinationRecordsActivity : AppCompatActivity() {
                     id: Long
                 ) {
                     if (position in petIds.indices) {
-                        loadVaccinationHistory(petIds[position])
+                        val selectedPetId = petIds[position]
+
+                        if (currentLoadedPetId != selectedPetId) {
+                            loadVaccinationHistory(selectedPetId)
+                        }
                     }
                 }
 
@@ -81,17 +97,45 @@ class VaccinationRecordsActivity : AppCompatActivity() {
             saveVaccination()
         }
 
-        loadPets()
+        screenInitialized = true
     }
 
+    // RELOAD DATA WHEN SCREEN OPENS OR RETURNS
+
+    override fun onResume() {
+        super.onResume()
+
+        if (screenInitialized) {
+            loadPets()
+        }
+    }
+
+    // DP CONVERSION
+
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
+    }
+
+    // LOAD PETS FROM FIRESTORE
+
     private fun loadPets() {
+
         val user = auth.currentUser
 
         if (user == null) {
-            Toast.makeText(this, "Please login first", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Please login first",
+                Toast.LENGTH_SHORT
+            ).show()
             finish()
             return
         }
+
+        btnSaveVaccination.isEnabled = false
+
+        tvNoVaccinations.text = "Loading your pets..."
+        tvNoVaccinations.visibility = View.VISIBLE
 
         db.collection("users")
             .document(user.uid)
@@ -99,25 +143,31 @@ class VaccinationRecordsActivity : AppCompatActivity() {
             .get()
             .addOnSuccessListener { documents ->
 
+                if (auth.currentUser?.uid != user.uid || isFinishing) {
+                    return@addOnSuccessListener
+                }
+
                 petIds.clear()
                 petNames.clear()
+                currentLoadedPetId = null
 
                 for (document in documents) {
                     petIds.add(document.id)
-                    petNames.add(document.getString("petName") ?: "Unknown Pet")
+                    petNames.add(
+                        document.getString("petName") ?: "Unknown Pet"
+                    )
                 }
 
-                if (petNames.isEmpty()) {
-                    petNames.add("No pets available")
-                    btnSaveVaccination.isEnabled = false
-                    tvNoVaccinations.text = "Please add a pet first."
-                    tvNoVaccinations.visibility = View.VISIBLE
+                val displayNames = if (petNames.isEmpty()) {
+                    listOf("No pets available")
+                } else {
+                    petNames
                 }
 
                 val adapter = ArrayAdapter(
                     this,
                     android.R.layout.simple_spinner_item,
-                    petNames
+                    displayNames
                 )
 
                 adapter.setDropDownViewResource(
@@ -125,8 +175,32 @@ class VaccinationRecordsActivity : AppCompatActivity() {
                 )
 
                 spVaccinationPet.adapter = adapter
+
+                if (petIds.isEmpty()) {
+
+                    btnSaveVaccination.isEnabled = false
+                    vaccinationContainer.removeAllViews()
+
+                    tvNoVaccinations.text = "Please add a pet first."
+                    tvNoVaccinations.visibility = View.VISIBLE
+
+                } else {
+
+                    btnSaveVaccination.isEnabled = true
+
+                    // Explicitly load first pet's history
+                    loadVaccinationHistory(petIds[0])
+                }
             }
             .addOnFailureListener { exception ->
+
+                btnSaveVaccination.isEnabled = false
+
+                tvNoVaccinations.text =
+                    "Unable to load pets. Please try again."
+
+                tvNoVaccinations.visibility = View.VISIBLE
+
                 Toast.makeText(
                     this,
                     "Failed to load pets: ${exception.message}",
@@ -135,7 +209,10 @@ class VaccinationRecordsActivity : AppCompatActivity() {
             }
     }
 
+    // DATE PICKER
+
     private fun showDatePicker(target: EditText) {
+
         val calendar = Calendar.getInstance()
 
         DatePickerDialog(
@@ -158,12 +235,20 @@ class VaccinationRecordsActivity : AppCompatActivity() {
         ).show()
     }
 
+    // SAVE VACCINATION RECORD
+
     private fun saveVaccination() {
+
         val user = auth.currentUser ?: return
+
         val position = spVaccinationPet.selectedItemPosition
 
         if (position !in petIds.indices) {
-            Toast.makeText(this, "Please add a pet first", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Please add a pet first",
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
@@ -209,6 +294,7 @@ class VaccinationRecordsActivity : AppCompatActivity() {
         )
 
         btnSaveVaccination.isEnabled = false
+        btnSaveVaccination.text = "Saving..."
 
         db.collection("users")
             .document(user.uid)
@@ -229,12 +315,16 @@ class VaccinationRecordsActivity : AppCompatActivity() {
                 etNextVaccinationDate.text.clear()
                 etVetName.text.clear()
 
-                loadVaccinationHistory(petId)
                 btnSaveVaccination.isEnabled = true
+                btnSaveVaccination.text = "Save Vaccination Record"
+
+                // Fetch all records again after saving
+                loadVaccinationHistory(petId)
             }
             .addOnFailureListener { exception ->
 
                 btnSaveVaccination.isEnabled = true
+                btnSaveVaccination.text = "Save Vaccination Record"
 
                 Toast.makeText(
                     this,
@@ -244,10 +334,18 @@ class VaccinationRecordsActivity : AppCompatActivity() {
             }
     }
 
+    // LOAD SAVED VACCINATION RECORDS
+
     private fun loadVaccinationHistory(petId: String) {
+
         val user = auth.currentUser ?: return
 
+        currentLoadedPetId = petId
+
         vaccinationContainer.removeAllViews()
+
+        tvNoVaccinations.text = "Loading vaccination history..."
+        tvNoVaccinations.visibility = View.VISIBLE
 
         db.collection("users")
             .document(user.uid)
@@ -257,68 +355,253 @@ class VaccinationRecordsActivity : AppCompatActivity() {
             .get()
             .addOnSuccessListener { documents ->
 
+                // Ignore outdated results if user selected another pet
+                if (currentLoadedPetId != petId ||
+                    auth.currentUser?.uid != user.uid ||
+                    isFinishing
+                ) {
+                    return@addOnSuccessListener
+                }
+
                 vaccinationContainer.removeAllViews()
 
                 if (documents.isEmpty) {
+
+                    tvNoVaccinations.text =
+                        "No vaccination records yet.\nYour saved records will appear here."
+
                     tvNoVaccinations.visibility = View.VISIBLE
                     return@addOnSuccessListener
                 }
 
                 tvNoVaccinations.visibility = View.GONE
 
-                for (document in documents) {
+                val sortedDocuments = documents.documents.sortedByDescending {
+                    it.getString("vaccinationDate") ?: ""
+                }
+
+                for ((index, document) in sortedDocuments.withIndex()) {
 
                     val vaccineName =
-                        document.getString("vaccineName") ?: ""
+                        document.getString("vaccineName") ?: "Not available"
 
                     val vaccinationDate =
-                        document.getString("vaccinationDate") ?: ""
+                        document.getString("vaccinationDate") ?: "Not available"
 
                     val nextDate =
-                        document.getString("nextVaccinationDate") ?: ""
+                        document.getString("nextVaccinationDate") ?: "Not available"
 
                     val vetName =
-                        document.getString("vetName") ?: ""
+                        document.getString("vetName") ?: "Not available"
 
-                    val recordCard = TextView(this).apply {
-
-                        text = "Vaccination Record\n\n" +
-                                "Vaccine: $vaccineName\n" +
-                                "Vaccination Date: $vaccinationDate\n" +
-                                "Next Vaccination: $nextDate\n" +
-                                "Vet: $vetName"
-
-                        textSize = 15f
-                        setTextColor(android.graphics.Color.rgb(38, 58, 48))
-                        setPadding(22, 22, 22, 22)
-
-                        background = android.graphics.drawable.GradientDrawable().apply {
-                            setColor(android.graphics.Color.WHITE)
-                            cornerRadius = 20f
-                            setStroke(
-                                2,
-                                android.graphics.Color.rgb(40, 116, 81)
-                            )
-                        }
-
-                        val params = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
+                    vaccinationContainer.addView(
+                        createVaccinationCard(
+                            index + 1,
+                            vaccineName,
+                            vaccinationDate,
+                            nextDate,
+                            vetName
                         )
-
-                        params.setMargins(0, 0, 0, 18)
-                        layoutParams = params
-                    }
-
-                    vaccinationContainer.addView(recordCard)
+                    )
                 }
             }
             .addOnFailureListener { exception ->
+
+                if (currentLoadedPetId != petId) {
+                    return@addOnFailureListener
+                }
+
+                tvNoVaccinations.text =
+                    "Could not load vaccination history. Please try again."
+
+                tvNoVaccinations.visibility = View.VISIBLE
+
                 Toast.makeText(
                     this,
                     "Failed to load history: ${exception.message}",
                     Toast.LENGTH_LONG
                 ).show()
             }
+    }
+
+    // SPACIOUS PASTEL VACCINATION CARD DESIGN
+
+    private fun createVaccinationCard(
+        number: Int,
+        vaccineName: String,
+        vaccinationDate: String,
+        nextDate: String,
+        vetName: String
+    ): LinearLayout {
+
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+
+            setPadding(
+                dp(26),
+                dp(28),
+                dp(26),
+                dp(28)
+            )
+
+            background = roundedBackground(
+                cream,
+                caramel,
+                dp(28).toFloat()
+            )
+
+            elevation = dp(5).toFloat()
+        }
+
+        val cardParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply {
+            setMargins(0, 0, 0, dp(28))
+        }
+
+        card.layoutParams = cardParams
+
+        val heading = TextView(this).apply {
+            text = "💉  Vaccination Record #$number"
+            textSize = 21f
+            setTextColor(brown)
+            typeface = Typeface.DEFAULT_BOLD
+
+            setPadding(
+                0,
+                0,
+                0,
+                dp(26)
+            )
+        }
+
+        card.addView(heading)
+
+        addDetail(
+            card,
+            "🐾",
+            "Vaccine Name",
+            vaccineName,
+            Color.rgb(238, 234, 246)
+        )
+
+        addDetail(
+            card,
+            "📅",
+            "Vaccination Date",
+            vaccinationDate,
+            Color.rgb(248, 232, 232)
+        )
+
+        addDetail(
+            card,
+            "🔔",
+            "Next Vaccination",
+            nextDate,
+            Color.rgb(232, 239, 229)
+        )
+
+        addDetail(
+            card,
+            "🩺",
+            "Vet / Doctor",
+            vetName,
+            Color.rgb(245, 235, 217)
+        )
+
+        return card
+    }
+
+    // SPACIOUS HORIZONTAL DETAIL BLOCKS
+
+    private fun addDetail(
+        parent: LinearLayout,
+        emoji: String,
+        label: String,
+        value: String,
+        pastelColor: Int
+    ) {
+
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+
+            setPadding(
+                dp(22),
+                dp(25),
+                dp(22),
+                dp(25)
+            )
+
+            minimumHeight = dp(84)
+
+            background = roundedBackground(
+                pastelColor,
+                Color.rgb(255, 255, 255),
+                dp(22).toFloat()
+            )
+        }
+
+        val rowParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply {
+            setMargins(0, 0, 0, dp(19))
+        }
+
+        row.layoutParams = rowParams
+
+        val leftLabel = TextView(this).apply {
+            text = "$emoji  $label"
+            textSize = 16f
+            setTextColor(brown)
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER_VERTICAL
+        }
+
+        val rightValue = TextView(this).apply {
+            text = value
+            textSize = 17f
+            setTextColor(brown)
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.END or Gravity.CENTER_VERTICAL
+            maxWidth = dp(145)
+        }
+
+        row.addView(
+            leftLabel,
+            LinearLayout.LayoutParams(
+                0,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                1.2f
+            )
+        )
+
+        row.addView(
+            rightValue,
+            LinearLayout.LayoutParams(
+                0,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                1f
+            )
+        )
+
+        parent.addView(row)
+    }
+
+    // ROUNDED BACKGROUND HELPER
+
+    private fun roundedBackground(
+        fillColor: Int,
+        strokeColor: Int,
+        radius: Float
+    ): GradientDrawable {
+
+        return GradientDrawable().apply {
+            setColor(fillColor)
+            cornerRadius = radius
+            setStroke(dp(2), strokeColor)
+        }
     }
 }

@@ -33,6 +33,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
+    buildFeatures {
+        mlModelBinding = false
+    }
 }
 
 dependencies {
@@ -56,6 +60,7 @@ dependencies {
     // LiteRT AI Model Library
     implementation("com.google.ai.edge.litert:litert:1.4.2")
 
+    // Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

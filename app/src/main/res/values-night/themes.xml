@@ -1,7 +1,37 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.PetCareAISys" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Base.Theme.PetCareAISys" parent="Theme.Material3.Light.NoActionBar">
+
+        <item name="colorPrimary">#24543D</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+
+        <item name="colorPrimaryContainer">#DCE8DC</item>
+        <item name="colorOnPrimaryContainer">#26352C</item>
+
+        <item name="colorSecondary">#78977F</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+
+        <item name="colorSecondaryContainer">#E5EEE5</item>
+        <item name="colorOnSecondaryContainer">#26352C</item>
+
+        <item name="colorTertiary">#B58B63</item>
+
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#26352C</item>
+
+        <item name="colorSurfaceVariant">#F0F2EC</item>
+        <item name="colorOnSurfaceVariant">#617065</item>
+
+        <item name="android:colorBackground">#F7F6F0</item>
+
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F7F6F0</item>
+        <item name="android:navigationBarColor">#F7F6F0</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
     </style>
+
+    <style name="Theme.PetCareAISys" parent="Base.Theme.PetCareAISys" />
+
 </resources>

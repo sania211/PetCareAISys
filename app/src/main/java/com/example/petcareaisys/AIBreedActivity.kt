@@ -1,16 +1,16 @@
 
 package com.example.petcareaisys
 
-import android.app.Activity
-import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
 import android.graphics.Color
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import org.json.JSONArray
 import org.tensorflow.lite.Interpreter
@@ -25,15 +25,48 @@ class AIBreedActivity : AppCompatActivity() {
 
     private lateinit var imagePreview: ImageView
     private lateinit var txtBreedResult: TextView
-    private lateinit var interpreter: Interpreter
-    private lateinit var breedLabels: List<String>
 
+    private var interpreter: Interpreter? = null
+    private var breedLabels: List<String> = emptyList()
     private var selectedBitmap: Bitmap? = null
 
     companion object {
         private const val IMAGE_SIZE = 224
-        private const val PICK_IMAGE_REQUEST = 100
     }
+
+    // Gallery picker
+    private val imagePicker =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+
+            if (uri == null) return@registerForActivityResult
+
+            try {
+                contentResolver.openInputStream(uri)?.use { stream ->
+
+                    val bitmap = BitmapFactory.decodeStream(stream)
+
+                    if (bitmap != null) {
+                        selectedBitmap = bitmap
+                        imagePreview.setImageBitmap(bitmap)
+
+                        txtBreedResult.text =
+                            "Image selected successfully!\nTap Identify Breed."
+                    } else {
+                        Toast.makeText(
+                            this,
+                            "Image could not be loaded.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+            } catch (e: Exception) {
+                Toast.makeText(
+                    this,
+                    "Could not open image: ${e.message}",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,22 +78,9 @@ class AIBreedActivity : AppCompatActivity() {
         val btnSelectImage = findViewById<Button>(R.id.btnSelectImage)
         val btnIdentifyBreed = findViewById<Button>(R.id.btnIdentifyBreed)
 
-        try {
-            breedLabels = loadBreedLabels()
-            interpreter = Interpreter(loadModelFile())
-        } catch (e: Exception) {
-            Toast.makeText(
-                this,
-                "AI model could not be loaded: ${e.message}",
-                Toast.LENGTH_LONG
-            ).show()
-            return
-        }
-
+        // Register button FIRST, independently of model loading
         btnSelectImage.setOnClickListener {
-            val intent = Intent(Intent.ACTION_GET_CONTENT)
-            intent.type = "image/*"
-            startActivityForResult(intent, PICK_IMAGE_REQUEST)
+            imagePicker.launch("image/*")
         }
 
         btnIdentifyBreed.setOnClickListener {
@@ -69,25 +89,49 @@ class AIBreedActivity : AppCompatActivity() {
             if (bitmap == null) {
                 Toast.makeText(
                     this,
-                    "Please select a pet image first",
+                    "Please select a pet image first.",
                     Toast.LENGTH_SHORT
                 ).show()
             } else {
                 identifyBreed(bitmap)
             }
         }
+
+        // Load AI model separately
+        try {
+            breedLabels = loadBreedLabels()
+            interpreter = Interpreter(loadModelFile())
+
+            txtBreedResult.text =
+                "AI Breed Identification is ready. Select a pet image."
+
+        } catch (e: Exception) {
+            txtBreedResult.text =
+                "Image selection is available, but AI model could not load."
+
+            Toast.makeText(
+                this,
+                "Model loading failed: ${e.message}",
+                Toast.LENGTH_LONG
+            ).show()
+        }
     }
 
     private fun loadModelFile(): ByteBuffer {
-        val fileDescriptor = assets.openFd("pet_breed_model.tflite")
-        val inputStream = FileInputStream(fileDescriptor.fileDescriptor)
-        val fileChannel = inputStream.channel
+        val assetFileDescriptor =
+            assets.openFd("pet_breed_model.tflite")
 
-        return fileChannel.map(
-            FileChannel.MapMode.READ_ONLY,
-            fileDescriptor.startOffset,
-            fileDescriptor.declaredLength
-        )
+        return assetFileDescriptor.use { descriptor ->
+
+            FileInputStream(descriptor.fileDescriptor).channel.use { channel ->
+
+                channel.map(
+                    FileChannel.MapMode.READ_ONLY,
+                    descriptor.startOffset,
+                    descriptor.declaredLength
+                )
+            }
+        }
     }
 
     private fun loadBreedLabels(): List<String> {
@@ -96,46 +140,25 @@ class AIBreedActivity : AppCompatActivity() {
             .use { it.readText() }
 
         val array = JSONArray(json)
+
         return List(array.length()) { index ->
             array.getString(index)
         }
     }
 
-    @Deprecated("Use of startActivityForResult for image selection")
-    override fun onActivityResult(
-        requestCode: Int,
-        resultCode: Int,
-        data: Intent?
-    ) {
-        super.onActivityResult(requestCode, resultCode, data)
-
-        if (requestCode == PICK_IMAGE_REQUEST &&
-            resultCode == Activity.RESULT_OK
-        ) {
-            val uri = data?.data ?: return
-
-            try {
-                contentResolver.openInputStream(uri)?.use { stream ->
-                    val bitmap = BitmapFactory.decodeStream(stream)
-
-                    if (bitmap != null) {
-                        selectedBitmap = bitmap
-                        imagePreview.setImageBitmap(bitmap)
-                        txtBreedResult.text =
-                            "Image selected. Tap Identify Breed."
-                    }
-                }
-            } catch (e: Exception) {
-                Toast.makeText(
-                    this,
-                    "Could not open selected image",
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
-        }
-    }
-
     private fun identifyBreed(bitmap: Bitmap) {
+
+        val currentInterpreter = interpreter
+
+        if (currentInterpreter == null || breedLabels.isEmpty()) {
+            Toast.makeText(
+                this,
+                "AI model is not loaded. Please check model files.",
+                Toast.LENGTH_LONG
+            ).show()
+            return
+        }
+
         try {
             val resizedBitmap = resizeWithPadding(bitmap)
 
@@ -145,28 +168,32 @@ class AIBreedActivity : AppCompatActivity() {
 
             for (y in 0 until IMAGE_SIZE) {
                 for (x in 0 until IMAGE_SIZE) {
+
                     val pixel = resizedBitmap.getPixel(x, y)
 
-                    val red = Color.red(pixel)
-                    val green = Color.green(pixel)
-                    val blue = Color.blue(pixel)
-
-                    inputBuffer.putFloat(red / 127.5f - 1f)
-                    inputBuffer.putFloat(green / 127.5f - 1f)
-                    inputBuffer.putFloat(blue / 127.5f - 1f)
+                    inputBuffer.putFloat(Color.red(pixel).toFloat() / 127.5f - 1.0f)
+                    inputBuffer.putFloat(Color.green(pixel).toFloat() / 127.5f - 1.0f)
+                    inputBuffer.putFloat(Color.blue(pixel).toFloat() / 127.5f - 1.0f)
                 }
             }
 
             inputBuffer.rewind()
 
-            val output = Array(1) { FloatArray(breedLabels.size) }
+            val output = Array(1) {
+                FloatArray(breedLabels.size)
+            }
 
-            interpreter.run(inputBuffer, output)
+            currentInterpreter.run(inputBuffer, output)
 
             val probabilities = output[0]
+
             val bestIndex = probabilities.indices.maxByOrNull {
                 probabilities[it]
             } ?: return
+
+            if (bestIndex !in breedLabels.indices) {
+                throw Exception("Model output does not match breed labels.")
+            }
 
             val breed = breedLabels[bestIndex]
             val confidence = probabilities[bestIndex] * 100f
@@ -191,6 +218,7 @@ class AIBreedActivity : AppCompatActivity() {
     }
 
     private fun resizeWithPadding(source: Bitmap): Bitmap {
+
         val scale = min(
             IMAGE_SIZE.toFloat() / source.width,
             IMAGE_SIZE.toFloat() / source.height
@@ -212,7 +240,7 @@ class AIBreedActivity : AppCompatActivity() {
             Bitmap.Config.ARGB_8888
         )
 
-        val canvas = android.graphics.Canvas(result)
+        val canvas = Canvas(result)
         canvas.drawColor(Color.BLACK)
 
         val left = (IMAGE_SIZE - newWidth) / 2f
@@ -243,9 +271,8 @@ class AIBreedActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        if (::interpreter.isInitialized) {
-            interpreter.close()
-        }
+        interpreter?.close()
+        interpreter = null
         super.onDestroy()
     }
 }

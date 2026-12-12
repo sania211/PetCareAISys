@@ -18,63 +18,102 @@ class DashboardActivity : AppCompatActivity() {
 
         auth = FirebaseAuth.getInstance()
 
-        val btnAddPet = findViewById<Button>(R.id.btnAddPet)
-        val btnMyPets = findViewById<Button>(R.id.btnMyPets)
-        val btnMedicalRecords = findViewById<Button>(R.id.btnMedicalRecords)
-        val btnVaccinationRecords =
-            findViewById<Button>(R.id.btnVaccinationRecords)
-        val btnDailyCare = findViewById<Button>(R.id.btnDailyCare)
-        val btnAIBreed = findViewById<Button>(R.id.btnAIBreed)
-        val btnChatbot = findViewById<Button>(R.id.btnChatbot)
-        val btnLogout = findViewById<Button>(R.id.btnLogout)
-
-        btnAddPet.setOnClickListener {
-            startActivity(Intent(this, AddPetActivity::class.java))
+        // Pet Management
+        findViewById<Button>(R.id.btnAddPet).setOnClickListener {
+            openActivity(AddPetActivity::class.java)
         }
 
-        btnMyPets.setOnClickListener {
-            startActivity(Intent(this, MyPetsActivity::class.java))
+        findViewById<Button>(R.id.btnMyPets).setOnClickListener {
+            openActivity(MyPetsActivity::class.java)
         }
 
-        btnMedicalRecords.setOnClickListener {
-            startActivity(Intent(this, MedicalRecordsActivity::class.java))
+        // Medical Records
+        findViewById<Button>(R.id.btnMedicalRecords).setOnClickListener {
+            openActivity(MedicalRecordsActivity::class.java)
         }
 
-        btnVaccinationRecords.setOnClickListener {
-            startActivity(
-                Intent(this, VaccinationRecordsActivity::class.java)
-            )
+        findViewById<Button>(R.id.btnVaccinationRecords).setOnClickListener {
+            openActivity(VaccinationRecordsActivity::class.java)
         }
 
-        btnDailyCare.setOnClickListener {
-            startActivity(Intent(this, DailyCareActivity::class.java))
+        // Daily Care
+        findViewById<Button>(R.id.btnDailyCare).setOnClickListener {
+            openActivity(DailyCareActivity::class.java)
         }
 
-        btnAIBreed.setOnClickListener {
-            startActivity(Intent(this, AIBreedActivity::class.java))
+        // AI Features
+        findViewById<Button>(R.id.btnAIBreed).setOnClickListener {
+            openActivity(AIBreedActivity::class.java)
         }
 
-        // Open AI Pet Care Chatbot
-        btnChatbot.setOnClickListener {
-            startActivity(Intent(this, ChatbotActivity::class.java))
+        findViewById<Button>(R.id.btnChatbot).setOnClickListener {
+            openActivity(ChatbotActivity::class.java)
         }
 
-        btnLogout.setOnClickListener {
-            auth.signOut()
+        findViewById<Button>(R.id.btnPetEmotion).setOnClickListener {
+            openActivity(PetEmotionActivity::class.java)
+        }
 
+        // Reminders
+        findViewById<Button>(R.id.btnMedicineReminder).setOnClickListener {
+            openActivity(MedicineReminderActivity::class.java)
+        }
+
+        findViewById<Button>(R.id.btnVetAppointment).setOnClickListener {
+            openActivity(VetAppointmentActivity::class.java)
+        }
+
+        findViewById<Button>(R.id.btnFeedingSchedule).setOnClickListener {
+            openActivity(FeedingScheduleActivity::class.java)
+        }
+
+        // Pet Management Tools
+        findViewById<Button>(R.id.btnPetExpenses).setOnClickListener {
+            openActivity(PetExpenseActivity::class.java)
+        }
+
+        findViewById<Button>(R.id.btnPetGrowth).setOnClickListener {
+            openActivity(PetGrowthActivity::class.java)
+        }
+
+        // PawSpin
+        findViewById<Button>(R.id.btnPawSpin).setOnClickListener {
+            openActivity(PawSpinActivity::class.java)
+        }
+
+        // Pet Personality Quiz
+        findViewById<Button>(R.id.btnPetPersonalityQuiz).setOnClickListener {
+            openActivity(PetPersonalityQuizActivity::class.java)
+        }
+
+        // Logout
+        findViewById<Button>(R.id.btnLogout).setOnClickListener {
+            logout()
+        }
+    }
+
+    private fun openActivity(activityClass: Class<*>) {
+        try {
+            startActivity(Intent(this, activityClass))
+        } catch (e: Exception) {
             Toast.makeText(
                 this,
-                "Logged out successfully",
-                Toast.LENGTH_SHORT
+                "Unable to open this feature: ${e.localizedMessage}",
+                Toast.LENGTH_LONG
             ).show()
+        }
+    }
 
-            val intent = Intent(this, LoginActivity::class.java)
+    private fun logout() {
+        auth.signOut()
 
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+        val intent = Intent(this, LoginActivity::class.java)
+
+        intent.flags =
+            Intent.FLAG_ACTIVITY_NEW_TASK or
                     Intent.FLAG_ACTIVITY_CLEAR_TASK
 
-            startActivity(intent)
-            finish()
-        }
+        startActivity(intent)
+        finish()
     }
 }

@@ -2,169 +2,312 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7FAF7"
-    android:fillViewport="true">
+    android:background="#EADBC8"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="20dp">
 
-        <TextView
+        <!-- Header Image -->
+        <ImageView
+            android:id="@+id/ivMedicalHeader"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Medical Records"
-            android:textColor="#287451"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:gravity="center"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="10dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Keep track of your pet's health history"
-            android:textColor="#52645A"
-            android:textSize="15sp"
-            android:gravity="center"
-            android:layout_marginBottom="25dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Select Pet"
-            android:textColor="#263A30"
-            android:textStyle="bold"
-            android:textSize="16sp" />
-
-        <Spinner
-            android:id="@+id/spMedicalPet"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="190dp"
+            android:src="@drawable/mysickdog"
+            android:scaleType="centerCrop"
+            android:contentDescription="Pet health care illustration"
+            android:background="@drawable/bg_medical_image"
+            android:clipToOutline="true"
+            android:layout_marginTop="8dp"
             android:layout_marginBottom="18dp" />
 
+        <!-- Main Heading -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Vet / Doctor Name"
-            android:textColor="#263A30"
+            android:text="My Pet's Health Journal"
+            android:textColor="#49352A"
+            android:textSize="27sp"
             android:textStyle="bold"
-            android:textSize="16sp" />
-
-        <EditText
-            android:id="@+id/etVetName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter doctor name"
-            android:inputType="textPersonName"
-            android:layout_marginBottom="15dp" />
+            android:gravity="center"
+            android:fontFamily="sans" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Visit Date"
-            android:textColor="#263A30"
-            android:textStyle="bold"
-            android:textSize="16sp" />
+            android:text="Every little detail matters for a healthy, happy life."
+            android:textColor="#80634F"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginTop="7dp"
+            android:layout_marginBottom="20dp" />
 
-        <EditText
-            android:id="@+id/etVisitDate"
+        <!-- Welcome Banner -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="YYYY-MM-DD"
-            android:focusable="false"
-            android:clickable="true"
-            android:layout_marginBottom="15dp" />
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:background="@drawable/bg_medical_banner"
+            android:layout_marginBottom="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="♡  A LITTLE CARE, A LOT OF LOVE"
+                android:textColor="#F8F0E5"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.06" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Keep your furry friend’s health journey organised in one place."
+                android:textColor="#FFF7EC"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+
+        <!-- Form Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:background="@drawable/bg_medical_card">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Add a Health Record"
+                android:textColor="#49352A"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Record your pet's latest vet visit."
+                android:textColor="#80634F"
+                android:textSize="13sp"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="18dp" />
+
+            <!-- Select Pet -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Choose Your Pet"
+                android:textColor="#49352A"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="7dp" />
+
+            <Spinner
+                android:id="@+id/spMedicalPet"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_medical_input"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Doctor -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Vet / Doctor Name"
+                android:textColor="#49352A"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="7dp" />
+
+            <EditText
+                android:id="@+id/etVetName"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Enter doctor's name"
+                android:inputType="textPersonName|textCapWords"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="#49352A"
+                android:textColorHint="#A58C79"
+                android:textSize="14sp"
+                android:background="@drawable/bg_medical_input"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Visit Date -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Visit Date"
+                android:textColor="#49352A"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="7dp" />
+
+            <EditText
+                android:id="@+id/etVisitDate"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="Select visit date"
+                android:focusable="false"
+                android:clickable="true"
+                android:drawableEnd="@android:drawable/ic_menu_my_calendar"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="#49352A"
+                android:textColorHint="#A58C79"
+                android:textSize="14sp"
+                android:background="@drawable/bg_medical_input"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Visit Reason -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Reason for Visit"
+                android:textColor="#49352A"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="7dp" />
+
+            <EditText
+                android:id="@+id/etVisitReason"
+                android:layout_width="match_parent"
+                android:layout_height="90dp"
+                android:hint="Why did you visit the vet?"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minLines="2"
+                android:gravity="top"
+                android:padding="14dp"
+                android:textColor="#49352A"
+                android:textColorHint="#A58C79"
+                android:textSize="14sp"
+                android:background="@drawable/bg_medical_input"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Diagnosis -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Diagnosis"
+                android:textColor="#49352A"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="7dp" />
+
+            <EditText
+                android:id="@+id/etDiagnosis"
+                android:layout_width="match_parent"
+                android:layout_height="90dp"
+                android:hint="Enter diagnosis given by vet"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minLines="2"
+                android:gravity="top"
+                android:padding="14dp"
+                android:textColor="#49352A"
+                android:textColorHint="#A58C79"
+                android:textSize="14sp"
+                android:background="@drawable/bg_medical_input"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Treatment -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Treatment / Medicines"
+                android:textColor="#49352A"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="7dp" />
+
+            <EditText
+                android:id="@+id/etTreatment"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:hint="Enter treatment or medicine details"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minLines="3"
+                android:gravity="top"
+                android:padding="14dp"
+                android:textColor="#49352A"
+                android:textColorHint="#A58C79"
+                android:textSize="14sp"
+                android:background="@drawable/bg_medical_input"
+                android:layout_marginBottom="20dp" />
+
+            <!-- Save Button -->
+            <Button
+                android:id="@+id/btnSaveMedicalRecord"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:text="Save Medical Record"
+                android:textAllCaps="false"
+                android:textColor="#FFF8EF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_medical_button"
+                android:stateListAnimator="@null" />
+
+        </LinearLayout>
+
+        <!-- History Heading -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="♡  Medical History"
+            android:textColor="#49352A"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:layout_marginTop="26dp"
+            android:layout_marginBottom="7dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Visit Reason"
-            android:textColor="#263A30"
-            android:textStyle="bold"
-            android:textSize="16sp" />
+            android:text="Your pet's previous health visits and treatments."
+            android:textColor="#80634F"
+            android:textSize="13sp"
+            android:layout_marginBottom="14dp" />
 
-        <EditText
-            android:id="@+id/etVisitReason"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Why did you visit the vet?"
-            android:inputType="textCapSentences|textMultiLine"
-            android:minLines="2"
-            android:gravity="top"
-            android:layout_marginBottom="15dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Diagnosis"
-            android:textColor="#263A30"
-            android:textStyle="bold"
-            android:textSize="16sp" />
-
-        <EditText
-            android:id="@+id/etDiagnosis"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter diagnosis"
-            android:inputType="textCapSentences|textMultiLine"
-            android:minLines="2"
-            android:gravity="top"
-            android:layout_marginBottom="15dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Treatment / Medicines"
-            android:textColor="#263A30"
-            android:textStyle="bold"
-            android:textSize="16sp" />
-
-        <EditText
-            android:id="@+id/etTreatment"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter treatment or medicine details"
-            android:inputType="textCapSentences|textMultiLine"
-            android:minLines="3"
-            android:gravity="top"
-            android:layout_marginBottom="25dp" />
-
-        <Button
-            android:id="@+id/btnSaveMedicalRecord"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Save Medical Record"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#287451" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Medical History"
-            android:textColor="#287451"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginTop="30dp"
-            android:layout_marginBottom="15dp" />
-
+        <!-- Empty / Loading State -->
         <TextView
             android:id="@+id/tvNoMedicalRecords"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="No medical records available."
-            android:textColor="#52645A"
+            android:text="No medical visits yet."
+            android:textColor="#80634F"
+            android:textSize="14sp"
             android:gravity="center"
-            android:padding="16dp"
-            android:visibility="gone" />
+            android:padding="22dp"
+            android:background="@drawable/bg_medical_empty"
+            android:visibility="gone"
+            android:layout_marginBottom="14dp" />
 
+        <!-- Records Container -->
         <LinearLayout
             android:id="@+id/medicalRecordsContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Made with love for every little paw  ♡"
+            android:textColor="#987B65"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="20dp" />
 
     </LinearLayout>
 

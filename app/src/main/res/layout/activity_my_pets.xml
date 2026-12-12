@@ -2,42 +2,109 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7FAF7"
-    android:fillViewport="true">
+    android:background="#EADBC8"
+    android:fillViewport="true"
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="35dp"
+        android:paddingBottom="30dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="🐾 My Pets"
-            android:textColor="#287451"
-            android:textSize="28sp"
+            android:text="My Lovely Pets"
+            android:textColor="#49352A"
+            android:textSize="29sp"
             android:textStyle="bold"
             android:gravity="center"
-            android:layout_marginTop="25dp"
-            android:layout_marginBottom="25dp" />
+            android:layout_marginBottom="7dp" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Every little friend deserves a loving home"
+            android:textColor="#80634F"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Your Pet Family Banner -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#70452F"
+            android:padding="18dp"
+            android:layout_marginBottom="23dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🐾"
+                android:textSize="32sp"
+                android:layout_marginEnd="14dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Your Pet Family"
+                    android:textColor="#FFF5E9"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="A special place for all your companions."
+                    android:textColor="#EADBC8"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp" />
+
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Empty State -->
         <TextView
             android:id="@+id/tvEmptyPets"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="You haven't added any pets yet."
-            android:textColor="#52645A"
-            android:textSize="17sp"
+            android:text="🐾\n\nNo pets added yet!\n\nYour lovely companion will appear here after you add a pet."
+            android:textColor="#704F3B"
+            android:textSize="16sp"
             android:gravity="center"
-            android:padding="20dp"
-            android:visibility="gone" />
+            android:padding="28dp"
+            android:background="#F8F0E5"
+            android:visibility="gone"
+            android:layout_marginTop="12dp" />
 
+        <!-- Saved Pets -->
         <LinearLayout
             android:id="@+id/petsContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Made with love for your furry friends ♡"
+            android:textColor="#896D59"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:layout_marginTop="20dp" />
 
     </LinearLayout>
 

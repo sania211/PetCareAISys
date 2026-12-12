@@ -2,111 +2,199 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7FAF7"
-    android:fillViewport="true">
+    android:background="#EADBC8"
+    android:fillViewport="true"
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:gravity="center_horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="64dp"
+        android:paddingBottom="30dp">
+
+        <!-- DOG IMAGE -->
+        <ImageView
+            android:id="@+id/ivAddPetDog"
+            android:layout_width="190dp"
+            android:layout_height="190dp"
+            android:src="@drawable/dog2"
+            android:scaleType="fitCenter"
+            android:padding="18dp"
+            android:contentDescription="Cute puppy"
+            android:layout_marginBottom="8dp" />
+
+        <!-- TITLE -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add Your Pet"
+            android:textColor="#49352A"
+            android:textSize="29sp"
+            android:textStyle="bold"
+            android:gravity="center" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="🐾 Add Your Pet"
-            android:textColor="#287451"
-            android:textSize="28sp"
-            android:textStyle="bold"
+            android:text="Let's get to know your little friend!"
+            android:textColor="#806B5A"
+            android:textSize="14sp"
             android:gravity="center"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="25dp" />
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="20dp" />
 
+        <!-- FORM CARD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="@drawable/bg_add_pet_card"
+            android:elevation="4dp">
+
+            <!-- PET NAME -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Pet Name"
+                android:textColor="#49352A"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="7dp" />
+
+            <EditText
+                android:id="@+id/etPetName"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_add_pet_input"
+                android:hint="Enter your pet's name"
+                android:inputType="textPersonName"
+                android:textColor="#49352A"
+                android:textColorHint="#A18A76"
+                android:textSize="14sp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:singleLine="true" />
+
+            <!-- PET TYPE -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Pet Type"
+                android:textColor="#49352A"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginTop="17dp"
+                android:layout_marginBottom="7dp" />
+
+            <Spinner
+                android:id="@+id/spPetType"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_add_pet_input"
+                android:entries="@array/pet_types"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp" />
+
+            <!-- BREED -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Breed"
+                android:textColor="#49352A"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginTop="17dp"
+                android:layout_marginBottom="7dp" />
+
+            <EditText
+                android:id="@+id/etPetBreed"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_add_pet_input"
+                android:hint="Enter pet breed"
+                android:inputType="textCapWords"
+                android:textColor="#49352A"
+                android:textColorHint="#A18A76"
+                android:textSize="14sp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:singleLine="true" />
+
+            <!-- AGE -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Age (in years)"
+                android:textColor="#49352A"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginTop="17dp"
+                android:layout_marginBottom="7dp" />
+
+            <EditText
+                android:id="@+id/etPetAge"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_add_pet_input"
+                android:hint="Enter pet age"
+                android:inputType="numberDecimal"
+                android:textColor="#49352A"
+                android:textColorHint="#A18A76"
+                android:textSize="14sp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:singleLine="true" />
+
+            <!-- GENDER -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Gender"
+                android:textColor="#49352A"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginTop="17dp"
+                android:layout_marginBottom="7dp" />
+
+            <Spinner
+                android:id="@+id/spPetGender"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_add_pet_input"
+                android:entries="@array/pet_genders"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp" />
+
+            <!-- SAVE BUTTON -->
+            <Button
+                android:id="@+id/btnSavePet"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:text="Save My Pet"
+                android:textColor="#FFF8EF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:background="@drawable/bg_add_pet_button"
+                android:backgroundTint="@null"
+                android:elevation="3dp"
+                android:layout_marginTop="25dp" />
+
+        </LinearLayout>
+
+        <!-- FOOTER -->
         <TextView
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Pet Name"
-            android:textColor="#263A30"
-            android:textStyle="bold"
-            android:textSize="16sp" />
-
-        <EditText
-            android:id="@+id/etPetName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter pet name"
-            android:inputType="textPersonName"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Pet Type"
-            android:textColor="#263A30"
-            android:textStyle="bold"
-            android:textSize="16sp" />
-
-        <Spinner
-            android:id="@+id/spPetType"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:entries="@array/pet_types"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Breed"
-            android:textColor="#263A30"
-            android:textStyle="bold"
-            android:textSize="16sp" />
-
-        <EditText
-            android:id="@+id/etPetBreed"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter breed"
-            android:inputType="textCapWords"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Age (in years)"
-            android:textColor="#263A30"
-            android:textStyle="bold"
-            android:textSize="16sp" />
-
-        <EditText
-            android:id="@+id/etPetAge"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter pet age"
-            android:inputType="numberDecimal"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Gender"
-            android:textColor="#263A30"
-            android:textStyle="bold"
-            android:textSize="16sp" />
-
-        <Spinner
-            android:id="@+id/spPetGender"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:entries="@array/pet_genders"
-            android:layout_marginBottom="25dp" />
-
-        <Button
-            android:id="@+id/btnSavePet"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Save Pet"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#287451" />
+            android:text="Made with love for every paw"
+            android:textColor="#806B5A"
+            android:textSize="12sp"
+            android:layout_marginTop="17dp" />
 
     </LinearLayout>
 

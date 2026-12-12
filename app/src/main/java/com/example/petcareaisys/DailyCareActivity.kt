@@ -3,8 +3,10 @@ package com.example.petcareaisys
 
 import android.app.TimePickerDialog
 import android.graphics.Color
+import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.view.Gravity
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
@@ -38,12 +40,22 @@ class DailyCareActivity : AppCompatActivity() {
     private val petIds = mutableListOf<String>()
     private val petNames = mutableListOf<String>()
 
+    private var currentPetId: String? = null
+
     private val careTypes = listOf(
         "Feeding",
         "Water",
         "Walking / Exercise",
         "Grooming",
         "Medicine"
+    )
+
+    private val pastelColors = listOf(
+        "#EEE8F8",
+        "#FBE7E9",
+        "#E5EFE5",
+        "#F8E8D8",
+        "#E5EDF5"
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,15 +74,7 @@ class DailyCareActivity : AppCompatActivity() {
         tvNoCare = findViewById(R.id.tvNoCare)
         careContainer = findViewById(R.id.careContainer)
 
-        val careAdapter = ArrayAdapter(
-            this,
-            android.R.layout.simple_spinner_item,
-            careTypes
-        )
-        careAdapter.setDropDownViewResource(
-            android.R.layout.simple_spinner_dropdown_item
-        )
-        spCareType.adapter = careAdapter
+        setupCareTypeSpinner()
 
         etCareTime.setOnClickListener {
             showTimePicker()
@@ -100,11 +104,29 @@ class DailyCareActivity : AppCompatActivity() {
         loadPets()
     }
 
+    private fun setupCareTypeSpinner() {
+        val adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_item,
+            careTypes
+        )
+
+        adapter.setDropDownViewResource(
+            android.R.layout.simple_spinner_dropdown_item
+        )
+
+        spCareType.adapter = adapter
+    }
+
     private fun loadPets() {
         val user = auth.currentUser
 
         if (user == null) {
-            Toast.makeText(this, "Please login first", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Please login first",
+                Toast.LENGTH_SHORT
+            ).show()
             finish()
             return
         }
@@ -120,15 +142,21 @@ class DailyCareActivity : AppCompatActivity() {
 
                 for (document in documents) {
                     petIds.add(document.id)
-                    petNames.add(document.getString("petName") ?: "Unknown Pet")
+                    petNames.add(
+                        document.getString("petName") ?: "Unknown Pet"
+                    )
                 }
 
                 if (petNames.isEmpty()) {
-                    petNames.add("No pets available")
+                    currentPetId = null
+                    careContainer.removeAllViews()
                     btnSaveCare.isEnabled = false
                     tvNoCare.text = "Please add a pet first."
                     tvNoCare.visibility = View.VISIBLE
+                    return@addOnSuccessListener
                 }
+
+                btnSaveCare.isEnabled = true
 
                 val adapter = ArrayAdapter(
                     this,
@@ -141,6 +169,10 @@ class DailyCareActivity : AppCompatActivity() {
                 )
 
                 spCarePet.adapter = adapter
+                spCarePet.setSelection(0)
+
+                // Explicitly load the first pet's saved schedules.
+                loadCareHistory(petIds[0])
             }
             .addOnFailureListener { exception ->
                 Toast.makeText(
@@ -178,7 +210,11 @@ class DailyCareActivity : AppCompatActivity() {
         val position = spCarePet.selectedItemPosition
 
         if (position !in petIds.indices) {
-            Toast.makeText(this, "Please add a pet first", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Please add a pet first",
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
@@ -246,7 +282,11 @@ class DailyCareActivity : AppCompatActivity() {
     private fun loadCareHistory(petId: String) {
         val user = auth.currentUser ?: return
 
+        currentPetId = petId
         careContainer.removeAllViews()
+
+        tvNoCare.text = "Loading care schedules..."
+        tvNoCare.visibility = View.VISIBLE
 
         db.collection("users")
             .document(user.uid)
@@ -256,68 +296,134 @@ class DailyCareActivity : AppCompatActivity() {
             .get()
             .addOnSuccessListener { documents ->
 
+                // Ignore an old request if another pet was selected.
+                if (currentPetId != petId) return@addOnSuccessListener
+
                 careContainer.removeAllViews()
 
                 if (documents.isEmpty) {
+                    tvNoCare.text = "No care activities available yet."
                     tvNoCare.visibility = View.VISIBLE
                     return@addOnSuccessListener
                 }
 
                 tvNoCare.visibility = View.GONE
 
-                for (document in documents) {
+                val sortedDocuments = documents.sortedByDescending {
+                    it.getTimestamp("createdAt")?.toDate()?.time ?: 0L
+                }
+
+                for ((index, document) in sortedDocuments.withIndex()) {
 
                     val careType = document.getString("careType") ?: ""
                     val careTitle = document.getString("careTitle") ?: ""
                     val careTime = document.getString("careTime") ?: ""
                     val careNotes = document.getString("careNotes") ?: ""
+                    val isCompleted =
+                        document.getBoolean("completed") == true
 
                     val card = LinearLayout(this).apply {
                         orientation = LinearLayout.VERTICAL
-                        setPadding(22, 22, 22, 22)
-
-                        background = GradientDrawable().apply {
-                            setColor(Color.WHITE)
-                            cornerRadius = 20f
-                            setStroke(2, Color.rgb(40, 116, 81))
-                        }
+                        setPadding(dp(20), dp(20), dp(20), dp(20))
+                        background = roundedBackground(
+                            "#F8F0E5",
+                            "#DCC7B1",
+                            24,
+                            1
+                        )
 
                         val params = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
                         )
-                        params.setMargins(0, 0, 0, 18)
+                        params.bottomMargin = dp(18)
                         layoutParams = params
                     }
 
-                    val details = TextView(this).apply {
-                        text = "$careType\n\n" +
-                                "Activity: $careTitle\n" +
-                                "Time: $careTime\n" +
-                                "Notes: $careNotes"
-
-                        textSize = 15f
-                        setTextColor(Color.rgb(38, 58, 48))
+                    val heading = TextView(this).apply {
+                        text = "🐾  $careType"
+                        textSize = 20f
+                        setTextColor(Color.parseColor("#49352A"))
+                        setTypeface(null, Typeface.BOLD)
+                        setPadding(0, 0, 0, dp(16))
                     }
 
-                    card.addView(details)
+                    card.addView(heading)
 
-                    val btnComplete = Button(this).apply {
-                        text = if (document.getBoolean("completed") == true) {
-                            "Completed"
+                    addDetailRow(
+                        card,
+                        "📝",
+                        "Activity",
+                        careTitle,
+                        pastelColors[0]
+                    )
+
+                    addDetailRow(
+                        card,
+                        "⏰",
+                        "Time",
+                        careTime,
+                        pastelColors[1]
+                    )
+
+                    if (careNotes.isNotBlank()) {
+                        addDetailRow(
+                            card,
+                            "📌",
+                            "Notes",
+                            careNotes,
+                            pastelColors[2]
+                        )
+                    }
+
+                    val statusButton = Button(this).apply {
+                        text = if (isCompleted) {
+                            "✓ Completed"
                         } else {
                             "Mark as Completed"
                         }
 
-                        isEnabled = document.getBoolean("completed") != true
+                        isAllCaps = false
+                        textSize = 14f
+                        setTypeface(null, Typeface.BOLD)
+                        setTextColor(
+                            Color.parseColor(
+                                if (isCompleted) "#45644B" else "#FFFFFF"
+                            )
+                        )
+                        isEnabled = !isCompleted
+
+                        background = roundedBackground(
+                            if (isCompleted) "#E5EFE5" else "#70452F",
+                            if (isCompleted) "#C8DCC9" else "#70452F",
+                            16,
+                            1
+                        )
+
+                        val params = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            dp(50)
+                        )
+                        params.topMargin = dp(18)
+                        layoutParams = params
                     }
 
-                    btnComplete.setOnClickListener {
-                        btnComplete.isEnabled = false
+                    statusButton.setOnClickListener {
+                        statusButton.isEnabled = false
 
                         document.reference.update("completed", true)
                             .addOnSuccessListener {
-                                btnComplete.text = "Completed"
+                                statusButton.text = "✓ Completed"
+                                statusButton.setTextColor(
+                                    Color.parseColor("#45644B")
+                                )
+                                statusButton.background = roundedBackground(
+                                    "#E5EFE5",
+                                    "#C8DCC9",
+                                    16,
+                                    1
+                                )
+
                                 Toast.makeText(
                                     this,
                                     "Activity marked as completed",
@@ -325,7 +431,8 @@ class DailyCareActivity : AppCompatActivity() {
                                 ).show()
                             }
                             .addOnFailureListener { exception ->
-                                btnComplete.isEnabled = true
+                                statusButton.isEnabled = true
+
                                 Toast.makeText(
                                     this,
                                     "Failed: ${exception.message}",
@@ -334,16 +441,107 @@ class DailyCareActivity : AppCompatActivity() {
                             }
                     }
 
-                    card.addView(btnComplete)
+                    card.addView(statusButton)
                     careContainer.addView(card)
                 }
             }
             .addOnFailureListener { exception ->
+
+                if (currentPetId != petId) return@addOnFailureListener
+
+                tvNoCare.text = "Could not load care schedules."
+                tvNoCare.visibility = View.VISIBLE
+
                 Toast.makeText(
                     this,
                     "Failed to load care history: ${exception.message}",
                     Toast.LENGTH_LONG
                 ).show()
             }
+    }
+
+    private fun addDetailRow(
+        parent: LinearLayout,
+        emoji: String,
+        label: String,
+        value: String,
+        rowColor: String
+    ) {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(16), dp(16), dp(16), dp(16))
+            background = roundedBackground(
+                rowColor,
+                rowColor,
+                18,
+                0
+            )
+
+            val params = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            params.bottomMargin = dp(12)
+            layoutParams = params
+        }
+
+        val labelView = TextView(this).apply {
+            text = "$emoji  $label"
+            textSize = 15f
+            setTextColor(Color.parseColor("#49352A"))
+            setTypeface(null, Typeface.BOLD)
+            gravity = Gravity.CENTER_VERTICAL
+        }
+
+        val valueView = TextView(this).apply {
+            text = value
+            textSize = 15f
+            setTextColor(Color.parseColor("#604A3A"))
+            gravity = Gravity.CENTER_VERTICAL or Gravity.END
+        }
+
+        row.addView(
+            labelView,
+            LinearLayout.LayoutParams(
+                0,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                1.1f
+            )
+        )
+
+        row.addView(
+            valueView,
+            LinearLayout.LayoutParams(
+                0,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                1f
+            )
+        )
+
+        parent.addView(row)
+    }
+
+    private fun roundedBackground(
+        fillColor: String,
+        strokeColor: String,
+        radiusDp: Int,
+        strokeWidthDp: Int
+    ): GradientDrawable {
+        return GradientDrawable().apply {
+            setColor(Color.parseColor(fillColor))
+            cornerRadius = dp(radiusDp).toFloat()
+
+            if (strokeWidthDp > 0) {
+                setStroke(
+                    dp(strokeWidthDp),
+                    Color.parseColor(strokeColor)
+                )
+            }
+        }
+    }
+
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
     }
 }

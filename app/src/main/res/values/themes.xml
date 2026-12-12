@@ -1,9 +1,32 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.PetCareAISys" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.PetCareAISys" parent="Theme.Material3.Light.NoActionBar">
+
+        <!-- Brand Colors -->
+        <item name="colorPrimary">@color/pet_green</item>
+        <item name="colorOnPrimary">@color/pet_text_light</item>
+
+        <item name="colorSecondary">@color/pet_beige</item>
+        <item name="colorOnSecondary">@color/pet_text_light</item>
+
+        <item name="colorTertiary">@color/pet_green_light</item>
+
+        <!-- Background -->
+        <item name="android:colorBackground">@color/pet_background</item>
+        <item name="colorSurface">@color/pet_card</item>
+        <item name="colorOnSurface">@color/pet_text_dark</item>
+
+        <!-- System Bars -->
+        <item name="android:statusBarColor">@color/pet_background</item>
+        <item name="android:navigationBarColor">@color/pet_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <!-- Window -->
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">@color/pet_background</item>
+
     </style>
 
-    <style name="Theme.PetCareAISys" parent="Base.Theme.PetCareAISys" />
 </resources>
