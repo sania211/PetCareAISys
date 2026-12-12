@@ -2,76 +2,174 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7FAF7"
-    android:fillViewport="true">
+    android:background="#FFF9F5"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:padding="24dp">
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="42dp"
+        android:paddingBottom="32dp">
 
+        <!-- SMALL TOP LABEL -->
         <TextView
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="🐾 AI Breed Identification"
-            android:textSize="25sp"
+            android:layout_gravity="center_horizontal"
+            android:text="🐾  PETCARE AI STUDIO"
+            android:textColor="#914B5A"
+            android:textSize="11sp"
             android:textStyle="bold"
-            android:textColor="#287451"
-            android:gravity="center"
-            android:layout_marginTop="25dp" />
+            android:letterSpacing="0.08"
+            android:paddingStart="15dp"
+            android:paddingEnd="15dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:background="#F5E5E7" />
+
+        <!-- MAIN HEADING -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="17dp"
+            android:text="AI Breed Identification"
+            android:textColor="#49352A"
+            android:textSize="27sp"
+            android:textStyle="bold"
+            android:gravity="center" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Select a picture of your cat or dog to identify its breed."
-            android:textSize="16sp"
-            android:textColor="#52645A"
+            android:layout_marginTop="8dp"
+            android:text="Discover your furry friend's breed with a little help from AI. 🐶"
+            android:textColor="#8A746B"
+            android:textSize="14sp"
             android:gravity="center"
-            android:layout_marginTop="15dp" />
+            android:lineSpacingExtra="4dp" />
 
-        <ImageView
-            android:id="@+id/imagePreview"
+        <!-- IMAGE SECTION TITLE -->
+        <TextView
             android:layout_width="match_parent"
-            android:layout_height="320dp"
-            android:layout_marginTop="25dp"
-            android:background="#E5EFE8"
-            android:padding="8dp"
-            android:scaleType="fitCenter"
-            android:src="@android:drawable/ic_menu_gallery"
-            android:contentDescription="Selected pet image" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="📸  Meet your pet"
+            android:textColor="#49352A"
+            android:textSize="19sp"
+            android:textStyle="bold" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="13dp"
+            android:text="Choose a clear photo of your cat or dog."
+            android:textColor="#927D73"
+            android:textSize="13sp" />
+
+        <!-- ROUNDED PET IMAGE CARD -->
+        <FrameLayout
+            android:id="@+id/petImageCard"
+            android:layout_width="match_parent"
+            android:layout_height="265dp"
+            android:background="#F4E6DE"
+            android:padding="7dp">
+
+            <ImageView
+                android:id="@+id/imagePreview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/aicat"
+                android:scaleType="fitCenter"
+                android:background="#F4E6DE"
+                android:contentDescription="Pet image preview"
+                android:clipToOutline="true" />
+
+        </FrameLayout>
+
+        <!-- IMAGE BUTTON -->
         <Button
             android:id="@+id/btnSelectImage"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Select Pet Image"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#287451"
-            android:layout_marginTop="20dp" />
+            android:layout_height="54dp"
+            android:layout_marginTop="17dp"
+            android:text="📁  Choose Pet Photo"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:textColor="#713D4A"
+            android:backgroundTint="#F1DDE0" />
 
+        <!-- IDENTIFY BUTTON -->
         <Button
             android:id="@+id/btnIdentifyBreed"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Identify Breed"
+            android:layout_height="56dp"
+            android:layout_marginTop="10dp"
+            android:text="✨  Identify My Pet"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#287451"
-            android:layout_marginTop="15dp" />
+            android:backgroundTint="#874D5A" />
 
+        <!-- RESULT HEADING -->
         <TextView
-            android:id="@+id/txtBreedResult"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Breed identification result will appear here."
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#287451"
-            android:gravity="center"
-            android:padding="20dp"
-            android:layout_marginTop="25dp"
-            android:background="#E5EFE8" />
+            android:layout_marginTop="29dp"
+            android:layout_marginBottom="11dp"
+            android:text="🔎  Breed Results"
+            android:textColor="#49352A"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+
+        <!-- RESULT CARD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="17dp"
+            android:background="#FFFFFF">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✨  YOUR PET'S AI REPORT"
+                android:textColor="#914B5A"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.05" />
+
+            <TextView
+                android:id="@+id/txtBreedResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Your pet's breed result will appear here. Select a photo to begin. 🐾"
+                android:textSize="15sp"
+                android:textColor="#604638"
+                android:lineSpacingExtra="5dp"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp" />
+
+        </LinearLayout>
+
+        <!-- NOTE -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:padding="14dp"
+            android:text="💡  AI predictions are estimates. Results may vary with photo quality and model accuracy."
+            android:textColor="#866F65"
+            android:textSize="12sp"
+            android:lineSpacingExtra="4dp"
+            android:background="#F8EDE7" />
 
     </LinearLayout>
 </ScrollView>

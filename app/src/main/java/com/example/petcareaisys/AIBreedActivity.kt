@@ -5,8 +5,11 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
@@ -18,13 +21,17 @@ import java.io.FileInputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.channels.FileChannel
+import java.util.Locale
 import kotlin.math.max
 import kotlin.math.min
 
 class AIBreedActivity : AppCompatActivity() {
 
     private lateinit var imagePreview: ImageView
+    private lateinit var petImageCard: FrameLayout
     private lateinit var txtBreedResult: TextView
+    private lateinit var btnSelectImage: Button
+    private lateinit var btnIdentifyBreed: Button
 
     private var interpreter: Interpreter? = null
     private var breedLabels: List<String> = emptyList()
@@ -34,7 +41,11 @@ class AIBreedActivity : AppCompatActivity() {
         private const val IMAGE_SIZE = 224
     }
 
-    // Gallery picker
+    private val brown = Color.rgb(73, 53, 42)
+    private val maroon = Color.rgb(135, 77, 90)
+    private val softMaroon = Color.rgb(241, 221, 224)
+    private val border = Color.rgb(239, 222, 215)
+
     private val imagePicker =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
 
@@ -50,7 +61,7 @@ class AIBreedActivity : AppCompatActivity() {
                         imagePreview.setImageBitmap(bitmap)
 
                         txtBreedResult.text =
-                            "Image selected successfully!\nTap Identify Breed."
+                            "Image selected successfully! 🐾\n\nTap Identify My Pet to start the AI analysis."
                     } else {
                         Toast.makeText(
                             this,
@@ -73,23 +84,26 @@ class AIBreedActivity : AppCompatActivity() {
         setContentView(R.layout.activity_ai_breed)
 
         imagePreview = findViewById(R.id.imagePreview)
+        petImageCard = findViewById(R.id.petImageCard)
         txtBreedResult = findViewById(R.id.txtBreedResult)
 
-        val btnSelectImage = findViewById<Button>(R.id.btnSelectImage)
-        val btnIdentifyBreed = findViewById<Button>(R.id.btnIdentifyBreed)
+        btnSelectImage = findViewById(R.id.btnSelectImage)
+        btnIdentifyBreed = findViewById(R.id.btnIdentifyBreed)
 
-        // Register button FIRST, independently of model loading
+        applyScreenDesign()
+
         btnSelectImage.setOnClickListener {
             imagePicker.launch("image/*")
         }
 
         btnIdentifyBreed.setOnClickListener {
+
             val bitmap = selectedBitmap
 
             if (bitmap == null) {
                 Toast.makeText(
                     this,
-                    "Please select a pet image first.",
+                    "Please select your pet's photo first.",
                     Toast.LENGTH_SHORT
                 ).show()
             } else {
@@ -97,17 +111,16 @@ class AIBreedActivity : AppCompatActivity() {
             }
         }
 
-        // Load AI model separately
         try {
             breedLabels = loadBreedLabels()
             interpreter = Interpreter(loadModelFile())
 
             txtBreedResult.text =
-                "AI Breed Identification is ready. Select a pet image."
+                "AI Breed Identification is ready! 🌟\n\nSelect your pet's photo to begin."
 
         } catch (e: Exception) {
             txtBreedResult.text =
-                "Image selection is available, but AI model could not load."
+                "Image selection is available, but the AI model could not load."
 
             Toast.makeText(
                 this,
@@ -117,7 +130,88 @@ class AIBreedActivity : AppCompatActivity() {
         }
     }
 
+    private fun applyScreenDesign() {
+
+        petImageCard.background = roundedBackground(
+            Color.rgb(244, 230, 222),
+            25,
+            border
+        )
+        petImageCard.clipToOutline = true
+
+        imagePreview.background = roundedBackground(
+            Color.rgb(244, 230, 222),
+            21
+        )
+        imagePreview.clipToOutline = true
+
+        txtBreedResult.background = roundedBackground(
+            Color.WHITE,
+            18,
+            border
+        )
+
+        txtBreedResult.setPadding(
+            dp(15),
+            dp(14),
+            dp(15),
+            dp(14)
+        )
+
+        txtBreedResult.setLineSpacing(dp(5).toFloat(), 1f)
+
+        styleButton(
+            btnSelectImage,
+            softMaroon,
+            Color.rgb(113, 61, 74)
+        )
+
+        styleButton(
+            btnIdentifyBreed,
+            maroon,
+            Color.WHITE
+        )
+    }
+
+    private fun roundedBackground(
+        fillColor: Int,
+        radiusDp: Int,
+        strokeColor: Int? = null
+    ): GradientDrawable {
+
+        return GradientDrawable().apply {
+            setColor(fillColor)
+            cornerRadius = dp(radiusDp).toFloat()
+
+            if (strokeColor != null) {
+                setStroke(dp(1), strokeColor)
+            }
+        }
+    }
+
+    private fun styleButton(
+        button: Button,
+        backgroundColor: Int,
+        textColor: Int
+    ) {
+        button.background = roundedBackground(
+            backgroundColor,
+            16
+        )
+
+        button.backgroundTintList = null
+        button.setTextColor(textColor)
+        button.isAllCaps = false
+        button.typeface = Typeface.DEFAULT_BOLD
+        button.stateListAnimator = null
+    }
+
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
+    }
+
     private fun loadModelFile(): ByteBuffer {
+
         val assetFileDescriptor =
             assets.openFd("pet_breed_model.tflite")
 
@@ -135,6 +229,7 @@ class AIBreedActivity : AppCompatActivity() {
     }
 
     private fun loadBreedLabels(): List<String> {
+
         val json = assets.open("breed_labels.json")
             .bufferedReader()
             .use { it.readText() }
@@ -171,9 +266,17 @@ class AIBreedActivity : AppCompatActivity() {
 
                     val pixel = resizedBitmap.getPixel(x, y)
 
-                    inputBuffer.putFloat(Color.red(pixel).toFloat() / 127.5f - 1.0f)
-                    inputBuffer.putFloat(Color.green(pixel).toFloat() / 127.5f - 1.0f)
-                    inputBuffer.putFloat(Color.blue(pixel).toFloat() / 127.5f - 1.0f)
+                    inputBuffer.putFloat(
+                        Color.red(pixel).toFloat() / 127.5f - 1.0f
+                    )
+
+                    inputBuffer.putFloat(
+                        Color.green(pixel).toFloat() / 127.5f - 1.0f
+                    )
+
+                    inputBuffer.putFloat(
+                        Color.blue(pixel).toFloat() / 127.5f - 1.0f
+                    )
                 }
             }
 
@@ -198,14 +301,16 @@ class AIBreedActivity : AppCompatActivity() {
             val breed = breedLabels[bestIndex]
             val confidence = probabilities[bestIndex] * 100f
 
-            val species = if (isCatBreed(breed)) "Cat" else "Dog"
+            val species = if (isCatBreed(breed)) "Cat 🐱" else "Dog 🐶"
 
             txtBreedResult.text = """
-                Species: $species
+                🐾  Species: $species
 
-                Predicted Breed: $breed
+                🏅  Predicted Breed: ${breed.replace("_", " ")}
 
-                Confidence: ${"%.2f".format(confidence)}%
+                📊  Confidence: ${String.format(Locale.getDefault(), "%.2f", confidence)}%
+
+                ✨  Identification completed!
             """.trimIndent()
 
         } catch (e: Exception) {
@@ -252,6 +357,7 @@ class AIBreedActivity : AppCompatActivity() {
     }
 
     private fun isCatBreed(breed: String): Boolean {
+
         val catBreeds = setOf(
             "Abyssinian",
             "Bengal",
