@@ -2,6 +2,7 @@
 package com.example.petcareaisys
 
 import android.app.DatePickerDialog
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -11,6 +12,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -63,8 +65,10 @@ class PetGrowthActivity : AppCompatActivity() {
 
     private val brown = Color.rgb(73, 53, 42)
     private val caramel = Color.rgb(181, 139, 99)
-    private val cream = Color.rgb(248, 240, 229)
+    private val cream = Color.rgb(255, 255, 255)
     private val muted = Color.rgb(130, 112, 98)
+    private val palePeach = Color.rgb(252, 235, 221)
+    private val border = Color.rgb(239, 222, 207)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -98,6 +102,7 @@ class PetGrowthActivity : AppCompatActivity() {
         growthChart = findViewById(R.id.growthChart)
         growthRing = findViewById(R.id.growthRing)
 
+        applyScreenDesign()
         updateDateText()
 
         btnDob.setOnClickListener { openDobPicker() }
@@ -105,6 +110,69 @@ class PetGrowthActivity : AppCompatActivity() {
         btnSave.setOnClickListener { saveGrowthRecord() }
 
         loadGrowthRecords()
+    }
+
+    // Rounded cards, input fields and buttons
+    private fun applyScreenDesign() {
+        val heroImage = findViewById<View>(R.id.growthHeroImage)
+        heroImage.background = roundedBackground(
+            Color.rgb(244, 225, 209), 24, border
+        )
+
+        findViewById<View>(R.id.growthOverviewCard).background =
+            roundedBackground(cream, 23, border)
+
+        findViewById<View>(R.id.tvGrowthSummary).background =
+            roundedBackground(cream, 23, border)
+
+        findViewById<View>(R.id.growthChartCard).background =
+            roundedBackground(cream, 23, border)
+
+        findViewById<View>(R.id.growthFormCard).background =
+            roundedBackground(cream, 25, border)
+
+        val inputFields = listOf(
+            etPetName, etWeight, etHeight, etLength,
+            etChest, etNeck, etMilestone, etNotes
+        )
+
+        inputFields.forEach { field ->
+            field.background = roundedBackground(
+                Color.rgb(255, 249, 244), 14, Color.rgb(235, 211, 192)
+            )
+            field.backgroundTintList = null
+            field.setPadding(dp(15), dp(12), dp(15), dp(12))
+        }
+
+        styleButton(btnDob, Color.rgb(245, 220, 200), brown)
+        styleButton(btnDate, Color.rgb(245, 220, 200), brown)
+        styleButton(btnSave, Color.rgb(168, 117, 87), Color.WHITE)
+
+        tvSummary.setPadding(dp(19), dp(19), dp(19), dp(19))
+        tvSummary.setLineSpacing(dp(5).toFloat(), 1f)
+    }
+
+    private fun roundedBackground(
+        fillColor: Int,
+        radiusDp: Int,
+        strokeColor: Int? = null
+    ): GradientDrawable {
+        return GradientDrawable().apply {
+            setColor(fillColor)
+            cornerRadius = dp(radiusDp).toFloat()
+            if (strokeColor != null) {
+                setStroke(dp(1), strokeColor)
+            }
+        }
+    }
+
+    private fun styleButton(button: Button, color: Int, textColor: Int) {
+        button.background = roundedBackground(color, 15)
+        button.backgroundTintList = null
+        button.setTextColor(textColor)
+        button.isAllCaps = false
+        button.typeface = Typeface.DEFAULT_BOLD
+        button.stateListAnimator = null
     }
 
     private fun openDobPicker() {
@@ -118,12 +186,17 @@ class PetGrowthActivity : AppCompatActivity() {
                 selected.set(Calendar.MILLISECOND, 0)
 
                 if (selected.timeInMillis > System.currentTimeMillis()) {
-                    Toast.makeText(this, "Date of birth cannot be in the future", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this,
+                        "Date of birth cannot be in the future",
+                        Toast.LENGTH_SHORT
+                    ).show()
                     return@DatePickerDialog
                 }
 
                 dobMillis = selected.timeInMillis
-                tvDob.text = "Date of Birth: ${dateFormat.format(Date(dobMillis))}"
+                tvDob.text =
+                    "🎂  Date of Birth: ${dateFormat.format(Date(dobMillis))}"
                 btnDob.text = "Change Date of Birth"
             },
             calendar.get(Calendar.YEAR),
@@ -144,7 +217,11 @@ class PetGrowthActivity : AppCompatActivity() {
                 selected.set(Calendar.MILLISECOND, 0)
 
                 if (selected.timeInMillis > System.currentTimeMillis()) {
-                    Toast.makeText(this, "Measurement date cannot be in the future", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this,
+                        "Measurement date cannot be in the future",
+                        Toast.LENGTH_SHORT
+                    ).show()
                     return@DatePickerDialog
                 }
 
@@ -159,7 +236,7 @@ class PetGrowthActivity : AppCompatActivity() {
 
     private fun updateDateText() {
         tvSelectedDate.text =
-            "Measurement Date: ${dateFormat.format(Date(selectedDateMillis))}"
+            "📅  Measurement Date: ${dateFormat.format(Date(selectedDateMillis))}"
     }
 
     private fun saveGrowthRecord() {
@@ -179,7 +256,11 @@ class PetGrowthActivity : AppCompatActivity() {
         }
 
         if (dobMillis > 0 && dobMillis > selectedDateMillis) {
-            Toast.makeText(this, "Date of birth must be before measurement date", Toast.LENGTH_LONG).show()
+            Toast.makeText(
+                this,
+                "Date of birth must be before measurement date",
+                Toast.LENGTH_LONG
+            ).show()
             return
         }
 
@@ -189,7 +270,11 @@ class PetGrowthActivity : AppCompatActivity() {
         val neck = optionalMeasurement(etNeck)
 
         if (height == null || length == null || chest == null || neck == null) {
-            Toast.makeText(this, "Measurements must be positive numbers", Toast.LENGTH_LONG).show()
+            Toast.makeText(
+                this,
+                "Measurements must be positive numbers",
+                Toast.LENGTH_LONG
+            ).show()
             return
         }
 
@@ -219,14 +304,22 @@ class PetGrowthActivity : AppCompatActivity() {
             .collection("pet_weight_records")
             .add(record)
             .addOnSuccessListener {
-                Toast.makeText(this, "Growth record saved successfully!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    "Growth record saved successfully! 💗",
+                    Toast.LENGTH_SHORT
+                ).show()
                 clearForm()
                 btnSave.isEnabled = true
                 loadGrowthRecords()
             }
             .addOnFailureListener { error ->
                 btnSave.isEnabled = true
-                Toast.makeText(this, "Save failed: ${error.localizedMessage}", Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    this,
+                    "Save failed: ${error.localizedMessage}",
+                    Toast.LENGTH_LONG
+                ).show()
             }
     }
 
@@ -249,7 +342,8 @@ class PetGrowthActivity : AppCompatActivity() {
 
         dobMillis = 0L
         tvDob.text = "Date of birth not selected"
-        btnDob.text = "Select Date of Birth"
+        btnDob.text = "🎂  Select Date of Birth"
+
         selectedDateMillis = System.currentTimeMillis()
         updateDateText()
     }
@@ -267,18 +361,24 @@ class PetGrowthActivity : AppCompatActivity() {
 
                 if (snapshot.isEmpty) {
                     tvEmpty.visibility = View.VISIBLE
-                    tvSummary.text = "Your pet's growth insights will appear here after saving records."
+                    tvSummary.text =
+                        "Your pet's growth story will appear here after you save the first measurement. 🐾"
+
                     tvCurrentWeight.text = "-- kg"
                     tvWeightChange.text = "Waiting for records"
                     growthRing.setGrowthData(0f, "--", "NO RECORDS")
-                    tvChartEmpty.text = "Add at least two weight records to see your progress chart."
+
+                    tvChartEmpty.visibility = View.VISIBLE
+                    tvChartEmpty.text =
+                        "Add at least two weight records to see your progress chart. 🌱"
+
                     growthChart.setWeightPoints(emptyList())
                     return@addOnSuccessListener
                 }
 
                 tvEmpty.visibility = View.GONE
-                val documents = snapshot.documents
 
+                val documents = snapshot.documents
                 val grouped = documents.groupBy {
                     it.getString("petName")?.trim()?.ifEmpty { "Pet" } ?: "Pet"
                 }
@@ -292,7 +392,6 @@ class PetGrowthActivity : AppCompatActivity() {
                     val latestWeight = readMeasurement(latest, "weightKg")
                     val difference = latestWeight - firstWeight
 
-                    // Keep percentage as Double to match formatNumber(Double).
                     val percentage: Double = if (firstWeight > 0.0) {
                         kotlin.math.abs(difference) / firstWeight * 100.0
                     } else {
@@ -302,10 +401,14 @@ class PetGrowthActivity : AppCompatActivity() {
                     tvCurrentWeight.text = "${formatNumber(latestWeight)} kg"
 
                     tvWeightChange.text = when {
-                        firstPetRecords.size < 2 -> "Add another record to compare"
-                        difference > 0 -> "+${formatNumber(difference)} kg recorded"
-                        difference < 0 -> "-${formatNumber(-difference)} kg recorded"
-                        else -> "No recorded weight change"
+                        firstPetRecords.size < 2 ->
+                            "Add another record to compare"
+                        difference > 0 ->
+                            "↗ +${formatNumber(difference)} kg recorded"
+                        difference < 0 ->
+                            "↘ -${formatNumber(-difference)} kg recorded"
+                        else ->
+                            "No recorded weight change"
                     }
 
                     val ringValue = when {
@@ -328,12 +431,15 @@ class PetGrowthActivity : AppCompatActivity() {
                     val dob = latestRecord.getLong("dobMillis") ?: 0L
                     val age = if (dob > 0) calculateAge(dob) else "Not provided"
 
-                    "$petName  •  $age\nLatest recorded weight: ${formatNumber(weight)} kg\n${petRecords.size} growth record(s)"
+                    "🐾  $petName\n" +
+                            "🎂  Age: $age\n" +
+                            "⚖️  Latest recorded weight: ${formatNumber(weight)} kg\n" +
+                            "📚  Total records: ${petRecords.size}"
                 }
 
                 tvSummary.text = summary.joinToString("\n\n")
 
-                addSectionHeading("Growth Overview")
+                addSectionHeading("🌱  Growth Overview")
 
                 grouped.forEach { (petName, petRecords) ->
                     addGrowthStatusCard(petName, petRecords)
@@ -346,16 +452,22 @@ class PetGrowthActivity : AppCompatActivity() {
                         val date = document.getLong("dateMillis")
                         if (weight > 0 && date != null) Pair(date, weight) else null
                     }
-                } else emptyList()
+                } else {
+                    emptyList()
+                }
 
                 growthChart.setWeightPoints(chartRecords)
+
+                tvChartEmpty.visibility =
+                    if (chartRecords.size >= 2) View.GONE else View.VISIBLE
+
                 tvChartEmpty.text = if (chartRecords.size >= 2) {
                     "Recorded weight history for $chartPetName"
                 } else {
-                    "Add another weight record for $chartPetName to compare progress."
+                    "Add another weight record for $chartPetName to compare progress. 🌱"
                 }
 
-                addSectionHeading("Measurement History")
+                addSectionHeading("📚  Measurement History")
 
                 documents.asReversed().forEach { document ->
                     addRecordCard(
@@ -375,14 +487,23 @@ class PetGrowthActivity : AppCompatActivity() {
                 }
             }
             .addOnFailureListener { error ->
-                Toast.makeText(this, "Could not load records: ${error.localizedMessage}", Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    this,
+                    "Could not load records: ${error.localizedMessage}",
+                    Toast.LENGTH_LONG
+                ).show()
             }
     }
 
-    private fun addGrowthStatusCard(petName: String, petRecords: List<DocumentSnapshot>) {
+    private fun addGrowthStatusCard(
+        petName: String,
+        petRecords: List<DocumentSnapshot>
+    ) {
         val first = petRecords.first()
         val latest = petRecords.last()
-        val difference = readMeasurement(latest, "weightKg") - readMeasurement(first, "weightKg")
+        val difference =
+            readMeasurement(latest, "weightKg") -
+                    readMeasurement(first, "weightKg")
 
         val status = when {
             petRecords.size < 2 -> "More records needed"
@@ -392,10 +513,14 @@ class PetGrowthActivity : AppCompatActivity() {
         }
 
         val message = when {
-            petRecords.size < 2 -> "Add another measurement to compare the trend."
-            difference > 0 -> "Recorded change: +${formatNumber(difference)} kg"
-            difference < 0 -> "Recorded change: -${formatNumber(-difference)} kg. If this continues, discuss it with your vet."
-            else -> "No difference between the first and latest records."
+            petRecords.size < 2 ->
+                "Add another measurement to compare the trend."
+            difference > 0 ->
+                "Recorded change: +${formatNumber(difference)} kg"
+            difference < 0 ->
+                "Recorded change: -${formatNumber(-difference)} kg. If this continues, discuss it with your vet."
+            else ->
+                "No difference between the first and latest records."
         }
 
         val accent = when {
@@ -407,29 +532,34 @@ class PetGrowthActivity : AppCompatActivity() {
         val card = makeCard()
         card.orientation = LinearLayout.HORIZONTAL
         card.gravity = Gravity.CENTER_VERTICAL
-        card.setPadding(dp(15), dp(15), dp(15), dp(15))
+        card.setPadding(dp(17), dp(16), dp(17), dp(16))
 
-        val indicator = TextView(this)
-        indicator.text = "●"
-        indicator.textSize = 30f
-        indicator.setTextColor(accent)
+        val indicator = TextView(this).apply {
+            text = "🐾"
+            textSize = 25f
+            gravity = Gravity.CENTER
+        }
 
         val column = LinearLayout(this)
         column.orientation = LinearLayout.VERTICAL
-        column.setPadding(dp(12), 0, 0, 0)
+        column.setPadding(dp(13), 0, 0, 0)
 
         column.addView(makeText(petName, 17f, brown, true))
         column.addView(makeText(status, 14f, accent, true))
         column.addView(makeText(message, 13f, muted, false))
 
-        card.addView(indicator)
+        card.addView(
+            indicator,
+            LinearLayout.LayoutParams(dp(40), dp(45))
+        )
         card.addView(column, LinearLayout.LayoutParams(0, -2, 1f))
+
         addCardToList(card)
     }
 
     private fun addSectionHeading(heading: String) {
-        val title = makeText(heading, 19f, cream, true)
-        title.setPadding(0, dp(18), 0, dp(12))
+        val title = makeText(heading, 18f, brown, true)
+        title.setPadding(dp(3), dp(21), 0, dp(12))
         recordsContainer.addView(title)
     }
 
@@ -449,42 +579,178 @@ class PetGrowthActivity : AppCompatActivity() {
     ) {
         val card = makeCard()
         card.orientation = LinearLayout.VERTICAL
-        card.setPadding(dp(17), dp(16), dp(17), dp(16))
+        card.setPadding(dp(18), dp(18), dp(18), dp(17))
 
-        card.addView(makeText("🐾  $petName", 18f, brown, true))
+        val header = LinearLayout(this)
+        header.orientation = LinearLayout.HORIZONTAL
+        header.gravity = Gravity.CENTER_VERTICAL
 
-        val details = mutableListOf<String>()
-        details.add("Weight: ${formatNumber(weight)} kg")
-        if (height > 0) details.add("Height: ${formatNumber(height)} cm")
-        if (length > 0) details.add("Body length: ${formatNumber(length)} cm")
-        if (chest > 0) details.add("Chest: ${formatNumber(chest)} cm")
-        if (neck > 0) details.add("Neck: ${formatNumber(neck)} cm")
-        if (dob > 0 && date > 0) details.add("Age: ${calculateAge(dob, date)}")
+        val nameColumn = LinearLayout(this)
+        nameColumn.orientation = LinearLayout.VERTICAL
 
-        val detailText = makeText(details.joinToString("\n"), 14f, brown, false)
-        detailText.setPadding(0, dp(10), 0, dp(7))
-        card.addView(detailText)
+        nameColumn.addView(
+            makeText("🐾  $petName", 18f, brown, true)
+        )
 
-        card.addView(makeText("Measurement date: ${if (date > 0) dateFormat.format(Date(date)) else "Not available"}", 12f, muted, false))
+        nameColumn.addView(
+            makeText(
+                if (date > 0) dateFormat.format(Date(date)) else "Date unavailable",
+                12f,
+                muted,
+                false
+            )
+        )
+
+        header.addView(
+            nameColumn,
+            LinearLayout.LayoutParams(0, -2, 1f)
+        )
+
+        val badge = TextView(this).apply {
+            text = "GROWTH"
+            textSize = 10f
+            setTextColor(Color.rgb(150, 99, 68))
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            setPadding(dp(11), dp(7), dp(11), dp(7))
+            background = roundedBackground(palePeach, 30)
+        }
+
+        header.addView(badge)
+        card.addView(header)
+
+        addCardDivider(card)
+
+        // Measurement details: label on the left, value on the right.
+        addDetailRow(card, "⚖️  Weight", "${formatNumber(weight)} kg 🐾", true)
+
+        if (height > 0) {
+            addDetailRow(card, "📏  Height", "${formatNumber(height)} cm")
+        }
+
+        if (length > 0) {
+            addDetailRow(card, "📐  Body length", "${formatNumber(length)} cm")
+        }
+
+        if (chest > 0) {
+            addDetailRow(card, "💗  Chest", "${formatNumber(chest)} cm")
+        }
+
+        if (neck > 0) {
+            addDetailRow(card, "🌸  Neck", "${formatNumber(neck)} cm")
+        }
+
+        if (dob > 0 && date > 0) {
+            addDetailRow(card, "🎂  Age", calculateAge(dob, date))
+        }
 
         if (milestone.isNotBlank()) {
-            card.addView(makeText("🏅  $milestone", 14f, brown, true))
-        }
-        if (notes.isNotBlank()) {
-            card.addView(makeText(notes, 13f, muted, false))
+            addCardDivider(card)
+            card.addView(
+                makeText("🏅  Milestone", 12f, muted, true)
+            )
+            card.addView(
+                makeText(milestone, 14f, brown, false)
+            )
         }
 
-        val edit = makeActionButton("Edit Record", caramel)
-        val delete = makeActionButton("Delete Record", Color.rgb(126, 78, 61))
+        if (notes.isNotBlank()) {
+            card.addView(
+                makeText("💌  Notes", 12f, muted, true).apply {
+                    setPadding(0, dp(12), 0, dp(3))
+                }
+            )
+            card.addView(makeText(notes, 14f, brown, false))
+        }
+
+        addCardDivider(card)
+
+        val actions = LinearLayout(this)
+        actions.orientation = LinearLayout.HORIZONTAL
+        actions.gravity = Gravity.CENTER_VERTICAL
+
+        val edit = makeActionButton("✏️  Edit", caramel)
+        val delete = makeActionButton(
+            "🗑  Delete",
+            Color.rgb(166, 105, 91)
+        )
 
         edit.setOnClickListener {
-            showEditDialog(documentId, uid, weight, height, length, chest, neck, milestone, notes)
+            showEditDialog(
+                documentId, uid, weight, height, length,
+                chest, neck, milestone, notes
+            )
         }
-        delete.setOnClickListener { confirmDelete(documentId, uid) }
 
-        card.addView(edit)
-        card.addView(delete)
+        delete.setOnClickListener {
+            confirmDelete(documentId, uid)
+        }
+
+        val actionParams = LinearLayout.LayoutParams(0, dp(46), 1f)
+        actionParams.marginEnd = dp(6)
+        actions.addView(edit, actionParams)
+
+        val deleteParams = LinearLayout.LayoutParams(0, dp(46), 1f)
+        deleteParams.marginStart = dp(6)
+        actions.addView(delete, deleteParams)
+
+        card.addView(actions)
         addCardToList(card)
+    }
+
+    private fun addDetailRow(
+        card: LinearLayout,
+        label: String,
+        value: String,
+        highlight: Boolean = false
+    ) {
+        val row = LinearLayout(this)
+        row.orientation = LinearLayout.HORIZONTAL
+        row.gravity = Gravity.CENTER_VERTICAL
+        row.setPadding(0, dp(9), 0, dp(9))
+
+        val labelView = makeText(
+            label,
+            13f,
+            muted,
+            false
+        )
+
+        val valueView = makeText(
+            value,
+            14f,
+            if (highlight) Color.rgb(145, 94, 64) else brown,
+            true
+        )
+
+        valueView.gravity = Gravity.END
+        valueView.maxWidth = dp(165)
+
+        row.addView(
+            labelView,
+            LinearLayout.LayoutParams(0, -2, 1f)
+        )
+
+        row.addView(
+            valueView,
+            LinearLayout.LayoutParams(-2, -2)
+        )
+
+        card.addView(row)
+    }
+
+    private fun addCardDivider(card: LinearLayout) {
+        val divider = View(this)
+        divider.setBackgroundColor(Color.rgb(241, 231, 221))
+
+        val params = LinearLayout.LayoutParams(
+            -1,
+            dp(1)
+        )
+        params.topMargin = dp(9)
+        params.bottomMargin = dp(8)
+
+        card.addView(divider, params)
     }
 
     private fun showEditDialog(
@@ -502,23 +768,54 @@ class PetGrowthActivity : AppCompatActivity() {
         layout.orientation = LinearLayout.VERTICAL
         layout.setPadding(dp(20), dp(8), dp(20), dp(4))
 
-        fun addField(hint: String, value: String, decimal: Boolean = false): EditText {
+        fun addField(
+            hint: String,
+            value: String,
+            decimal: Boolean = false
+        ): EditText {
             val field = EditText(this)
             field.hint = hint
             field.setText(value)
             field.setSingleLine(true)
+            field.setTextColor(brown)
+            field.setPadding(dp(12), dp(9), dp(12), dp(9))
+            field.background = roundedBackground(
+                Color.rgb(255, 249, 244), 12, border
+            )
+
             if (decimal) {
-                field.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
+                field.inputType =
+                    InputType.TYPE_CLASS_NUMBER or
+                            InputType.TYPE_NUMBER_FLAG_DECIMAL
             }
-            layout.addView(field)
+
+            val params = LinearLayout.LayoutParams(-1, dp(52))
+            params.bottomMargin = dp(9)
+            layout.addView(field, params)
             return field
         }
 
         val weightField = addField("Weight (kg)", weight.toString(), true)
-        val heightField = addField("Height (cm)", if (height > 0) height.toString() else "", true)
-        val lengthField = addField("Body length (cm)", if (length > 0) length.toString() else "", true)
-        val chestField = addField("Chest (cm)", if (chest > 0) chest.toString() else "", true)
-        val neckField = addField("Neck (cm)", if (neck > 0) neck.toString() else "", true)
+        val heightField = addField(
+            "Height (cm)",
+            if (height > 0) height.toString() else "",
+            true
+        )
+        val lengthField = addField(
+            "Body length (cm)",
+            if (length > 0) length.toString() else "",
+            true
+        )
+        val chestField = addField(
+            "Chest (cm)",
+            if (chest > 0) chest.toString() else "",
+            true
+        )
+        val neckField = addField(
+            "Neck (cm)",
+            if (neck > 0) neck.toString() else "",
+            true
+        )
         val milestoneField = addField("Milestone", milestone)
         val notesField = addField("Notes", notes)
 
@@ -531,8 +828,13 @@ class PetGrowthActivity : AppCompatActivity() {
 
         dialog.setOnShowListener {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                val newWeight = weightField.text.toString().trim().toDoubleOrNull()
-                if (newWeight == null || !newWeight.isFinite() || newWeight <= 0) {
+                val newWeight =
+                    weightField.text.toString().trim().toDoubleOrNull()
+
+                if (newWeight == null ||
+                    !newWeight.isFinite() ||
+                    newWeight <= 0
+                ) {
                     weightField.error = "Enter a valid weight"
                     return@setOnClickListener
                 }
@@ -541,7 +843,11 @@ class PetGrowthActivity : AppCompatActivity() {
                     val text = field.text.toString().trim()
                     if (text.isEmpty()) return 0.0
                     val number = text.toDoubleOrNull()
-                    return if (number != null && number > 0 && number.isFinite()) number else null
+                    return if (
+                        number != null &&
+                        number > 0 &&
+                        number.isFinite()
+                    ) number else null
                 }
 
                 val newHeight = parseOptional(heightField)
@@ -549,8 +855,16 @@ class PetGrowthActivity : AppCompatActivity() {
                 val newChest = parseOptional(chestField)
                 val newNeck = parseOptional(neckField)
 
-                if (newHeight == null || newLength == null || newChest == null || newNeck == null) {
-                    Toast.makeText(this, "Measurements must be positive numbers", Toast.LENGTH_SHORT).show()
+                if (newHeight == null ||
+                    newLength == null ||
+                    newChest == null ||
+                    newNeck == null
+                ) {
+                    Toast.makeText(
+                        this,
+                        "Measurements must be positive numbers",
+                        Toast.LENGTH_SHORT
+                    ).show()
                     return@setOnClickListener
                 }
 
@@ -569,15 +883,24 @@ class PetGrowthActivity : AppCompatActivity() {
                     .document(documentId)
                     .update(updates)
                     .addOnSuccessListener {
-                        Toast.makeText(this, "Record updated successfully", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            this,
+                            "Record updated successfully",
+                            Toast.LENGTH_SHORT
+                        ).show()
                         dialog.dismiss()
                         loadGrowthRecords()
                     }
                     .addOnFailureListener { error ->
-                        Toast.makeText(this, "Update failed: ${error.localizedMessage}", Toast.LENGTH_LONG).show()
+                        Toast.makeText(
+                            this,
+                            "Update failed: ${error.localizedMessage}",
+                            Toast.LENGTH_LONG
+                        ).show()
                     }
             }
         }
+
         dialog.show()
     }
 
@@ -591,11 +914,19 @@ class PetGrowthActivity : AppCompatActivity() {
                     .document(documentId)
                     .delete()
                     .addOnSuccessListener {
-                        Toast.makeText(this, "Record deleted successfully", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            this,
+                            "Record deleted successfully",
+                            Toast.LENGTH_SHORT
+                        ).show()
                         loadGrowthRecords()
                     }
                     .addOnFailureListener { error ->
-                        Toast.makeText(this, "Delete failed: ${error.localizedMessage}", Toast.LENGTH_LONG).show()
+                        Toast.makeText(
+                            this,
+                            "Delete failed: ${error.localizedMessage}",
+                            Toast.LENGTH_LONG
+                        ).show()
                     }
             }
             .setNegativeButton("Cancel", null)
@@ -604,15 +935,16 @@ class PetGrowthActivity : AppCompatActivity() {
 
     private fun makeCard(): LinearLayout {
         val card = LinearLayout(this)
-        val bg = GradientDrawable()
-        bg.setColor(cream)
-        bg.cornerRadius = dp(19).toFloat()
-        bg.setStroke(dp(1), Color.rgb(220, 199, 177))
-        card.background = bg
+        card.orientation = LinearLayout.VERTICAL
+        card.background = roundedBackground(
+            Color.WHITE, 23, border
+        )
+        card.elevation = dp(2).toFloat()
 
         val params = LinearLayout.LayoutParams(-1, -2)
-        params.bottomMargin = dp(12)
+        params.bottomMargin = dp(15)
         card.layoutParams = params
+
         return card
     }
 
@@ -632,6 +964,7 @@ class PetGrowthActivity : AppCompatActivity() {
             setTextColor(color)
             if (bold) setTypeface(null, Typeface.BOLD)
             setPadding(0, dp(3), 0, dp(3))
+            includeFontPadding = true
         }
     }
 
@@ -639,40 +972,65 @@ class PetGrowthActivity : AppCompatActivity() {
         return Button(this).apply {
             text = label
             setAllCaps(false)
+            textSize = 12f
             setTextColor(Color.WHITE)
-            backgroundTintList = android.content.res.ColorStateList.valueOf(color)
-            layoutParams = LinearLayout.LayoutParams(-1, dp(46)).apply {
-                topMargin = dp(7)
-            }
+            background = roundedBackground(color, 13)
+            backgroundTintList = null
+            stateListAnimator = null
+            typeface = Typeface.DEFAULT_BOLD
         }
     }
 
-    private fun calculateAge(dob: Long, onDate: Long = System.currentTimeMillis()): String {
-        val birth = Calendar.getInstance().apply { timeInMillis = dob }
-        val current = Calendar.getInstance().apply { timeInMillis = onDate }
+    private fun calculateAge(
+        dob: Long,
+        onDate: Long = System.currentTimeMillis()
+    ): String {
+        val birth = Calendar.getInstance().apply {
+            timeInMillis = dob
+        }
+        val current = Calendar.getInstance().apply {
+            timeInMillis = onDate
+        }
 
-        var years = current.get(Calendar.YEAR) - birth.get(Calendar.YEAR)
-        var months = current.get(Calendar.MONTH) - birth.get(Calendar.MONTH)
+        var years =
+            current.get(Calendar.YEAR) - birth.get(Calendar.YEAR)
+        var months =
+            current.get(Calendar.MONTH) - birth.get(Calendar.MONTH)
 
-        if (current.get(Calendar.DAY_OF_MONTH) < birth.get(Calendar.DAY_OF_MONTH)) months--
+        if (current.get(Calendar.DAY_OF_MONTH) <
+            birth.get(Calendar.DAY_OF_MONTH)
+        ) {
+            months--
+        }
+
         if (months < 0) {
             years--
             months += 12
         }
+
         if (years < 0) return "Invalid date"
 
-        return if (years == 0) "$months months" else "$years years, $months months"
+        return if (years == 0) {
+            "$months months"
+        } else {
+            "$years years, $months months"
+        }
     }
 
-    private fun readMeasurement(document: DocumentSnapshot, field: String): Double {
+    private fun readMeasurement(
+        document: DocumentSnapshot,
+        field: String
+    ): Double {
         return document.getDouble(field)
             ?: document.getLong(field)?.toDouble()
             ?: 0.0
     }
 
-    private fun formatNumber(value: Double): String =
-        String.format(Locale.getDefault(), "%.2f", value)
+    private fun formatNumber(value: Double): String {
+        return String.format(Locale.getDefault(), "%.2f", value)
+    }
 
-    private fun dp(value: Int): Int =
-        (value * resources.displayMetrics.density).toInt()
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
+    }
 }
