@@ -2,211 +2,170 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F7F2"
-    android:fillViewport="true">
+    android:background="#30221C"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="18dp">
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="90dp"
+        android:paddingBottom="30dp">
+
+        <ImageView
+            android:id="@+id/growthHeroImage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:maxHeight="290dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/growbabay"
+            android:contentDescription="Pet growth"
+            android:background="#49352A" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="19dp"
+            android:layout_marginTop="14dp"
+            android:background="#49352A">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="PET GROWTH ANALYTICS"
+                android:textColor="#D9B995"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.12" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Growing Up,\\nOne Paw at a Time 🐾"
+                android:textColor="#FFF7EC"
+                android:textSize="25sp"
+                android:textStyle="bold"
+                android:layout_marginTop="7dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Keep track of every little milestone."
+                android:textColor="#E4CFBA"
+                android:textSize="14sp"
+                android:layout_marginTop="7dp" />
+        </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="🐾 Pet Growth &amp; Development"
-            android:textColor="#24543D"
-            android:textSize="25sp"
-            android:textStyle="bold"
-            android:paddingBottom="6dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Track your pet's physical development and progress over time."
-            android:textColor="#68776B"
+            android:text="GROWTH AT A GLANCE"
+            android:textColor="#E8CDB0"
             android:textSize="14sp"
-            android:paddingBottom="18dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="ADD GROWTH RECORD"
-            android:textColor="#24543D"
-            android:textSize="17sp"
             android:textStyle="bold"
-            android:paddingBottom="10dp" />
+            android:letterSpacing="0.10"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="10dp" />
 
-        <EditText
-            android:id="@+id/etGrowthPetName"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Pet name"
-            android:inputType="textCapWords"
-            android:padding="13dp"
-            android:backgroundTint="#6C9B78" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="17dp"
+            android:background="#F8F0E5">
 
-        <Button
-            android:id="@+id/btnGrowthDob"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Select Date of Birth"
-            android:textColor="#FFFFFF"
-            android:textAllCaps="false"
-            android:backgroundTint="#527D5D"
-            android:layout_marginTop="8dp" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="LATEST RECORDED WEIGHT"
+                    android:textColor="#887466"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvCurrentWeight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="-- kg"
+                    android:textColor="#49352A"
+                    android:textSize="27sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="7dp" />
+
+                <TextView
+                    android:id="@+id/tvWeightChange"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Waiting for records"
+                    android:textColor="#78977F"
+                    android:textSize="12sp"
+                    android:layout_marginTop="5dp" />
+            </LinearLayout>
+
+            <com.example.petcareaisys.GrowthRingView
+                android:id="@+id/growthRing"
+                android:layout_width="132dp"
+                android:layout_height="132dp" />
+        </LinearLayout>
 
         <TextView
-            android:id="@+id/tvGrowthDob"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Date of birth not selected"
-            android:textColor="#526357"
-            android:padding="5dp" />
-
-        <EditText
-            android:id="@+id/etGrowthWeight"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Weight (kg) *"
-            android:inputType="numberDecimal"
-            android:padding="13dp"
-            android:backgroundTint="#6C9B78" />
-
-        <EditText
-            android:id="@+id/etGrowthHeight"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Height (cm)"
-            android:inputType="numberDecimal"
-            android:padding="13dp"
-            android:backgroundTint="#6C9B78" />
-
-        <EditText
-            android:id="@+id/etGrowthLength"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Body length (cm)"
-            android:inputType="numberDecimal"
-            android:padding="13dp"
-            android:backgroundTint="#6C9B78" />
-
-        <EditText
-            android:id="@+id/etGrowthChest"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Chest measurement (cm)"
-            android:inputType="numberDecimal"
-            android:padding="13dp"
-            android:backgroundTint="#6C9B78" />
-
-        <EditText
-            android:id="@+id/etGrowthNeck"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Neck measurement (cm)"
-            android:inputType="numberDecimal"
-            android:padding="13dp"
-            android:backgroundTint="#6C9B78" />
-
-        <Button
-            android:id="@+id/btnGrowthDate"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Select Measurement Date"
-            android:textColor="#FFFFFF"
-            android:textAllCaps="false"
-            android:backgroundTint="#527D5D"
-            android:layout_marginTop="8dp" />
-
-        <TextView
-            android:id="@+id/tvGrowthSelectedDate"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Selected Date"
-            android:textColor="#526357"
-            android:padding="5dp" />
-
-        <EditText
-            android:id="@+id/etGrowthMilestone"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Development milestone (optional)"
-            android:inputType="textCapSentences"
-            android:padding="13dp"
-            android:backgroundTint="#6C9B78" />
-
-        <EditText
-            android:id="@+id/etGrowthNotes"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Notes (optional)"
-            android:inputType="textCapSentences|textMultiLine"
-            android:minLines="2"
-            android:gravity="top"
-            android:padding="13dp"
-            android:backgroundTint="#6C9B78" />
-
-        <Button
-            android:id="@+id/btnSaveGrowth"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:text="Save Growth Record"
-            android:textColor="#FFFFFF"
-            android:textAllCaps="false"
+            android:text="GROWTH INSIGHTS"
+            android:textColor="#E8CDB0"
+            android:textSize="14sp"
             android:textStyle="bold"
-            android:backgroundTint="#24543D"
-            android:layout_marginTop="12dp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="#D9E3D8"
-            android:layout_marginTop="22dp"
-            android:layout_marginBottom="18dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="GROWTH OVERVIEW"
-            android:textColor="#24543D"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:letterSpacing="0.10"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="10dp" />
 
         <TextView
             android:id="@+id/tvGrowthSummary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Your pet growth summary will appear here."
-            android:textColor="#35483A"
-            android:textSize="15sp"
-            android:background="#FFFFFF"
-            android:padding="16dp"
-            android:layout_marginTop="10dp" />
+            android:text="Your pet's growth insights will appear here."
+            android:textColor="#49352A"
+            android:textSize="14sp"
+            android:padding="17dp"
+            android:background="#F8F0E5" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="WEIGHT PROGRESS CHART"
-            android:textColor="#24543D"
-            android:textSize="17sp"
+            android:text="WEIGHT PROGRESS"
+            android:textColor="#E8CDB0"
+            android:textSize="14sp"
             android:textStyle="bold"
-            android:layout_marginTop="22dp"
+            android:letterSpacing="0.10"
+            android:layout_marginTop="25dp"
             android:layout_marginBottom="8dp" />
 
         <TextView
             android:id="@+id/tvGrowthChartEmpty"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Add at least two weight records to see progress."
-            android:textColor="#68776B"
-            android:padding="8dp" />
+            android:text="Add at least two weight records to see your progress chart."
+            android:textColor="#E4CFBA"
+            android:textSize="13sp"
+            android:paddingBottom="8dp" />
 
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="220dp"
-            android:background="#FFFFFF"
-            android:padding="8dp">
+            android:layout_height="230dp"
+            android:padding="10dp"
+            android:background="#F8F0E5">
 
             <com.example.petcareaisys.GrowthChartView
                 android:id="@+id/growthChart"
@@ -217,19 +176,161 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="MEASUREMENT HISTORY"
-            android:textColor="#24543D"
-            android:textSize="18sp"
+            android:text="ADD A GROWTH RECORD"
+            android:textColor="#E8CDB0"
+            android:textSize="14sp"
             android:textStyle="bold"
-            android:layout_marginTop="24dp"
-            android:paddingBottom="8dp" />
+            android:letterSpacing="0.10"
+            android:layout_marginTop="27dp"
+            android:layout_marginBottom="10dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="17dp"
+            android:background="#F8F0E5">
+
+            <EditText
+                android:id="@+id/etGrowthPetName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Pet name"
+                android:inputType="textCapWords"
+                android:padding="13dp"
+                android:backgroundTint="#B58B63" />
+
+            <Button
+                android:id="@+id/btnGrowthDob"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Select Date of Birth"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#70452F"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/tvGrowthDob"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Date of birth not selected"
+                android:textColor="#887466"
+                android:padding="7dp" />
+
+            <EditText
+                android:id="@+id/etGrowthWeight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Weight (kg) *"
+                android:inputType="numberDecimal"
+                android:padding="13dp"
+                android:backgroundTint="#B58B63" />
+
+            <EditText
+                android:id="@+id/etGrowthHeight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Height (cm)"
+                android:inputType="numberDecimal"
+                android:padding="13dp"
+                android:backgroundTint="#B58B63" />
+
+            <EditText
+                android:id="@+id/etGrowthLength"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Body length (cm)"
+                android:inputType="numberDecimal"
+                android:padding="13dp"
+                android:backgroundTint="#B58B63" />
+
+            <EditText
+                android:id="@+id/etGrowthChest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Chest measurement (cm)"
+                android:inputType="numberDecimal"
+                android:padding="13dp"
+                android:backgroundTint="#B58B63" />
+
+            <EditText
+                android:id="@+id/etGrowthNeck"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Neck measurement (cm)"
+                android:inputType="numberDecimal"
+                android:padding="13dp"
+                android:backgroundTint="#B58B63" />
+
+            <Button
+                android:id="@+id/btnGrowthDate"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Select Measurement Date"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#70452F"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/tvGrowthSelectedDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Measurement Date"
+                android:textColor="#887466"
+                android:padding="7dp" />
+
+            <EditText
+                android:id="@+id/etGrowthMilestone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Development milestone (optional)"
+                android:inputType="textCapSentences"
+                android:padding="13dp"
+                android:backgroundTint="#B58B63" />
+
+            <EditText
+                android:id="@+id/etGrowthNotes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Notes (optional)"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minLines="2"
+                android:gravity="top"
+                android:padding="13dp"
+                android:backgroundTint="#B58B63" />
+
+            <Button
+                android:id="@+id/btnSaveGrowth"
+                android:layout_width="match_parent"
+                android:layout_height="53dp"
+                android:text="Save Growth Record"
+                android:textAllCaps="false"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#49352A"
+                android:layout_marginTop="13dp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="GROWTH &amp; MEASUREMENT HISTORY"
+            android:textColor="#E8CDB0"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08"
+            android:layout_marginTop="26dp"
+            android:layout_marginBottom="10dp" />
 
         <TextView
             android:id="@+id/tvGrowthEmpty"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="No growth records yet."
-            android:textColor="#68776B"
+            android:text="No growth records yet. Add your first measurement above."
+            android:textColor="#E4CFBA"
+            android:textSize="13sp"
             android:padding="10dp" />
 
         <LinearLayout
