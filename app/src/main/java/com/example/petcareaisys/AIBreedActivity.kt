@@ -30,6 +30,7 @@ class AIBreedActivity : AppCompatActivity() {
     private lateinit var imagePreview: ImageView
     private lateinit var petImageCard: FrameLayout
     private lateinit var txtBreedResult: TextView
+    private lateinit var txtBreedSuggestions: TextView
     private lateinit var btnSelectImage: Button
     private lateinit var btnIdentifyBreed: Button
 
@@ -41,7 +42,6 @@ class AIBreedActivity : AppCompatActivity() {
         private const val IMAGE_SIZE = 224
     }
 
-    private val brown = Color.rgb(73, 53, 42)
     private val maroon = Color.rgb(135, 77, 90)
     private val softMaroon = Color.rgb(241, 221, 224)
     private val border = Color.rgb(239, 222, 215)
@@ -61,7 +61,10 @@ class AIBreedActivity : AppCompatActivity() {
                         imagePreview.setImageBitmap(bitmap)
 
                         txtBreedResult.text =
-                            "Image selected successfully! 🐾\n\nTap Identify My Pet to start the AI analysis."
+                            "Image selected successfully! 🐾\n\nTap Identify Breed to start AI analysis."
+
+                        txtBreedSuggestions.text =
+                            "Your breed-specific care suggestions will appear here after identification."
                     } else {
                         Toast.makeText(
                             this,
@@ -86,6 +89,7 @@ class AIBreedActivity : AppCompatActivity() {
         imagePreview = findViewById(R.id.imagePreview)
         petImageCard = findViewById(R.id.petImageCard)
         txtBreedResult = findViewById(R.id.txtBreedResult)
+        txtBreedSuggestions = findViewById(R.id.txtBreedSuggestions)
 
         btnSelectImage = findViewById(R.id.btnSelectImage)
         btnIdentifyBreed = findViewById(R.id.btnIdentifyBreed)
@@ -118,9 +122,12 @@ class AIBreedActivity : AppCompatActivity() {
             txtBreedResult.text =
                 "AI Breed Identification is ready! 🌟\n\nSelect your pet's photo to begin."
 
+            txtBreedSuggestions.text =
+                "Your pet care guide will appear here after breed identification."
+
         } catch (e: Exception) {
             txtBreedResult.text =
-                "Image selection is available, but the AI model could not load."
+                "AI model could not load. Please check model files."
 
             Toast.makeText(
                 this,
@@ -137,28 +144,27 @@ class AIBreedActivity : AppCompatActivity() {
             25,
             border
         )
+
         petImageCard.clipToOutline = true
 
         imagePreview.background = roundedBackground(
             Color.rgb(244, 230, 222),
             21
         )
+
         imagePreview.clipToOutline = true
 
-        txtBreedResult.background = roundedBackground(
-            Color.WHITE,
-            18,
-            border
-        )
-
+        txtBreedResult.background = null
         txtBreedResult.setPadding(
-            dp(15),
-            dp(14),
-            dp(15),
-            dp(14)
+            dp(2), dp(4), dp(2), dp(4)
         )
-
         txtBreedResult.setLineSpacing(dp(5).toFloat(), 1f)
+
+        txtBreedSuggestions.background = null
+        txtBreedSuggestions.setPadding(
+            dp(2), dp(4), dp(2), dp(4)
+        )
+        txtBreedSuggestions.setLineSpacing(dp(5).toFloat(), 1f)
 
         styleButton(
             btnSelectImage,
@@ -301,48 +307,57 @@ class AIBreedActivity : AppCompatActivity() {
             val breed = breedLabels[bestIndex]
             val confidence = probabilities[bestIndex] * 100f
 
-            val species = if (isCatBreed(breed)) "Cat 🐱" else "Dog 🐶"
+            val species = if (isCatBreed(breed)) {
+                "Cat 🐱"
+            } else {
+                "Dog 🐶"
+            }
 
             val cleanBreed = breed.replace("_", " ")
-
             val suggestions = getBreedCareSuggestions(breed)
 
+            // Highlighted AI identification card
             txtBreedResult.text = """
                 🐾  SPECIES
+
                 $species
 
                 🏅  PREDICTED BREED
+
                 $cleanBreed
 
                 📊  CONFIDENCE
+
                 ${String.format(Locale.getDefault(), "%.2f", confidence)}%
 
-                ✨  IDENTIFICATION COMPLETED!
+                ✓  Identification completed!
+            """.trimIndent()
 
-                ━━━━━━━━━━━━━━━━━━━
-
-                💡  YOUR PET CARE GUIDE
-
+            // Separate care suggestions card
+            txtBreedSuggestions.text = """
                 ℹ️  ABOUT THIS BREED
+
                 ${suggestions.about}
 
                 🥣  FOOD & NUTRITION
+
                 ${suggestions.food}
 
                 🧼  GROOMING
+
                 ${suggestions.grooming}
 
                 🎾  EXERCISE & ACTIVITY
+
                 ${suggestions.activity}
 
                 🩺  HEALTH REMINDER
+
                 ${suggestions.health}
 
-                ━━━━━━━━━━━━━━━━━━━
+                ❤️  Love your pet and keep them healthy!
 
-                ❤️ Love your pet and keep them healthy!
-                
-                Note: AI predictions are estimates. Care needs can vary between individual pets.
+                Note: These are general care suggestions. Individual pet needs may vary.
             """.trimIndent()
 
         } catch (e: Exception) {
@@ -362,7 +377,9 @@ class AIBreedActivity : AppCompatActivity() {
         val health: String
     )
 
-    private fun getBreedCareSuggestions(breed: String): BreedSuggestions {
+    private fun getBreedCareSuggestions(
+        breed: String
+    ): BreedSuggestions {
 
         val name = breed.lowercase(Locale.ROOT)
             .replace("_", " ")
@@ -407,69 +424,6 @@ class AIBreedActivity : AppCompatActivity() {
             "egyptian mau" ->
                 "Egyptian Maus are athletic cats with spotted coats."
 
-            "beagle" ->
-                "Beagles are friendly dogs with a strong sense of smell."
-
-            "chihuahua" ->
-                "Chihuahuas are small dogs with lively personalities."
-
-            "pomeranian" ->
-                "Pomeranians are small dogs with fluffy double coats."
-
-            "pug" ->
-                "Pugs are affectionate dogs with short noses."
-
-            "boxer" ->
-                "Boxers are playful and energetic dogs."
-
-            "german shepherd" ->
-                "German Shepherds are intelligent and active working dogs."
-
-            "golden retriever" ->
-                "Golden Retrievers are friendly and active family dogs."
-
-            "labrador retriever" ->
-                "Labradors are friendly, energetic and food-loving dogs."
-
-            "yorkshire terrier" ->
-                "Yorkshire Terriers are small dogs with long silky coats."
-
-            "shiba inu" ->
-                "Shiba Inus are alert and independent dogs."
-
-            "samoyed" ->
-                "Samoyeds have thick coats and enjoy active companionship."
-
-            "saint bernard" ->
-                "Saint Bernards are large, generally gentle dogs."
-
-            "great pyrenees" ->
-                "Great Pyrenees dogs are large dogs with thick coats."
-
-            "newfoundland" ->
-                "Newfoundlands are large dogs known for their gentle nature."
-
-            "basset hound" ->
-                "Basset Hounds are calm dogs with long ears."
-
-            "english cocker spaniel" ->
-                "Cocker Spaniels are friendly dogs with feathered coats."
-
-            "scottish terrier" ->
-                "Scottish Terriers are confident dogs with a wiry coat."
-
-            "staffordshire bull terrier" ->
-                "Staffordshire Bull Terriers are muscular and affectionate dogs."
-
-            "miniature pinscher" ->
-                "Miniature Pinschers are alert and energetic small dogs."
-
-            "keeshond" ->
-                "Keeshonds have thick coats and enjoy family companionship."
-
-            "havanese" ->
-                "Havanese dogs are friendly companions with silky coats."
-
             else -> if (cat) {
                 "This cat breed has its own personality and care needs."
             } else {
@@ -504,7 +458,7 @@ class AIBreedActivity : AppCompatActivity() {
 
             "bengal", "abyssinian", "siamese",
             "boxer", "beagle", "german shepherd",
-            "labrador retriever", "border collie" ->
+            "labrador retriever" ->
                 "Provide regular interactive play, appropriate exercise and activities that keep your pet mentally engaged."
 
             "pug", "bulldog", "french bulldog" ->
