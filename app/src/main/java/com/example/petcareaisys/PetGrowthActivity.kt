@@ -291,9 +291,13 @@ class PetGrowthActivity : AppCompatActivity() {
                     val firstWeight = readMeasurement(first, "weightKg")
                     val latestWeight = readMeasurement(latest, "weightKg")
                     val difference = latestWeight - firstWeight
-                    val percentage = if (firstWeight > 0) {
-                        (kotlin.math.abs(difference) / firstWeight * 100).toFloat()
-                    } else 0f
+
+                    // Keep percentage as Double to match formatNumber(Double).
+                    val percentage: Double = if (firstWeight > 0.0) {
+                        kotlin.math.abs(difference) / firstWeight * 100.0
+                    } else {
+                        0.0
+                    }
 
                     tvCurrentWeight.text = "${formatNumber(latestWeight)} kg"
 
@@ -312,7 +316,7 @@ class PetGrowthActivity : AppCompatActivity() {
                     }
 
                     growthRing.setGrowthData(
-                        percentage,
+                        percentage.toFloat(),
                         ringValue,
                         "WEIGHT CHANGE"
                     )
