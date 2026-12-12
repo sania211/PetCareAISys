@@ -303,14 +303,46 @@ class AIBreedActivity : AppCompatActivity() {
 
             val species = if (isCatBreed(breed)) "Cat 🐱" else "Dog 🐶"
 
+            val cleanBreed = breed.replace("_", " ")
+
+            val suggestions = getBreedCareSuggestions(breed)
+
             txtBreedResult.text = """
-                🐾  Species: $species
+                🐾  SPECIES
+                $species
 
-                🏅  Predicted Breed: ${breed.replace("_", " ")}
+                🏅  PREDICTED BREED
+                $cleanBreed
 
-                📊  Confidence: ${String.format(Locale.getDefault(), "%.2f", confidence)}%
+                📊  CONFIDENCE
+                ${String.format(Locale.getDefault(), "%.2f", confidence)}%
 
-                ✨  Identification completed!
+                ✨  IDENTIFICATION COMPLETED!
+
+                ━━━━━━━━━━━━━━━━━━━
+
+                💡  YOUR PET CARE GUIDE
+
+                ℹ️  ABOUT THIS BREED
+                ${suggestions.about}
+
+                🥣  FOOD & NUTRITION
+                ${suggestions.food}
+
+                🧼  GROOMING
+                ${suggestions.grooming}
+
+                🎾  EXERCISE & ACTIVITY
+                ${suggestions.activity}
+
+                🩺  HEALTH REMINDER
+                ${suggestions.health}
+
+                ━━━━━━━━━━━━━━━━━━━
+
+                ❤️ Love your pet and keep them healthy!
+                
+                Note: AI predictions are estimates. Care needs can vary between individual pets.
             """.trimIndent()
 
         } catch (e: Exception) {
@@ -320,6 +352,184 @@ class AIBreedActivity : AppCompatActivity() {
                 Toast.LENGTH_LONG
             ).show()
         }
+    }
+
+    private data class BreedSuggestions(
+        val about: String,
+        val food: String,
+        val grooming: String,
+        val activity: String,
+        val health: String
+    )
+
+    private fun getBreedCareSuggestions(breed: String): BreedSuggestions {
+
+        val name = breed.lowercase(Locale.ROOT)
+            .replace("_", " ")
+            .trim()
+
+        val cat = isCatBreed(breed)
+
+        val about = when (name) {
+            "persian" ->
+                "Persian cats are known for their long coats and calm nature."
+
+            "maine coon" ->
+                "Maine Coons are large, friendly cats with thick coats."
+
+            "siamese" ->
+                "Siamese cats are social, active and vocal companions."
+
+            "bengal" ->
+                "Bengal cats are energetic and curious."
+
+            "ragdoll" ->
+                "Ragdolls are generally gentle and affectionate cats."
+
+            "sphynx" ->
+                "Sphynx cats have very little hair and need skin care."
+
+            "british shorthair" ->
+                "British Shorthairs are calm cats with a dense coat."
+
+            "russian blue" ->
+                "Russian Blue cats are known for their soft blue-grey coat."
+
+            "abyssinian" ->
+                "Abyssinians are active and curious cats."
+
+            "birman" ->
+                "Birmans are affectionate cats with a silky coat."
+
+            "bombay" ->
+                "Bombay cats are known for their shiny black coat."
+
+            "egyptian mau" ->
+                "Egyptian Maus are athletic cats with spotted coats."
+
+            "beagle" ->
+                "Beagles are friendly dogs with a strong sense of smell."
+
+            "chihuahua" ->
+                "Chihuahuas are small dogs with lively personalities."
+
+            "pomeranian" ->
+                "Pomeranians are small dogs with fluffy double coats."
+
+            "pug" ->
+                "Pugs are affectionate dogs with short noses."
+
+            "boxer" ->
+                "Boxers are playful and energetic dogs."
+
+            "german shepherd" ->
+                "German Shepherds are intelligent and active working dogs."
+
+            "golden retriever" ->
+                "Golden Retrievers are friendly and active family dogs."
+
+            "labrador retriever" ->
+                "Labradors are friendly, energetic and food-loving dogs."
+
+            "yorkshire terrier" ->
+                "Yorkshire Terriers are small dogs with long silky coats."
+
+            "shiba inu" ->
+                "Shiba Inus are alert and independent dogs."
+
+            "samoyed" ->
+                "Samoyeds have thick coats and enjoy active companionship."
+
+            "saint bernard" ->
+                "Saint Bernards are large, generally gentle dogs."
+
+            "great pyrenees" ->
+                "Great Pyrenees dogs are large dogs with thick coats."
+
+            "newfoundland" ->
+                "Newfoundlands are large dogs known for their gentle nature."
+
+            "basset hound" ->
+                "Basset Hounds are calm dogs with long ears."
+
+            "english cocker spaniel" ->
+                "Cocker Spaniels are friendly dogs with feathered coats."
+
+            "scottish terrier" ->
+                "Scottish Terriers are confident dogs with a wiry coat."
+
+            "staffordshire bull terrier" ->
+                "Staffordshire Bull Terriers are muscular and affectionate dogs."
+
+            "miniature pinscher" ->
+                "Miniature Pinschers are alert and energetic small dogs."
+
+            "keeshond" ->
+                "Keeshonds have thick coats and enjoy family companionship."
+
+            "havanese" ->
+                "Havanese dogs are friendly companions with silky coats."
+
+            else -> if (cat) {
+                "This cat breed has its own personality and care needs."
+            } else {
+                "This dog breed has its own personality and care needs."
+            }
+        }
+
+        val food = if (cat) {
+            "Provide complete, age-appropriate cat food, fresh water and suitable meal portions. Avoid sudden diet changes."
+        } else {
+            "Provide complete, age-appropriate dog food, fresh water and suitable meal portions. Avoid sudden diet changes."
+        }
+
+        val grooming = when (name) {
+
+            "persian", "maine coon", "ragdoll", "birman",
+            "pomeranian", "samoyed", "great pyrenees",
+            "newfoundland", "keeshond" ->
+                "Brush the coat regularly to reduce tangles and loose fur. Check ears and nails too."
+
+            "sphynx" ->
+                "Gently clean the skin as advised by your vet. Protect your pet from extreme temperatures."
+
+            "yorkshire terrier", "havanese", "shih tzu" ->
+                "Brush the coat regularly and arrange professional grooming when needed."
+
+            else ->
+                "Brush regularly according to coat type. Keep nails trimmed and check ears, eyes and teeth."
+        }
+
+        val activity = when (name) {
+
+            "bengal", "abyssinian", "siamese",
+            "boxer", "beagle", "german shepherd",
+            "labrador retriever", "border collie" ->
+                "Provide regular interactive play, appropriate exercise and activities that keep your pet mentally engaged."
+
+            "pug", "bulldog", "french bulldog" ->
+                "Choose gentle activity and avoid strenuous exercise in hot or humid weather. Watch for breathing difficulty."
+
+            "persian", "ragdoll", "british shorthair" ->
+                "Encourage gentle daily play with toys and short interactive activities."
+
+            else ->
+                "Provide regular age-appropriate play, movement and mental stimulation. Adjust activity to your pet's needs."
+        }
+
+        val health = if (cat) {
+            "Arrange routine veterinary checkups, dental care and vaccinations. Ask your vet about any breed-specific screening."
+        } else {
+            "Arrange routine veterinary checkups, dental care and vaccinations. Ask your vet about suitable breed-specific screening."
+        }
+
+        return BreedSuggestions(
+            about = about,
+            food = food,
+            grooming = grooming,
+            activity = activity,
+            health = health
+        )
     }
 
     private fun resizeWithPadding(source: Bitmap): Bitmap {
@@ -373,7 +583,9 @@ class AIBreedActivity : AppCompatActivity() {
             "Sphynx"
         )
 
-        return breed in catBreeds
+        return catBreeds.any {
+            it.equals(breed, ignoreCase = true)
+        }
     }
 
     override fun onDestroy() {
