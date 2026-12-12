@@ -1,4 +1,3 @@
-
 package com.example.petcareaisys
 
 import android.app.DatePickerDialog
@@ -403,10 +402,13 @@ class PetGrowthActivity : AppCompatActivity() {
                     tvWeightChange.text = when {
                         firstPetRecords.size < 2 ->
                             "Add another record to compare"
+
                         difference > 0 ->
                             "↗ +${formatNumber(difference)} kg recorded"
+
                         difference < 0 ->
                             "↘ -${formatNumber(-difference)} kg recorded"
+
                         else ->
                             "No recorded weight change"
                     }
@@ -515,10 +517,13 @@ class PetGrowthActivity : AppCompatActivity() {
         val message = when {
             petRecords.size < 2 ->
                 "Add another measurement to compare the trend."
+
             difference > 0 ->
                 "Recorded change: +${formatNumber(difference)} kg"
+
             difference < 0 ->
                 "Recorded change: -${formatNumber(-difference)} kg. If this continues, discuss it with your vet."
+
             else ->
                 "No difference between the first and latest records."
         }
