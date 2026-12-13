@@ -10,12 +10,14 @@
         android:name=".PetCareApplication"
         android:allowBackup="true"
         android:label="PetCare AI"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.PetCareAISys">
 
-        <!-- Login -->
+        <!-- Splash Screen - Launcher -->
         <activity
-            android:name=".LoginActivity"
+            android:name=".SplashActivity"
             android:exported="true">
 
             <intent-filter>
@@ -24,6 +26,11 @@
             </intent-filter>
 
         </activity>
+
+        <!-- Login -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false" />
 
         <!-- Dashboard -->
         <activity
