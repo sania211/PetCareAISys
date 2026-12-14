@@ -2,97 +2,58 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F6F0"
+    android:background="#F8EDE1"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="18dp">
 
-        <!-- Welcome Section -->
+        <!-- HEADER -->
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="🐾 Pet Mood Detective"
-            android:textColor="#24543D"
-            android:textSize="27sp"
+            android:text="🐾 Emotion Detective"
+            android:textColor="#814650"
+            android:textSize="26sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Every paw has a story, and every expression has something to discover! 💚"
-            android:textColor="#657168"
-            android:textSize="15sp"
-            android:lineSpacingExtra="4dp" />
+            android:layout_marginTop="5dp"
+            android:text="Understand your pet's expressions."
+            android:textColor="#76665A"
+            android:textSize="14sp" />
 
-        <!-- Introduction Card -->
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:background="#E6EFE5"
-            android:orientation="vertical"
-            android:padding="18dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="🐶  🐱  🐰"
-                android:textSize="35sp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="center"
-                android:text="Ready to discover your pet's mood?"
-                android:textColor="#24543D"
-                android:textSize="19sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center"
-                android:text="Upload a cute picture and let our AI detective explore its visible expression. Let's see what your furry friend might be showing! ✨"
-                android:textColor="#526456"
-                android:textSize="14sp"
-                android:lineSpacingExtra="4dp" />
-
-        </LinearLayout>
-
-        <!-- Image Selection Card -->
+        <!-- IMAGE CARD -->
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:background="#FFFFFF"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="16dp"
+            android:background="@drawable/bg_emotion_card"
+            android:elevation="3dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="📸 Meet Your Little Detective!"
-                android:textColor="#24543D"
+                android:text="Choose a pet photo"
+                android:textColor="#814650"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
             <ImageView
                 android:id="@+id/imagePreview"
                 android:layout_width="match_parent"
-                android:layout_height="250dp"
+                android:layout_height="230dp"
                 android:layout_marginTop="14dp"
-                android:background="#EDE9DE"
+                android:background="#EAD8C9"
                 android:contentDescription="Selected pet image"
                 android:scaleType="centerCrop"
                 android:src="@android:drawable/ic_menu_gallery" />
@@ -100,73 +61,71 @@
             <Button
                 android:id="@+id/btnSelectImage"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:backgroundTint="#78977F"
-                android:text="📷  Choose Your Pet's Picture"
+                android:layout_height="50dp"
+                android:layout_marginTop="14dp"
+                android:backgroundTint="#A66D76"
+                android:text="📷  Choose Photo"
                 android:textColor="#FFFFFF"
-                android:textAllCaps="false"
-                android:textStyle="bold" />
+                android:textSize="14sp" />
 
             <Button
                 android:id="@+id/btnAnalyze"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:backgroundTint="#24543D"
+                android:layout_height="50dp"
+                android:layout_marginTop="9dp"
+                android:backgroundTint="#814650"
                 android:enabled="false"
-                android:text="✨  Discover My Pet's Mood"
+                android:text="Analyze Emotion"
                 android:textColor="#FFFFFF"
-                android:textAllCaps="false"
-                android:textStyle="bold" />
+                android:textSize="14sp" />
 
             <ProgressBar
                 android:id="@+id/progressBar"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="14dp"
                 android:visibility="gone" />
 
         </LinearLayout>
 
-        <!-- Result Card -->
+        <!-- RESULT CARD -->
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:background="#EDF3ED"
-            android:gravity="center"
+            android:layout_marginTop="18dp"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:gravity="center"
+            android:padding="20dp"
+            android:background="@drawable/bg_emotion_result">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="✨ YOUR PET'S MOOD REVEAL ✨"
-                android:textColor="#24543D"
-                android:textSize="16sp"
+                android:text="EMOTION RESULT"
+                android:textColor="#814650"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvEmoji"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
+                android:layout_marginTop="12dp"
                 android:gravity="center"
-                android:text="🐶"
-                android:textSize="65sp" />
+                android:text="🐾"
+                android:textSize="58sp" />
 
             <TextView
                 android:id="@+id/tvResult"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:gravity="center"
-                android:text="Your pet's mood will appear here!"
-                android:textColor="#24543D"
+                android:text="Select a photo to begin"
+                android:textColor="#814650"
                 android:textSize="21sp"
                 android:textStyle="bold" />
 
@@ -174,67 +133,54 @@
                 android:id="@+id/tvConfidence"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="8dp"
                 android:gravity="center"
-                android:textColor="#526456"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:textColor="#59463D"
+                android:textSize="13sp" />
 
             <ProgressBar
                 android:id="@+id/scoreProgress"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
-                android:layout_height="10dp"
+                android:layout_height="9dp"
                 android:layout_marginTop="12dp"
                 android:max="100"
                 android:progress="0"
-                android:progressTint="#78977F"
-                android:progressBackgroundTint="#D4DED2" />
+                android:progressTint="#814650"
+                android:progressBackgroundTint="#DCC5BA" />
 
             <TextView
                 android:id="@+id/tvStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="14dp"
                 android:gravity="center"
-                android:text="Your little AI detective is getting ready! 🐾"
-                android:textColor="#29352D"
-                android:textSize="15sp"
-                android:lineSpacingExtra="4dp" />
+                android:text="Your result will appear here."
+                android:textColor="#59463D"
+                android:textSize="13sp" />
 
             <TextView
                 android:id="@+id/tvTip"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
-                android:background="#FFFFFF"
-                android:padding="15dp"
-                android:text="A lovely little suggestion for your furry friend will appear here. 💚"
-                android:textColor="#526456"
-                android:textSize="14sp"
-                android:lineSpacingExtra="4dp" />
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_emotion_tip"
+                android:padding="14dp"
+                android:text="💡 Your pet care tip will appear here."
+                android:textColor="#59463D"
+                android:textSize="13sp" />
 
         </LinearLayout>
 
-        <!-- Footer -->
+        <!-- FOOTER -->
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="16dp"
             android:gravity="center"
-            android:text="Made with 💚 for the love of every little paw!"
-            android:textColor="#24543D"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="center"
-            android:text="AI predictions are estimates of visible expressions, not confirmed emotions. Always consider your pet's overall body language and behavior."
-            android:textColor="#718074"
+            android:text="AI estimates visible expressions, not confirmed emotions."
+            android:textColor="#76665A"
             android:textSize="11sp" />
 
     </LinearLayout>

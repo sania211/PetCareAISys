@@ -57,24 +57,22 @@ class PetEmotionActivity : AppCompatActivity() {
                         selectedBitmap = bitmap
                         imagePreview.setImageBitmap(bitmap)
 
-                        tvStatus.text =
-                            "Your adorable pet is ready for its mood check! 🐾"
-
-                        tvResult.text = "Your pet's mood will appear here!"
-                        tvEmoji.text = "🐶"
+                        tvResult.text = "Ready to analyze"
+                        tvEmoji.text = "🐾"
                         tvConfidence.text = ""
-                        tvTip.text = "Tap Analyze to discover what your pet's expression resembles."
+                        tvStatus.text = "Photo selected."
+                        tvTip.text = "💡 Tap Analyze Emotion."
 
                         scoreProgress.progress = 0
 
                         updateAnalyzeButton()
 
                     } else {
-                        tvStatus.text = "Oops! We couldn't load this picture. Try another one."
+                        tvStatus.text = "Could not load image."
                     }
 
                 } catch (e: Exception) {
-                    tvStatus.text = "Image error: ${e.message}"
+                    tvStatus.text = "Image could not be opened."
                 }
             }
         }
@@ -111,7 +109,7 @@ class PetEmotionActivity : AppCompatActivity() {
 
     private fun loadAIModel() {
 
-        tvStatus.text = "Getting your little detective ready... 🐾"
+        tvStatus.text = "Loading AI model..."
 
         executor.execute {
 
@@ -133,7 +131,7 @@ class PetEmotionActivity : AppCompatActivity() {
 
                 runOnUiThread {
                     modelReady = true
-                    tvStatus.text = "Yay! Your Pet Mood Detective is ready! ✨"
+                    tvStatus.text = "AI model ready."
                     updateAnalyzeButton()
                 }
 
@@ -141,9 +139,7 @@ class PetEmotionActivity : AppCompatActivity() {
 
                 runOnUiThread {
                     modelReady = false
-                    tvStatus.text =
-                        "Model loading failed: ${e.message}"
-
+                    tvStatus.text = "AI model could not load."
                     updateAnalyzeButton()
                 }
             }
@@ -164,9 +160,10 @@ class PetEmotionActivity : AppCompatActivity() {
         progressBar.visibility = View.VISIBLE
 
         tvEmoji.text = "🔍"
-        tvResult.text = "Detecting your pet's expression..."
+        tvResult.text = "Analyzing..."
         tvConfidence.text = ""
-        tvTip.text = "Our little AI detective is on the job! 🐾"
+        tvStatus.text = "Please wait."
+        tvTip.text = "💡 Checking your pet's expression."
 
         scoreProgress.progress = 0
 
@@ -190,57 +187,44 @@ class PetEmotionActivity : AppCompatActivity() {
 
                 val predictedLabel = labels[predictedIndex]
 
-                val modelScore = scores[predictedIndex] * 100f
-                val safeScore = modelScore.coerceIn(0f, 100f)
+                val safeScore = (scores[predictedIndex] * 100f)
+                    .coerceIn(0f, 100f)
 
                 runOnUiThread {
 
                     tvEmoji.text = getExpressionEmoji(predictedLabel)
 
-                    tvResult.text = when (predictedLabel) {
-                        "Happy" -> "Yay! Your Pet Looks Happy!"
-                        "Angry" -> "Oops! Your Pet Looks Upset!"
-                        "Relaxed" -> "Aww! Your Pet Looks Relaxed!"
-                        "Sad" -> "Your Pet May Need Some Love!"
-                        else -> "Expression Detected!"
-                    }
+                    tvResult.text = predictedLabel
 
                     tvConfidence.text = String.format(
                         Locale.US,
-                        "AI Model Score: %.2f%%",
+                        "AI Score: %.1f%%",
                         safeScore
                     )
 
                     scoreProgress.progress = safeScore.toInt()
 
-                    tvStatus.text =
-                        getExpressionMessage(predictedLabel)
+                    tvStatus.text = getExpressionMessage(predictedLabel)
 
-                    tvTip.text =
-                        getPetSuggestion(predictedLabel)
+                    tvTip.text = getPetSuggestion(predictedLabel)
                 }
 
             } catch (e: Exception) {
 
                 runOnUiThread {
-
-                    tvEmoji.text = "😿"
-                    tvResult.text = "Oops! Something went wrong."
+                    tvEmoji.text = "🐾"
+                    tvResult.text = "Analysis failed"
                     tvConfidence.text = ""
-                    tvTip.text = "Please try selecting another pet image."
-                    tvStatus.text = e.message ?: "Unknown error"
-
+                    tvTip.text = "💡 Please try another photo."
+                    tvStatus.text = "Could not analyze image."
                     scoreProgress.progress = 0
                 }
 
             } finally {
 
                 runOnUiThread {
-
                     progressBar.visibility = View.GONE
-
                     btnSelectImage.isEnabled = true
-
                     updateAnalyzeButton()
                 }
             }
@@ -248,9 +232,8 @@ class PetEmotionActivity : AppCompatActivity() {
     }
 
     private fun getExpressionEmoji(label: String): String {
-
         return when (label) {
-            "Happy" -> "😍"
+            "Happy" -> "😊"
             "Angry" -> "😠"
             "Relaxed" -> "😌"
             "Sad" -> "🥺"
@@ -259,56 +242,32 @@ class PetEmotionActivity : AppCompatActivity() {
     }
 
     private fun getExpressionMessage(label: String): String {
-
         return when (label) {
-
-            "Happy" ->
-                "Yay! Your furry friend looks cheerful! " +
-                        "This could be a lovely moment to enjoy together. 💚"
-
-            "Angry" ->
-                "Oops! Your pet's expression resembles the Angry category. " +
-                        "A calm and peaceful environment may help. 🌿"
-
-            "Relaxed" ->
-                "Aww! Your little companion looks peaceful. " +
-                        "Let them enjoy their cozy and comfortable moment. ☁️"
-
-            "Sad" ->
-                "Your little friend may need some extra attention. " +
-                        "Take a moment to check their needs and surroundings. 💛"
-
-            else ->
-                "Your AI Pet Detective has completed its analysis! 🐾"
+            "Happy" -> "Looks cheerful!"
+            "Angry" -> "Expression appears tense."
+            "Relaxed" -> "Looks calm and relaxed."
+            "Sad" -> "May need some extra attention."
+            else -> "Expression analyzed."
         }
     }
 
     private fun getPetSuggestion(label: String): String {
-
         return when (label) {
 
             "Happy" ->
-                "🎾 Make their day even brighter! " +
-                        "Try a fun play session, their favourite toy, " +
-                        "or some gentle attention. Your little buddy deserves it!"
+                "💡 Enjoy a little playtime together."
 
             "Angry" ->
-                "🌸 Give your pet some breathing room. " +
-                        "Reduce loud noises, avoid forcing interaction, " +
-                        "and let them settle down comfortably."
+                "💡 Give your pet some quiet space."
 
             "Relaxed" ->
-                "🛏️ Keep the peaceful vibes going! " +
-                        "Offer a cozy resting spot, fresh water, " +
-                        "and let your pet enjoy some quiet time."
+                "💡 Keep a comfortable resting spot."
 
             "Sad" ->
-                "💕 A little extra care can make a difference. " +
-                        "Check food, water and comfort, and spend some gentle time together. " +
-                        "If unusual behavior continues, consider asking a vet."
+                "💡 Check comfort, food and water."
 
             else ->
-                "Keep observing your pet's expressions and overall body language! 🐾"
+                "💡 Observe your pet's overall behavior."
         }
     }
 
