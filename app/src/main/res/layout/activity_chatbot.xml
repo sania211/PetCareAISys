@@ -6,17 +6,17 @@
     android:orientation="vertical"
     android:background="#F8EDE1">
 
-    <!-- HEADER -->
+    <!-- ROUNDED MAROON HEADER -->
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="#814650"
+        android:background="@drawable/bg_chat_header"
         android:paddingStart="18dp"
         android:paddingEnd="18dp"
         android:paddingTop="18dp"
-        android:paddingBottom="18dp"
+        android:paddingBottom="20dp"
         android:elevation="5dp">
 
         <LinearLayout
@@ -25,13 +25,13 @@
             android:orientation="horizontal"
             android:gravity="center_vertical">
 
-            <TextView
+            <ImageView
                 android:layout_width="44dp"
                 android:layout_height="44dp"
-                android:gravity="center"
-                android:text="🐾"
-                android:textSize="26sp"
-                android:background="#A66D76" />
+                android:padding="9dp"
+                android:src="@drawable/ic_chat_paw"
+                android:background="@drawable/bg_chat_paw"
+                android:contentDescription="Pet paw icon" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -59,26 +59,27 @@
 
             <Button
                 android:id="@+id/btnMenu"
-                android:layout_width="48dp"
+                android:layout_width="88dp"
                 android:layout_height="44dp"
                 android:minWidth="0dp"
-                android:text="☰"
-                android:textSize="20sp"
+                android:text="◷ History"
+                android:textSize="12sp"
+                android:textStyle="bold"
                 android:textColor="#FFFFFF"
-                android:backgroundTint="#A66D76"
+                android:background="@drawable/bg_chat_button"
                 android:insetTop="0dp"
                 android:insetBottom="0dp" />
 
             <Button
                 android:id="@+id/btnHeaderNewChat"
-                android:layout_width="wrap_content"
+                android:layout_width="48dp"
                 android:layout_height="44dp"
                 android:layout_marginStart="6dp"
                 android:minWidth="0dp"
                 android:text="+"
                 android:textSize="23sp"
                 android:textColor="#FFFFFF"
-                android:backgroundTint="#A66D76"
+                android:background="@drawable/bg_chat_button"
                 android:insetTop="0dp"
                 android:insetBottom="0dp" />
 
@@ -103,7 +104,7 @@
 
     </LinearLayout>
 
-    <!-- SIDEBAR PANEL -->
+    <!-- HISTORY SIDEBAR -->
 
     <LinearLayout
         android:id="@+id/sidebarPanel"
@@ -123,7 +124,9 @@
             android:textColor="#FFFFFF"
             android:textSize="14sp"
             android:textStyle="bold"
-            android:backgroundTint="#814650" />
+            android:background="@drawable/bg_chat_button"
+            android:insetTop="0dp"
+            android:insetBottom="0dp" />
 
         <TextView
             android:layout_width="match_parent"
