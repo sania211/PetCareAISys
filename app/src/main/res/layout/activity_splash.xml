@@ -1,44 +1,165 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/splashRoot"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
     android:background="#F8EDE1"
-    android:padding="28dp">
+    android:fillViewport="true"
+    android:scrollbars="none">
 
-    <ImageView
-        android:id="@+id/imgSplashLogo"
-        android:layout_width="400dp"
-        android:layout_height="300dp"
-        android:src="@drawable/petcare_banner"
-        android:scaleType="fitCenter"
-        android:contentDescription="PetCare Image" />
+    <LinearLayout
+        android:id="@+id/splashRoot"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="28dp"
+        android:paddingBottom="24dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="22dp"
-        android:text="PetCareAISys"
-        android:textColor="#814650"
-        android:textSize="32sp"
-        android:textStyle="bold" />
+        <!-- TOP BRANDING -->
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text="Smart Care. Happy Pets."
-        android:textColor="#75584B"
-        android:textSize="16sp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-    <ProgressBar
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="145dp"
-        android:layout_height="6dp"
-        android:layout_marginTop="40dp"
-        android:indeterminate="true"
-        android:indeterminateTint="#814650" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🐾"
+                android:textSize="27sp" />
 
-</LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="9dp"
+                android:text="PETCARE"
+                android:textColor="#814650"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.15" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SMART PET LIVING"
+                android:textColor="#A47768"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- MAIN HEADING -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="42dp"
+            android:text="A Little More Love,"
+            android:textColor="#49352A"
+            android:textSize="29sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:fontFamily="sans-serif" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:text="A Lot More Care."
+            android:textColor="#814650"
+            android:textSize="29sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:fontFamily="sans-serif" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Everything your furry friend needs,\nin one loving place."
+            android:textColor="#75584B"
+            android:textSize="15sp"
+            android:lineSpacingExtra="5dp"
+            android:gravity="center" />
+
+        <!-- DECORATIVE IMAGE CARD -->
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="285dp"
+            android:layout_marginTop="30dp"
+            android:background="@drawable/bg_splash_image"
+            android:elevation="10dp"
+            android:clipToOutline="true">
+
+            <ImageView
+                android:id="@+id/imgSplashLogo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/petcare_banner"
+                android:scaleType="fitCenter"
+                android:padding="8dp"
+                android:contentDescription="PetCare Banner" />
+
+        </FrameLayout>
+
+        <!-- APP NAME -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            android:text="PetCareAISys"
+            android:textColor="#814650"
+            android:textSize="31sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.02" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:text="♥  Health  •  Happiness  •  Love  ♥"
+            android:textColor="#75584B"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- BOTTOM LOADING SECTION -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="35dp"
+            android:text="Preparing a happier life for your pet..."
+            android:textColor="#A47768"
+            android:textSize="12sp" />
+
+        <ProgressBar
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="155dp"
+            android:layout_height="6dp"
+            android:layout_marginTop="13dp"
+            android:indeterminate="true"
+            android:indeterminateTint="#814650" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="17dp"
+            android:text="MADE WITH LOVE FOR EVERY PAW"
+            android:textColor="#A47768"
+            android:textSize="10sp"
+            android:letterSpacing="0.12"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</ScrollView>
