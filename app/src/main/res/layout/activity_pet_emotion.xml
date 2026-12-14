@@ -9,140 +9,134 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
+        android:gravity="center_horizontal"
         android:padding="18dp">
 
-        <!-- HEADER -->
-
+        <!-- Circular Emotion Detective Badge -->
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="🐾 Emotion Detective"
-            android:textColor="#814650"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+            android:layout_width="155dp"
+            android:layout_height="155dp"
+            android:gravity="center"
+            android:background="@drawable/bg_emotion_circle"
+            android:text="Emotion&#10;Detective"
+            android:textColor="#FFFFFF"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:fontFamily="sans"
+            android:elevation="6dp"
+            android:lineSpacingExtra="4dp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="Understand your pet's expressions."
-            android:textColor="#76665A"
-            android:textSize="14sp" />
-
-        <!-- IMAGE CARD -->
-
+        <!-- Photo Selection Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="22dp"
             android:orientation="vertical"
             android:padding="16dp"
-            android:background="@drawable/bg_emotion_card"
-            android:elevation="3dp">
+            android:background="@drawable/bg_emotion_card">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Choose a pet photo"
-                android:textColor="#814650"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textColor="#59463D"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:layout_marginBottom="14dp" />
 
             <ImageView
                 android:id="@+id/imagePreview"
                 android:layout_width="match_parent"
                 android:layout_height="230dp"
-                android:layout_marginTop="14dp"
-                android:background="#EAD8C9"
-                android:contentDescription="Selected pet image"
+                android:src="@drawable/emotioncat"
                 android:scaleType="centerCrop"
-                android:src="@android:drawable/ic_menu_gallery" />
+                android:background="#EAD8C9"
+                android:contentDescription="Pet photo preview" />
 
             <Button
                 android:id="@+id/btnSelectImage"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:backgroundTint="#A66D76"
-                android:text="📷  Choose Photo"
+                android:text="Choose Photo"
                 android:textColor="#FFFFFF"
-                android:textSize="14sp" />
+                android:backgroundTint="#A66D76" />
 
             <Button
                 android:id="@+id/btnAnalyze"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="9dp"
-                android:backgroundTint="#814650"
-                android:enabled="false"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
                 android:text="Analyze Emotion"
                 android:textColor="#FFFFFF"
-                android:textSize="14sp" />
+                android:backgroundTint="#814650"
+                android:enabled="false" />
 
             <ProgressBar
                 android:id="@+id/progressBar"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginTop="14dp"
-                android:visibility="gone" />
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                android:indeterminateTint="#814650" />
 
         </LinearLayout>
 
-        <!-- RESULT CARD -->
-
+        <!-- Result Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:orientation="vertical"
-            android:gravity="center"
-            android:padding="20dp"
+            android:padding="18dp"
             android:background="@drawable/bg_emotion_result">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="EMOTION RESULT"
+                android:text="Emotion Analysis Result"
                 android:textColor="#814650"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:gravity="center" />
 
             <TextView
                 android:id="@+id/tvEmoji"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="center"
                 android:text="🐾"
-                android:textSize="58sp" />
+                android:textSize="42sp"
+                android:gravity="center"
+                android:layout_marginTop="10dp" />
 
             <TextView
                 android:id="@+id/tvResult"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:text="Waiting for analysis..."
+                android:textColor="#59463D"
+                android:textSize="19sp"
+                android:textStyle="bold"
                 android:gravity="center"
-                android:text="Select a photo to begin"
-                android:textColor="#814650"
-                android:textSize="21sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="8dp" />
 
             <TextView
                 android:id="@+id/tvConfidence"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:text="Confidence: --"
+                android:textColor="#76665A"
+                android:textSize="14sp"
                 android:gravity="center"
-                android:textColor="#59463D"
-                android:textSize="13sp" />
+                android:layout_marginTop="6dp" />
 
             <ProgressBar
                 android:id="@+id/scoreProgress"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
-                android:layout_height="9dp"
+                android:layout_height="10dp"
                 android:layout_marginTop="12dp"
                 android:max="100"
                 android:progress="0"
@@ -153,36 +147,35 @@
                 android:id="@+id/tvStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:gravity="center"
-                android:text="Your result will appear here."
+                android:text="Select a photo to begin."
                 android:textColor="#59463D"
-                android:textSize="13sp" />
+                android:textSize="15sp"
+                android:gravity="center"
+                android:layout_marginTop="12dp" />
 
             <TextView
                 android:id="@+id/tvTip"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:padding="12dp"
+                android:layout_marginTop="12dp"
                 android:background="@drawable/bg_emotion_tip"
-                android:padding="14dp"
                 android:text="💡 Your pet care tip will appear here."
                 android:textColor="#59463D"
-                android:textSize="13sp" />
+                android:textSize="14sp"
+                android:gravity="center" />
 
         </LinearLayout>
-
-        <!-- FOOTER -->
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center"
             android:text="AI estimates visible expressions, not confirmed emotions."
             android:textColor="#76665A"
-            android:textSize="11sp" />
+            android:textSize="12sp"
+            android:gravity="center"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="12dp" />
 
     </LinearLayout>
-
 </ScrollView>
