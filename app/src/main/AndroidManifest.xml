@@ -7,15 +7,14 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
-        android:name=".PetCareApplication"
         android:allowBackup="true"
-        android:label="PetCare AI"
         android:icon="@mipmap/ic_launcher"
+        android:label="PetCareAISys"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.PetCareAISys">
 
-        <!-- Splash Screen - Launcher -->
+        <!-- Splash Screen: Launcher -->
         <activity
             android:name=".SplashActivity"
             android:exported="true">
@@ -27,12 +26,16 @@
 
         </activity>
 
-        <!-- Login -->
+        <!-- Authentication -->
         <activity
             android:name=".LoginActivity"
             android:exported="false" />
 
-        <!-- Dashboard -->
+        <activity
+            android:name=".SignupActivity"
+            android:exported="false" />
+
+        <!-- Main Dashboard -->
         <activity
             android:name=".DashboardActivity"
             android:exported="false" />
@@ -46,7 +49,6 @@
             android:name=".MyPetsActivity"
             android:exported="false" />
 
-        <!-- Medical Records -->
         <activity
             android:name=".MedicalRecordsActivity"
             android:exported="false" />
@@ -55,22 +57,8 @@
             android:name=".VaccinationRecordsActivity"
             android:exported="false" />
 
-        <!-- Daily Care -->
         <activity
             android:name=".DailyCareActivity"
-            android:exported="false" />
-
-        <!-- AI Features -->
-        <activity
-            android:name=".AIBreedActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ChatbotActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".PetEmotionActivity"
             android:exported="false" />
 
         <!-- Reminders and Appointments -->
@@ -86,36 +74,53 @@
             android:name=".FeedingScheduleActivity"
             android:exported="false" />
 
-        <!-- Pet Tools -->
-        <activity
-            android:name=".PetExpenseActivity"
-            android:exported="false" />
-
+        <!-- Pet Growth and Expenses -->
         <activity
             android:name=".PetGrowthActivity"
             android:exported="false" />
 
-        <!-- PawSpin -->
         <activity
-            android:name=".PawSpinActivity"
+            android:name=".PetExpenseActivity"
             android:exported="false" />
 
-        <!-- Pet Personality Quiz -->
+        <!-- AI Features -->
+        <activity
+            android:name=".AIBreedActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ChatbotActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PetEmotionActivity"
+            android:exported="false" />
+
         <activity
             android:name=".PetPersonalityQuizActivity"
             android:exported="false" />
 
-        <!-- Notification Receivers -->
+        <!-- Fun Features -->
+        <activity
+            android:name=".PawSpinActivity"
+            android:exported="false" />
+
+        <!-- Medicine Reminder Receiver -->
         <receiver
             android:name=".MedicineReminderReceiver"
+            android:enabled="true"
             android:exported="false" />
 
+        <!-- Vet Appointment Receiver -->
         <receiver
             android:name=".VetAppointmentReceiver"
+            android:enabled="true"
             android:exported="false" />
 
+        <!-- Feeding Reminder Receiver -->
         <receiver
             android:name=".FeedingReminderReceiver"
+            android:enabled="true"
             android:exported="false" />
 
     </application>

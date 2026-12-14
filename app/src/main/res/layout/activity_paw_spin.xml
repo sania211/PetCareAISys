@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFF8EE"
+    android:background="#F8EDE1"
     android:fillViewport="true">
 
     <LinearLayout
@@ -12,59 +12,79 @@
         android:gravity="center_horizontal"
         android:padding="18dp">
 
-        <TextView
+        <!-- Combined Header Card -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="🐾 PAWSPIN!"
-            android:textColor="#24543D"
-            android:textSize="30sp"
-            android:textStyle="bold"
+            android:orientation="vertical"
             android:gravity="center"
-            android:layout_marginTop="12dp" />
+            android:padding="22dp"
+            android:background="@drawable/bg_emotion_card"
+            android:backgroundTint="#814650"
+            android:elevation="5dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="One spin. One surprise. A whole lot of tail-wagging fun! 🎉"
-            android:textColor="#79634F"
-            android:textSize="15sp"
-            android:gravity="center"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="16dp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🐾 PAWSPIN!"
+                android:textColor="#FFFFFF"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:gravity="center" />
 
-        <TextView
-            android:id="@+id/txtDailySpin"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="⭐ Your daily surprise is waiting!"
-            android:textColor="#24543D"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:gravity="center"
-            android:padding="12dp"
-            android:background="#E8F1E5"
-            android:layout_marginBottom="12dp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="One spin. One surprise. A whole lot of tail-wagging fun! 🎉"
+                android:textColor="#F8EDE1"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:layout_marginTop="8dp" />
 
+            <View
+                android:layout_width="65dp"
+                android:layout_height="2dp"
+                android:background="#EAD8C9"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="15dp" />
+
+            <TextView
+                android:id="@+id/txtDailySpin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⭐ Your daily surprise is waiting!"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:padding="10dp"
+                android:background="#A66D76" />
+
+        </LinearLayout>
+
+        <!-- Wheel Pointer -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="👇 LET THE PAW-SOME SPIN BEGIN!"
-            android:textColor="#B16D37"
+            android:textColor="#814650"
             android:textSize="16sp"
             android:textStyle="bold"
             android:gravity="center"
+            android:layout_marginTop="22dp"
             android:layout_marginBottom="4dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="▼"
-            android:textColor="#D94B43"
+            android:textColor="#A66D76"
             android:textSize="34sp"
             android:textStyle="bold"
             android:gravity="center"
             android:includeFontPadding="false" />
 
+        <!-- Wheel -->
         <com.example.petcareaisys.PawSpinWheelView
             android:id="@+id/pawSpinWheel"
             android:layout_width="match_parent"
@@ -72,6 +92,7 @@
             android:layout_marginTop="-5dp"
             android:layout_marginBottom="12dp" />
 
+        <!-- Spin Button -->
         <Button
             android:id="@+id/btnSpin"
             android:layout_width="match_parent"
@@ -81,27 +102,28 @@
             android:textStyle="bold"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#24543D"
+            android:backgroundTint="#814650"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="18dp" />
 
+        <!-- Result -->
         <TextView
             android:id="@+id/txtSpinResult"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="✨ Your surprise will appear here. What will you get? 🐶"
-            android:textColor="#39483D"
+            android:textColor="#59463D"
             android:textSize="17sp"
             android:gravity="center"
             android:padding="20dp"
-            android:background="#F0E4D3"
+            android:background="#EAD8C9"
             android:layout_marginBottom="16dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="💚 Every spin brings a new little adventure. Come back tomorrow for another surprise!"
-            android:textColor="#65756A"
+            android:text="💗 Every spin brings a new little adventure. Come back tomorrow for another surprise!"
+            android:textColor="#76665A"
             android:textSize="14sp"
             android:gravity="center"
             android:padding="12dp"

@@ -18,33 +18,24 @@ class PawSpinWheelView @JvmOverloads constructor(
 ) : View(context, attrs) {
 
     val segments = listOf(
-        "PLAY",
-        "ZOOMIES",
-        "PET FACT",
-        "WALK",
-        "TOY TIME",
-        "CUDDLES",
-        "TRAINING",
-        "TREAT",
-        "PHOTO",
-        "GROOM",
-        "SURPRISE",
-        "PAW POWER"
+        "PLAY", "ZOOMIES", "PET FACT", "WALK",
+        "TOY TIME", "CUDDLES", "TRAINING", "TREAT",
+        "PHOTO", "GROOM", "SURPRISE", "PAW POWER"
     )
 
     private val colors = listOf(
-        Color.rgb(239, 112, 91),
-        Color.rgb(255, 183, 77),
-        Color.rgb(75, 150, 111),
-        Color.rgb(91, 153, 210),
-        Color.rgb(174, 123, 190),
-        Color.rgb(236, 145, 173),
-        Color.rgb(54, 112, 85),
-        Color.rgb(220, 164, 85),
-        Color.rgb(83, 157, 164),
-        Color.rgb(202, 104, 77),
-        Color.rgb(117, 137, 190),
-        Color.rgb(143, 169, 100)
+        Color.rgb(129, 70, 80),
+        Color.rgb(166, 109, 118),
+        Color.rgb(220, 164, 145),
+        Color.rgb(190, 125, 105),
+        Color.rgb(117, 77, 70),
+        Color.rgb(199, 145, 139),
+        Color.rgb(143, 91, 95),
+        Color.rgb(224, 180, 155),
+        Color.rgb(157, 105, 105),
+        Color.rgb(184, 131, 118),
+        Color.rgb(111, 65, 75),
+        Color.rgb(204, 155, 145)
     )
 
     private val wheelPaint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -58,18 +49,15 @@ class PawSpinWheelView @JvmOverloads constructor(
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.WHITE
         textAlign = Paint.Align.CENTER
-        typeface = Typeface.create(
-            Typeface.DEFAULT,
-            Typeface.BOLD
-        )
+        typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
     }
 
     private val centerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.WHITE
+        color = Color.rgb(248, 237, 225)
     }
 
     private val centerBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.rgb(36, 84, 61)
+        color = Color.rgb(89, 70, 61)
         style = Paint.Style.STROKE
         strokeWidth = 6f
     }
@@ -97,7 +85,10 @@ class PawSpinWheelView @JvmOverloads constructor(
 
         val sweep = 360f / segments.size
 
-        // Draw wheel sections
+        // IMPORTANT: Apply rotation to the complete wheel.
+        canvas.save()
+        canvas.rotate(rotationAngle, centerX, centerY)
+
         segments.forEachIndexed { index, label ->
 
             wheelPaint.color = colors[index]
@@ -118,7 +109,6 @@ class PawSpinWheelView @JvmOverloads constructor(
                 linePaint
             )
 
-            // Place each label at its own section center.
             val angle = Math.toRadians(
                 (index * sweep + sweep / 2f).toDouble()
             )
@@ -133,7 +123,6 @@ class PawSpinWheelView @JvmOverloads constructor(
 
             canvas.save()
 
-            // Rotate label along its section direction.
             canvas.rotate(
                 index * sweep + sweep / 2f + 90f,
                 x,
@@ -168,7 +157,7 @@ class PawSpinWheelView @JvmOverloads constructor(
             centerBorderPaint
         )
 
-        textPaint.color = Color.rgb(36, 84, 61)
+        textPaint.color = Color.rgb(129, 70, 80)
         textPaint.textSize = size * 0.075f
 
         canvas.drawText(
@@ -177,5 +166,7 @@ class PawSpinWheelView @JvmOverloads constructor(
             centerY + textPaint.textSize * 0.34f,
             textPaint
         )
+
+        canvas.restore()
     }
 }
