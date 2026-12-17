@@ -2,6 +2,7 @@
 package com.example.petcareaisys
 
 import android.app.TimePickerDialog
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -50,13 +51,14 @@ class DailyCareActivity : AppCompatActivity() {
         "Medicine"
     )
 
-    private val pastelColors = listOf(
-        "#EEE8F8",
-        "#FBE7E9",
-        "#E5EFE5",
-        "#F8E8D8",
-        "#E5EDF5"
+    private val careRowColors = listOf(
+        "#F2E5D6",
+        "#EDE3D7",
+        "#F5EDE3"
     )
+
+    private val darkBrown = Color.parseColor("#3B2618")
+    private val cream = Color.parseColor("#FFF5E9")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -73,6 +75,11 @@ class DailyCareActivity : AppCompatActivity() {
         btnSaveCare = findViewById(R.id.btnSaveCare)
         tvNoCare = findViewById(R.id.tvNoCare)
         careContainer = findViewById(R.id.careContainer)
+
+        // Force the Save button to use dark brown.
+        btnSaveCare.backgroundTintList =
+            ColorStateList.valueOf(darkBrown)
+        btnSaveCare.setTextColor(cream)
 
         setupCareTypeSpinner()
 
@@ -171,7 +178,6 @@ class DailyCareActivity : AppCompatActivity() {
                 spCarePet.adapter = adapter
                 spCarePet.setSelection(0)
 
-                // Explicitly load the first pet's saved schedules.
                 loadCareHistory(petIds[0])
             }
             .addOnFailureListener { exception ->
@@ -296,8 +302,9 @@ class DailyCareActivity : AppCompatActivity() {
             .get()
             .addOnSuccessListener { documents ->
 
-                // Ignore an old request if another pet was selected.
-                if (currentPetId != petId) return@addOnSuccessListener
+                if (currentPetId != petId) {
+                    return@addOnSuccessListener
+                }
 
                 careContainer.removeAllViews()
 
@@ -313,22 +320,24 @@ class DailyCareActivity : AppCompatActivity() {
                     it.getTimestamp("createdAt")?.toDate()?.time ?: 0L
                 }
 
-                for ((index, document) in sortedDocuments.withIndex()) {
+                for (document in sortedDocuments) {
 
                     val careType = document.getString("careType") ?: ""
                     val careTitle = document.getString("careTitle") ?: ""
                     val careTime = document.getString("careTime") ?: ""
                     val careNotes = document.getString("careNotes") ?: ""
+
                     val isCompleted =
                         document.getBoolean("completed") == true
 
                     val card = LinearLayout(this).apply {
                         orientation = LinearLayout.VERTICAL
                         setPadding(dp(20), dp(20), dp(20), dp(20))
+
                         background = roundedBackground(
-                            "#F8F0E5",
-                            "#DCC7B1",
-                            24,
+                            "#F7EFE5",
+                            "#DDC9B3",
+                            22,
                             1
                         )
 
@@ -336,14 +345,15 @@ class DailyCareActivity : AppCompatActivity() {
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
                         )
-                        params.bottomMargin = dp(18)
+
+                        params.bottomMargin = dp(17)
                         layoutParams = params
                     }
 
                     val heading = TextView(this).apply {
-                        text = "🐾  $careType"
-                        textSize = 20f
-                        setTextColor(Color.parseColor("#49352A"))
+                        text = "CARE ROUTINE  /  $careType"
+                        textSize = 17f
+                        setTextColor(darkBrown)
                         setTypeface(null, Typeface.BOLD)
                         setPadding(0, 0, 0, dp(16))
                     }
@@ -352,31 +362,32 @@ class DailyCareActivity : AppCompatActivity() {
 
                     addDetailRow(
                         card,
-                        "📝",
+                        "▣",
                         "Activity",
                         careTitle,
-                        pastelColors[0]
+                        careRowColors[0]
                     )
 
                     addDetailRow(
                         card,
-                        "⏰",
+                        "◷",
                         "Time",
                         careTime,
-                        pastelColors[1]
+                        careRowColors[1]
                     )
 
                     if (careNotes.isNotBlank()) {
                         addDetailRow(
                             card,
-                            "📌",
+                            "◇",
                             "Notes",
                             careNotes,
-                            pastelColors[2]
+                            careRowColors[2]
                         )
                     }
 
                     val statusButton = Button(this).apply {
+
                         text = if (isCompleted) {
                             "✓ Completed"
                         } else {
@@ -386,16 +397,19 @@ class DailyCareActivity : AppCompatActivity() {
                         isAllCaps = false
                         textSize = 14f
                         setTypeface(null, Typeface.BOLD)
+
                         setTextColor(
                             Color.parseColor(
-                                if (isCompleted) "#45644B" else "#FFFFFF"
+                                if (isCompleted) "#45644B"
+                                else "#FFF5E9"
                             )
                         )
+
                         isEnabled = !isCompleted
 
                         background = roundedBackground(
-                            if (isCompleted) "#E5EFE5" else "#70452F",
-                            if (isCompleted) "#C8DCC9" else "#70452F",
+                            if (isCompleted) "#E5EFE5" else "#3B2618",
+                            if (isCompleted) "#C8DCC9" else "#3B2618",
                             16,
                             1
                         )
@@ -404,7 +418,8 @@ class DailyCareActivity : AppCompatActivity() {
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             dp(50)
                         )
-                        params.topMargin = dp(18)
+
+                        params.topMargin = dp(17)
                         layoutParams = params
                     }
 
@@ -413,10 +428,13 @@ class DailyCareActivity : AppCompatActivity() {
 
                         document.reference.update("completed", true)
                             .addOnSuccessListener {
+
                                 statusButton.text = "✓ Completed"
+
                                 statusButton.setTextColor(
                                     Color.parseColor("#45644B")
                                 )
+
                                 statusButton.background = roundedBackground(
                                     "#E5EFE5",
                                     "#C8DCC9",
@@ -431,6 +449,7 @@ class DailyCareActivity : AppCompatActivity() {
                                 ).show()
                             }
                             .addOnFailureListener { exception ->
+
                                 statusButton.isEnabled = true
 
                                 Toast.makeText(
@@ -447,7 +466,9 @@ class DailyCareActivity : AppCompatActivity() {
             }
             .addOnFailureListener { exception ->
 
-                if (currentPetId != petId) return@addOnFailureListener
+                if (currentPetId != petId) {
+                    return@addOnFailureListener
+                }
 
                 tvNoCare.text = "Could not load care schedules."
                 tvNoCare.visibility = View.VISIBLE
@@ -462,19 +483,21 @@ class DailyCareActivity : AppCompatActivity() {
 
     private fun addDetailRow(
         parent: LinearLayout,
-        emoji: String,
+        icon: String,
         label: String,
         value: String,
         rowColor: String
     ) {
+
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(16), dp(16), dp(16), dp(16))
+            setPadding(dp(14), dp(15), dp(14), dp(15))
+
             background = roundedBackground(
                 rowColor,
                 rowColor,
-                18,
+                16,
                 0
             )
 
@@ -482,13 +505,14 @@ class DailyCareActivity : AppCompatActivity() {
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
-            params.bottomMargin = dp(12)
+
+            params.bottomMargin = dp(11)
             layoutParams = params
         }
 
         val labelView = TextView(this).apply {
-            text = "$emoji  $label"
-            textSize = 15f
+            text = "$icon   $label"
+            textSize = 14f
             setTextColor(Color.parseColor("#49352A"))
             setTypeface(null, Typeface.BOLD)
             gravity = Gravity.CENTER_VERTICAL
@@ -496,7 +520,7 @@ class DailyCareActivity : AppCompatActivity() {
 
         val valueView = TextView(this).apply {
             text = value
-            textSize = 15f
+            textSize = 14f
             setTextColor(Color.parseColor("#604A3A"))
             gravity = Gravity.CENTER_VERTICAL or Gravity.END
         }
@@ -528,6 +552,7 @@ class DailyCareActivity : AppCompatActivity() {
         radiusDp: Int,
         strokeWidthDp: Int
     ): GradientDrawable {
+
         return GradientDrawable().apply {
             setColor(Color.parseColor(fillColor))
             cornerRadius = dp(radiusDp).toFloat()

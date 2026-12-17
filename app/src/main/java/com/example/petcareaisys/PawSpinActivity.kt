@@ -19,39 +19,37 @@ class PawSpinActivity : AppCompatActivity() {
     private lateinit var wheel: PawSpinWheelView
     private lateinit var btnSpin: Button
     private lateinit var txtResult: TextView
-    private lateinit var txtDailySpin:
-            TextView
+    private lateinit var txtDailySpin: TextView
 
-    private lateinit var preferences:
-            android.content.SharedPreferences
+    private lateinit var preferences: android.content.SharedPreferences
 
     private var isSpinning = false
 
     private val rewards = listOf(
 
-        "🎾 PLAYTIME PARTY!\nYour mission: Spend 10 fun minutes playing with your pet. Let the games begin! 🐶",
+        "PLAYTIME PARTY!\nYour mission: Spend 10 fun minutes playing with your pet. Let the games begin!",
 
-        "⚡ ZOOMIES CHALLENGE!\nGive your furry friend a fun play session with their favourite toy. 🐾",
+        "ZOOMIES CHALLENGE!\nGive your furry friend a fun play session with their favourite toy.",
 
-        "🧠 PET GENIUS FACT!\nCats use their whiskers to sense nearby spaces. Pretty amazing! 🐱",
+        "PET GENIUS FACT!\nCats use their whiskers to sense nearby spaces. Pretty amazing!",
 
-        "🚶 WALK ADVENTURE!\nEnjoy a safe and enjoyable walk with your pet. 🌳",
+        "WALK ADVENTURE!\nEnjoy a safe and enjoyable walk with your pet.",
 
-        "🧸 TOY EXPLORER!\nBring out a favourite toy and enjoy a little play adventure! 🎉",
+        "TOY EXPLORER!\nBring out a favourite toy and enjoy a little play adventure!",
 
-        "💗 CUDDLE MOMENT!\nGive your pet some gentle attention and quality time today. 🥰",
+        "CUDDLE MOMENT!\nGive your pet some gentle attention and quality time today.",
 
-        "🎓 SMART PAWS!\nTeach your pet a simple trick using patience and positive rewards. ⭐",
+        "SMART PAWS!\nTeach your pet a simple trick using patience and positive rewards.",
 
-        "🦴 TREAT TIME!\nSurprise your pet with a suitable pet-friendly treat. 😋",
+        "TREAT TIME!\nSurprise your pet with a suitable pet-friendly treat.",
 
-        "📸 MODEL PAWS!\nTake a cute photo of your pet today. 🌟",
+        "MODEL PAWS!\nTake a cute photo of your pet today.",
 
-        "🛁 FRESH & FABULOUS!\nGive your pet a gentle grooming session if they enjoy it. ✨",
+        "FRESH AND FABULOUS!\nGive your pet a gentle grooming session if they enjoy it.",
 
-        "🎁 MYSTERY SURPRISE!\nDiscover one new thing your pet enjoys today. 🐾",
+        "MYSTERY SURPRISE!\nDiscover one new thing your pet enjoys today.",
 
-        "🏆 PAW POWER!\nSpend some extra quality time with your furry friend. 💗"
+        "PAW POWER!\nSpend some extra quality time with your furry friend."
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -99,26 +97,26 @@ class PawSpinActivity : AppCompatActivity() {
         if (lastSpinDate == getTodayDate()) {
 
             txtDailySpin.text =
-                "🌟 Today's surprise has already been unlocked!"
+                "Today's surprise has already been unlocked!"
 
             btnSpin.isEnabled = false
 
-            btnSpin.text = "🐾 COME BACK TOMORROW"
+            btnSpin.text = "COME BACK TOMORROW"
 
             txtResult.text =
-                "🎉 You already had your PawSpin adventure today! Come back tomorrow for another surprise. 💗"
+                "You already had your PawSpin adventure today! Come back tomorrow for another surprise."
 
         } else {
 
             txtDailySpin.text =
-                "⭐ Your daily surprise is waiting!"
+                "Your daily surprise is waiting!"
 
             btnSpin.isEnabled = true
 
-            btnSpin.text = "🎡 SPIN THE WHEEL!"
+            btnSpin.text = "SPIN THE WHEEL!"
 
             txtResult.text =
-                "✨ Your surprise will appear here. What will you get? 🐶"
+                "Your surprise will appear here."
         }
     }
 
@@ -132,10 +130,10 @@ class PawSpinActivity : AppCompatActivity() {
 
         btnSpin.isEnabled = false
 
-        btnSpin.text = "🎡 SPINNING... GOOD LUCK!"
+        btnSpin.text = "SPINNING... GOOD LUCK!"
 
         txtResult.text =
-            "😲 Oooooh! Where will the wheel stop? Get ready! 🎉"
+            "Where will the wheel stop? Get ready!"
 
         val selectedIndex = Random.nextInt(rewards.size)
 
@@ -143,7 +141,6 @@ class PawSpinActivity : AppCompatActivity() {
 
         val currentRotation = wheel.rotationAngle
 
-        // Align selected segment with the top pointer.
         val targetAngle =
             (270f - (selectedIndex * sweep + sweep / 2f) + 360f) % 360f
 
@@ -181,7 +178,6 @@ class PawSpinActivity : AppCompatActivity() {
 
                     txtResult.text = rewards[selectedIndex]
 
-                    // Save today's spin only after animation finishes.
                     preferences.edit()
                         .putString(
                             "lastSpinDate",
@@ -190,10 +186,10 @@ class PawSpinActivity : AppCompatActivity() {
                         .apply()
 
                     txtDailySpin.text =
-                        "🎊 Surprise unlocked! See you tomorrow!"
+                        "Surprise unlocked! See you tomorrow!"
 
                     btnSpin.text =
-                        "🐾 COME BACK TOMORROW"
+                        "COME BACK TOMORROW"
 
                     btnSpin.isEnabled = false
 

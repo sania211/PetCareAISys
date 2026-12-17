@@ -9,6 +9,7 @@ import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -49,6 +50,14 @@ class VetAppointmentActivity : AppCompatActivity() {
     private lateinit var tvTotalAppointments: TextView
     private lateinit var tvUpcomingAppointments: TextView
 
+    private val darkBrown = Color.parseColor("#3B2618")
+    private val cream = Color.parseColor("#FFF5E9")
+    private val textBrown = Color.parseColor("#49352A")
+    private val mutedBrown = Color.parseColor("#806B5A")
+    private val beigeCard = Color.parseColor("#F5EDE2")
+    private val lightCream = Color.parseColor("#FFF9F1")
+    private val beigeBorder = Color.parseColor("#DCC7B1")
+
     private val db by lazy {
         FirebaseFirestore.getInstance()
     }
@@ -65,13 +74,6 @@ class VetAppointmentActivity : AppCompatActivity() {
                 .document(it)
                 .collection("vet_appointments")
         }
-
-    private val pastelColors = listOf(
-        Color.rgb(233, 221, 245),
-        Color.rgb(248, 221, 233),
-        Color.rgb(220, 240, 228),
-        Color.rgb(250, 232, 211)
-    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -103,6 +105,8 @@ class VetAppointmentActivity : AppCompatActivity() {
         tvUpcomingAppointments =
             findViewById(R.id.tvUpcomingAppointments)
 
+        applyButtonTheme()
+
         findViewById<Button>(R.id.btnSaveAppointment)
             .setOnClickListener {
                 saveAppointment()
@@ -125,6 +129,19 @@ class VetAppointmentActivity : AppCompatActivity() {
         loadAppointments()
     }
 
+    private fun applyButtonTheme() {
+        val saveButton = findViewById<Button>(R.id.btnSaveAppointment)
+        val clearButton = findViewById<Button>(R.id.btnClearAppointment)
+
+        listOf(saveButton, clearButton).forEach { button ->
+            button.backgroundTintList = null
+            button.background = roundedBackground(darkBrown, 14)
+            button.setTextColor(cream)
+            button.isAllCaps = false
+            button.typeface = Typeface.DEFAULT_BOLD
+        }
+    }
+
     private fun dp(value: Int): Int {
         return (value * resources.displayMetrics.density).toInt()
     }
@@ -134,7 +151,6 @@ class VetAppointmentActivity : AppCompatActivity() {
         radius: Int = 16,
         strokeColor: Int? = null
     ): GradientDrawable {
-
         return GradientDrawable().apply {
             setColor(color)
             cornerRadius = dp(radius).toFloat()
@@ -165,7 +181,6 @@ class VetAppointmentActivity : AppCompatActivity() {
         DatePickerDialog(
             this,
             { _, year, month, day ->
-
                 etDate.setText(
                     String.format(
                         Locale.getDefault(),
@@ -219,7 +234,6 @@ class VetAppointmentActivity : AppCompatActivity() {
         date: String,
         time: String
     ): Long? {
-
         return try {
             val formatter = SimpleDateFormat(
                 "yyyy-MM-dd hh:mm a",
@@ -228,14 +242,12 @@ class VetAppointmentActivity : AppCompatActivity() {
 
             formatter.isLenient = false
             formatter.parse("$date $time")?.time
-
         } catch (e: Exception) {
             null
         }
     }
 
     private fun saveAppointment() {
-
         val pet = etPet.text.toString().trim()
         val vet = etVet.text.toString().trim()
         val clinic = etClinic.text.toString().trim()
@@ -296,7 +308,6 @@ class VetAppointmentActivity : AppCompatActivity() {
         val oldId = editingId
 
         if (oldId == null) {
-
             userCollection.add(data)
                 .addOnSuccessListener { document ->
 
@@ -325,7 +336,6 @@ class VetAppointmentActivity : AppCompatActivity() {
                 }
 
         } else {
-
             userCollection.document(oldId)
                 .update(data)
                 .addOnSuccessListener {
@@ -364,7 +374,6 @@ class VetAppointmentActivity : AppCompatActivity() {
         clinic: String,
         timeMillis: Long
     ) {
-
         val alarmManager =
             getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
@@ -393,7 +402,6 @@ class VetAppointmentActivity : AppCompatActivity() {
     }
 
     private fun cancelAppointmentAlarm(id: String) {
-
         val intent = Intent(
             this,
             VetAppointmentReceiver::class.java
@@ -415,14 +423,12 @@ class VetAppointmentActivity : AppCompatActivity() {
     }
 
     private fun loadAppointments() {
-
         val userCollection = collection
 
         upcomingContainer.removeAllViews()
         historyContainer.removeAllViews()
 
         if (userCollection == null) {
-
             emptyUpcoming.visibility = View.VISIBLE
             emptyHistory.visibility = View.VISIBLE
 
@@ -458,24 +464,19 @@ class VetAppointmentActivity : AppCompatActivity() {
                         it.getLong("appointmentMillis") ?: 0L
                     }
 
-                // Update statistics
                 tvTotalAppointments.text = documents.size.toString()
                 tvUpcomingAppointments.text =
                     upcomingDocuments.size.toString()
 
-                // Upcoming empty state
                 emptyUpcoming.visibility =
                     if (upcomingDocuments.isEmpty()) View.VISIBLE
                     else View.GONE
 
-                // History empty state
                 emptyHistory.visibility =
                     if (historyDocuments.isEmpty()) View.VISIBLE
                     else View.GONE
 
-                // Display upcoming appointments
                 upcomingDocuments.forEachIndexed { index, document ->
-
                     addAppointmentCard(
                         document.id,
                         document.getString("petName") ?: "Pet",
@@ -491,9 +492,7 @@ class VetAppointmentActivity : AppCompatActivity() {
                     )
                 }
 
-                // Display appointment history
                 historyDocuments.forEachIndexed { index, document ->
-
                     addAppointmentCard(
                         document.id,
                         document.getString("petName") ?: "Pet",
@@ -531,11 +530,13 @@ class VetAppointmentActivity : AppCompatActivity() {
         index: Int,
         targetContainer: LinearLayout
     ) {
-
-        val cardColor = pastelColors[index % pastelColors.size]
+        val cardColor = if (targetContainer == historyContainer) {
+            beigeCard
+        } else {
+            lightCream
+        }
 
         val card = LinearLayout(this).apply {
-
             orientation = LinearLayout.VERTICAL
 
             setPadding(
@@ -547,8 +548,8 @@ class VetAppointmentActivity : AppCompatActivity() {
 
             background = roundedBackground(
                 cardColor,
-                22,
-                Color.rgb(220, 199, 177)
+                20,
+                beigeBorder
             )
 
             elevation = dp(2).toFloat()
@@ -561,49 +562,45 @@ class VetAppointmentActivity : AppCompatActivity() {
             bottomMargin = dp(16)
         }
 
-        // Pet name
         val title = TextView(this).apply {
-            text = "🐾  $pet"
+            text = pet
             textSize = 19f
-            setTextColor(Color.rgb(73, 53, 42))
+            setTextColor(textBrown)
             typeface = Typeface.DEFAULT_BOLD
         }
 
-        // Appointment details
         val details = TextView(this).apply {
-
             text = buildString {
-                append("👨‍⚕️  Veterinarian: $vet\n")
-                append("🏥  Clinic: $clinic\n")
-                append("📅  Date: $date\n")
-                append("🕒  Time: $time\n")
-                append("📋  Reason: $reason")
+                append("Veterinarian: $vet\n")
+                append("Clinic: $clinic\n")
+                append("Date: $date\n")
+                append("Time: $time\n")
+                append("Reason: $reason")
 
                 if (notes.isNotBlank()) {
-                    append("\n📝  Notes: $notes")
+                    append("\nNotes: $notes")
                 }
             }
 
             textSize = 14f
-            setTextColor(Color.rgb(73, 53, 42))
+            setTextColor(textBrown)
             setLineSpacing(dp(5).toFloat(), 1f)
             setPadding(0, dp(12), 0, dp(12))
         }
 
-        // Status badge
         val statusColor = when (status) {
-            "Upcoming" -> Color.rgb(225, 240, 224)
-            "Completed" -> Color.rgb(220, 237, 226)
-            else -> Color.rgb(248, 222, 222)
+            "Upcoming" -> Color.parseColor("#E8EFE5")
+            "Completed" -> Color.parseColor("#E8EFE5")
+            else -> Color.parseColor("#F1E4D9")
         }
 
         val statusTextColor = when (status) {
-            "Upcoming", "Completed" -> Color.rgb(49, 105, 65)
-            else -> Color.rgb(151, 69, 69)
+            "Upcoming", "Completed" -> Color.parseColor("#49664A")
+            else -> Color.parseColor("#8B5145")
         }
 
         val statusText = TextView(this).apply {
-            text = "●  $status"
+            text = status
             textSize = 13f
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(statusTextColor)
@@ -615,7 +612,6 @@ class VetAppointmentActivity : AppCompatActivity() {
         card.addView(details)
         card.addView(statusText)
 
-        // Action buttons
         val actions = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
@@ -626,8 +622,8 @@ class VetAppointmentActivity : AppCompatActivity() {
 
             val editButton = createActionButton(
                 "Edit",
-                Color.rgb(112, 69, 47),
-                Color.WHITE
+                darkBrown,
+                cream
             ) {
                 fillForm(
                     id,
@@ -643,18 +639,17 @@ class VetAppointmentActivity : AppCompatActivity() {
 
             val completeButton = createActionButton(
                 "Complete",
-                Color.rgb(213, 232, 215),
-                Color.rgb(49, 105, 65)
+                Color.parseColor("#E8EFE5"),
+                Color.parseColor("#49664A")
             ) {
                 updateStatus(id, "Completed")
             }
 
             val cancelButton = createActionButton(
                 "Cancel",
-                Color.rgb(248, 222, 222),
-                Color.rgb(151, 69, 69)
+                Color.parseColor("#F1E4D9"),
+                Color.parseColor("#8B5145")
             ) {
-
                 AlertDialog.Builder(this@VetAppointmentActivity)
                     .setTitle("Cancel Appointment")
                     .setMessage(
@@ -675,10 +670,9 @@ class VetAppointmentActivity : AppCompatActivity() {
 
             val deleteButton = createActionButton(
                 "Delete Record",
-                Color.rgb(112, 69, 47),
-                Color.WHITE
+                darkBrown,
+                cream
             ) {
-
                 AlertDialog.Builder(this@VetAppointmentActivity)
                     .setTitle("Delete Appointment")
                     .setMessage(
@@ -721,15 +715,14 @@ class VetAppointmentActivity : AppCompatActivity() {
         textColor: Int,
         onClick: () -> Unit
     ): Button {
-
         return Button(this).apply {
-
             text = label
             isAllCaps = false
             textSize = 11f
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(textColor)
 
+            backgroundTintList = null
             background = roundedBackground(
                 backgroundColor,
                 12
@@ -755,7 +748,6 @@ class VetAppointmentActivity : AppCompatActivity() {
         reason: String,
         notes: String
     ) {
-
         editingId = id
 
         etPet.setText(pet)
@@ -777,7 +769,6 @@ class VetAppointmentActivity : AppCompatActivity() {
     }
 
     private fun updateStatus(id: String, status: String) {
-
         val userCollection = collection ?: return
 
         userCollection.document(id)
@@ -806,7 +797,6 @@ class VetAppointmentActivity : AppCompatActivity() {
     }
 
     private fun deleteAppointment(id: String) {
-
         val userCollection = collection ?: return
 
         userCollection.document(id)
@@ -833,7 +823,6 @@ class VetAppointmentActivity : AppCompatActivity() {
     }
 
     private fun clearForm() {
-
         editingId = null
 
         etPet.text.clear()

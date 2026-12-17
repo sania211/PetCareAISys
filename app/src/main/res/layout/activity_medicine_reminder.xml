@@ -40,7 +40,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Medicine Reminder 💊"
+                android:text="Medicine Reminder"
                 android:textColor="#FFFFFF"
                 android:textSize="23sp"
                 android:textStyle="bold"
@@ -50,14 +50,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Little reminders, lots of love! 🐾"
+                android:text="Little reminders, lots of love!"
                 android:textColor="#F8EDE1"
                 android:textSize="14sp"
                 android:gravity="center" />
 
         </LinearLayout>
 
-        <!-- Medicine Form Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -154,15 +153,15 @@
                 android:layout_height="54dp"
                 android:layout_marginTop="18dp"
                 android:background="@drawable/bg_theme_button"
+                android:backgroundTint="#3B2618"
                 android:text="Save Medicine Reminder"
-                android:textColor="#FFFFFF"
+                android:textColor="#FFF5E9"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 android:textAllCaps="false" />
 
         </LinearLayout>
 
-        <!-- Statistics Heading -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -172,7 +171,6 @@
             android:textSize="19sp"
             android:textStyle="bold" />
 
-        <!-- Statistics Cards -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -192,7 +190,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="💊 Total Medicines"
+                    android:text="Total Medicines"
                     android:textColor="#49352A"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -222,7 +220,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="📅 Today's Medicines"
+                    android:text="Today's Medicines"
                     android:textColor="#49352A"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -241,7 +239,6 @@
 
         </LinearLayout>
 
-        <!-- Saved Reminders -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -259,7 +256,7 @@
             android:background="@drawable/bg_theme_card"
             android:gravity="center"
             android:padding="22dp"
-            android:text="No medicine reminders added yet. 🐾"
+            android:text="No medicine reminders added yet."
             android:textColor="#806B5A"
             android:textSize="14sp"
             android:visibility="gone" />

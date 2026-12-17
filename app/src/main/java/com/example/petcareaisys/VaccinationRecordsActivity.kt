@@ -2,6 +2,7 @@
 package com.example.petcareaisys
 
 import android.app.DatePickerDialog
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -43,10 +44,15 @@ class VaccinationRecordsActivity : AppCompatActivity() {
     private var currentLoadedPetId: String? = null
     private var screenInitialized = false
 
+    // Professional beige and brown palette
+    private val darkBrown = Color.rgb(59, 38, 24)
     private val brown = Color.rgb(73, 53, 42)
-    private val cream = Color.rgb(248, 240, 229)
-    private val caramel = Color.rgb(224, 203, 181)
-    private val mutedBrown = Color.rgb(139, 118, 98)
+    private val mutedBrown = Color.rgb(128, 107, 89)
+    private val cream = Color.rgb(250, 246, 240)
+    private val lightCream = Color.rgb(255, 249, 241)
+    private val beige = Color.rgb(245, 237, 226)
+    private val sand = Color.rgb(238, 226, 210)
+    private val borderBrown = Color.rgb(220, 199, 177)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -63,6 +69,11 @@ class VaccinationRecordsActivity : AppCompatActivity() {
         btnSaveVaccination = findViewById(R.id.btnSaveVaccination)
         tvNoVaccinations = findViewById(R.id.tvNoVaccinations)
         vaccinationContainer = findViewById(R.id.vaccinationContainer)
+
+        // Force the Save button to use the dark brown theme
+        btnSaveVaccination.backgroundTintList =
+            ColorStateList.valueOf(darkBrown)
+        btnSaveVaccination.setTextColor(Color.rgb(255, 245, 233))
 
         etVaccinationDate.setOnClickListener {
             showDatePicker(etVaccinationDate)
@@ -100,8 +111,6 @@ class VaccinationRecordsActivity : AppCompatActivity() {
         screenInitialized = true
     }
 
-    // RELOAD DATA WHEN SCREEN OPENS OR RETURNS
-
     override fun onResume() {
         super.onResume()
 
@@ -109,8 +118,6 @@ class VaccinationRecordsActivity : AppCompatActivity() {
             loadPets()
         }
     }
-
-    // DP CONVERSION
 
     private fun dp(value: Int): Int {
         return (value * resources.displayMetrics.density).toInt()
@@ -128,6 +135,7 @@ class VaccinationRecordsActivity : AppCompatActivity() {
                 "Please login first",
                 Toast.LENGTH_SHORT
             ).show()
+
             finish()
             return
         }
@@ -187,8 +195,6 @@ class VaccinationRecordsActivity : AppCompatActivity() {
                 } else {
 
                     btnSaveVaccination.isEnabled = true
-
-                    // Explicitly load first pet's history
                     loadVaccinationHistory(petIds[0])
                 }
             }
@@ -240,7 +246,6 @@ class VaccinationRecordsActivity : AppCompatActivity() {
     private fun saveVaccination() {
 
         val user = auth.currentUser ?: return
-
         val position = spVaccinationPet.selectedItemPosition
 
         if (position !in petIds.indices) {
@@ -277,6 +282,7 @@ class VaccinationRecordsActivity : AppCompatActivity() {
             return
         }
 
+        // Dates use yyyy-MM-dd format, so string comparison is valid.
         if (nextDate < vaccinationDate) {
             etNextVaccinationDate.error =
                 "Next date cannot be before vaccination date"
@@ -318,13 +324,19 @@ class VaccinationRecordsActivity : AppCompatActivity() {
                 btnSaveVaccination.isEnabled = true
                 btnSaveVaccination.text = "Save Vaccination Record"
 
-                // Fetch all records again after saving
+                // Restore button appearance
+                btnSaveVaccination.backgroundTintList =
+                    ColorStateList.valueOf(darkBrown)
+
                 loadVaccinationHistory(petId)
             }
             .addOnFailureListener { exception ->
 
                 btnSaveVaccination.isEnabled = true
                 btnSaveVaccination.text = "Save Vaccination Record"
+
+                btnSaveVaccination.backgroundTintList =
+                    ColorStateList.valueOf(darkBrown)
 
                 Toast.makeText(
                     this,
@@ -355,8 +367,9 @@ class VaccinationRecordsActivity : AppCompatActivity() {
             .get()
             .addOnSuccessListener { documents ->
 
-                // Ignore outdated results if user selected another pet
-                if (currentLoadedPetId != petId ||
+                // Ignore outdated results if another pet was selected.
+                if (
+                    currentLoadedPetId != petId ||
                     auth.currentUser?.uid != user.uid ||
                     isFinishing
                 ) {
@@ -376,9 +389,10 @@ class VaccinationRecordsActivity : AppCompatActivity() {
 
                 tvNoVaccinations.visibility = View.GONE
 
-                val sortedDocuments = documents.documents.sortedByDescending {
-                    it.getString("vaccinationDate") ?: ""
-                }
+                val sortedDocuments =
+                    documents.documents.sortedByDescending {
+                        it.getString("vaccinationDate") ?: ""
+                    }
 
                 for ((index, document) in sortedDocuments.withIndex()) {
 
@@ -424,7 +438,7 @@ class VaccinationRecordsActivity : AppCompatActivity() {
             }
     }
 
-    // SPACIOUS PASTEL VACCINATION CARD DESIGN
+    // PROFESSIONAL BEIGE VACCINATION CARD
 
     private fun createVaccinationCard(
         number: Int,
@@ -438,41 +452,41 @@ class VaccinationRecordsActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
 
             setPadding(
-                dp(26),
-                dp(28),
-                dp(26),
-                dp(28)
+                dp(20),
+                dp(22),
+                dp(20),
+                dp(12)
             )
 
             background = roundedBackground(
-                cream,
-                caramel,
-                dp(28).toFloat()
+                lightCream,
+                borderBrown,
+                dp(20).toFloat()
             )
 
-            elevation = dp(5).toFloat()
+            elevation = dp(3).toFloat()
         }
 
         val cardParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply {
-            setMargins(0, 0, 0, dp(28))
+            setMargins(0, 0, 0, dp(18))
         }
 
         card.layoutParams = cardParams
 
         val heading = TextView(this).apply {
-            text = "💉  Vaccination Record #$number"
-            textSize = 21f
-            setTextColor(brown)
+            text = "Vaccination Record #$number"
+            textSize = 19f
+            setTextColor(darkBrown)
             typeface = Typeface.DEFAULT_BOLD
 
             setPadding(
                 0,
                 0,
                 0,
-                dp(26)
+                dp(18)
             )
         }
 
@@ -480,47 +494,42 @@ class VaccinationRecordsActivity : AppCompatActivity() {
 
         addDetail(
             card,
-            "🐾",
             "Vaccine Name",
             vaccineName,
-            Color.rgb(238, 234, 246)
+            beige
         )
 
         addDetail(
             card,
-            "📅",
             "Vaccination Date",
             vaccinationDate,
-            Color.rgb(248, 232, 232)
+            sand
         )
 
         addDetail(
             card,
-            "🔔",
             "Next Vaccination",
             nextDate,
-            Color.rgb(232, 239, 229)
+            beige
         )
 
         addDetail(
             card,
-            "🩺",
             "Vet / Doctor",
             vetName,
-            Color.rgb(245, 235, 217)
+            sand
         )
 
         return card
     }
 
-    // SPACIOUS HORIZONTAL DETAIL BLOCKS
+    // BEIGE DETAIL ROWS
 
     private fun addDetail(
         parent: LinearLayout,
-        emoji: String,
         label: String,
         value: String,
-        pastelColor: Int
+        backgroundColor: Int
     ) {
 
         val row = LinearLayout(this).apply {
@@ -528,18 +537,18 @@ class VaccinationRecordsActivity : AppCompatActivity() {
             gravity = Gravity.CENTER_VERTICAL
 
             setPadding(
-                dp(22),
-                dp(25),
-                dp(22),
-                dp(25)
+                dp(15),
+                dp(17),
+                dp(15),
+                dp(17)
             )
 
-            minimumHeight = dp(84)
+            minimumHeight = dp(65)
 
             background = roundedBackground(
-                pastelColor,
-                Color.rgb(255, 255, 255),
-                dp(22).toFloat()
+                backgroundColor,
+                borderBrown,
+                dp(14).toFloat()
             )
         }
 
@@ -547,26 +556,25 @@ class VaccinationRecordsActivity : AppCompatActivity() {
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply {
-            setMargins(0, 0, 0, dp(19))
+            setMargins(0, 0, 0, dp(10))
         }
 
         row.layoutParams = rowParams
 
         val leftLabel = TextView(this).apply {
-            text = "$emoji  $label"
-            textSize = 16f
-            setTextColor(brown)
+            text = label
+            textSize = 14f
+            setTextColor(mutedBrown)
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER_VERTICAL
         }
 
         val rightValue = TextView(this).apply {
             text = value
-            textSize = 17f
+            textSize = 14f
             setTextColor(brown)
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.END or Gravity.CENTER_VERTICAL
-            maxWidth = dp(145)
         }
 
         row.addView(
@@ -574,7 +582,7 @@ class VaccinationRecordsActivity : AppCompatActivity() {
             LinearLayout.LayoutParams(
                 0,
                 LinearLayout.LayoutParams.WRAP_CONTENT,
-                1.2f
+                1f
             )
         )
 
@@ -601,7 +609,7 @@ class VaccinationRecordsActivity : AppCompatActivity() {
         return GradientDrawable().apply {
             setColor(fillColor)
             cornerRadius = radius
-            setStroke(dp(2), strokeColor)
+            setStroke(dp(1), strokeColor)
         }
     }
 }

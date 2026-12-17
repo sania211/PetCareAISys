@@ -25,6 +25,11 @@ class MyPetsActivity : AppCompatActivity() {
     private lateinit var petsContainer: LinearLayout
     private lateinit var tvEmptyPets: TextView
 
+    private val darkBrown = Color.rgb(73, 53, 42)
+    private val mediumBrown = Color.rgb(112, 69, 47)
+    private val cream = Color.rgb(255, 249, 241)
+    private val borderBeige = Color.rgb(220, 199, 177)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_my_pets)
@@ -110,11 +115,7 @@ class MyPetsActivity : AppCompatActivity() {
 
         val isCat = petType.contains("cat", ignoreCase = true)
 
-        val accentColor = if (isCat) {
-            Color.rgb(221, 204, 226)
-        } else {
-            Color.rgb(241, 211, 216)
-        }
+        val accentColor = Color.rgb(232, 218, 199)
 
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -122,7 +123,7 @@ class MyPetsActivity : AppCompatActivity() {
             background = roundedBackground(
                 Color.rgb(248, 240, 229),
                 22,
-                Color.rgb(220, 199, 177),
+                borderBeige,
                 1
             )
             elevation = dp(3).toFloat()
@@ -135,7 +136,6 @@ class MyPetsActivity : AppCompatActivity() {
             bottomMargin = dp(19)
         }
 
-        // Pet image and name
         val topSection = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -178,16 +178,16 @@ class MyPetsActivity : AppCompatActivity() {
         val petNameView = TextView(this).apply {
             text = petName
             textSize = 21f
-            setTextColor(Color.rgb(73, 53, 42))
+            setTextColor(darkBrown)
             setTypeface(null, Typeface.BOLD)
         }
 
         val typeBadge = TextView(this).apply {
-            text = if (isCat) "  CAT  " else "  DOG  "
+            text = if (isCat) "CAT" else "DOG"
             textSize = 11f
-            setTextColor(Color.rgb(73, 53, 42))
+            setTextColor(darkBrown)
             setTypeface(null, Typeface.BOLD)
-            setPadding(dp(9), dp(5), dp(9), dp(5))
+            setPadding(dp(12), dp(6), dp(12), dp(6))
             background = roundedBackground(accentColor, 30)
 
             layoutParams = LinearLayout.LayoutParams(
@@ -199,7 +199,7 @@ class MyPetsActivity : AppCompatActivity() {
         }
 
         val description = TextView(this).apply {
-            text = "Your lovely companion ♡"
+            text = "Your lovely companion"
             textSize = 11f
             setTextColor(Color.rgb(128, 99, 79))
             layoutParams = LinearLayout.LayoutParams(
@@ -219,9 +219,8 @@ class MyPetsActivity : AppCompatActivity() {
 
         card.addView(topSection)
 
-        // Divider
         val divider = View(this).apply {
-            setBackgroundColor(Color.rgb(222, 204, 184))
+            setBackgroundColor(borderBeige)
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 dp(1)
@@ -233,13 +232,11 @@ class MyPetsActivity : AppCompatActivity() {
 
         card.addView(divider)
 
-        // Pet details
-        addDetail(card, "🐾 Pet Type", petType)
-        addDetail(card, "🧬 Breed", breed)
-        addDetail(card, "🎂 Age", age)
-        addDetail(card, "💗 Gender", gender)
+        addDetail(card, "▣  Pet Type", petType)
+        addDetail(card, "◇  Breed", breed)
+        addDetail(card, "◷  Age", age)
+        addDetail(card, "◉  Gender", gender)
 
-        // Edit and Delete buttons
         val buttonLayout = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
@@ -247,12 +244,12 @@ class MyPetsActivity : AppCompatActivity() {
 
         val editButton = createActionButton(
             "Edit Pet",
-            Color.rgb(112, 69, 47)
+            mediumBrown
         )
 
         val deleteButton = createActionButton(
             "Delete",
-            Color.rgb(177, 112, 112)
+            Color.rgb(153, 104, 86)
         )
 
         editButton.layoutParams = LinearLayout.LayoutParams(
@@ -306,17 +303,19 @@ class MyPetsActivity : AppCompatActivity() {
         val detailRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(10), dp(10), dp(10), dp(10))
+            setPadding(dp(12), dp(12), dp(12), dp(12))
             background = roundedBackground(
-                Color.rgb(255, 249, 241),
-                12
+                cream,
+                12,
+                Color.rgb(239, 226, 210),
+                1
             )
         }
 
         val labelView = TextView(this).apply {
             text = label
             textSize = 13f
-            setTextColor(Color.rgb(112, 69, 47))
+            setTextColor(mediumBrown)
             setTypeface(null, Typeface.BOLD)
             layoutParams = LinearLayout.LayoutParams(
                 0,
@@ -328,7 +327,7 @@ class MyPetsActivity : AppCompatActivity() {
         val valueView = TextView(this).apply {
             text = value
             textSize = 13f
-            setTextColor(Color.rgb(73, 53, 42))
+            setTextColor(darkBrown)
             gravity = Gravity.END
         }
 

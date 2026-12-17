@@ -2,6 +2,7 @@
 package com.example.petcareaisys
 
 import android.app.DatePickerDialog
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -42,10 +43,11 @@ class MedicalRecordsActivity : AppCompatActivity() {
     private val petNames = mutableListOf<String>()
 
     private val brown = Color.rgb(73, 53, 42)
+    private val darkBrown = Color.rgb(59, 38, 24)
     private val mutedBrown = Color.rgb(128, 99, 79)
     private val cream = Color.rgb(248, 240, 229)
+    private val beige = Color.rgb(245, 237, 226)
     private val softSage = Color.rgb(232, 239, 229)
-    private val softPink = Color.rgb(245, 226, 225)
     private val borderBrown = Color.rgb(220, 199, 177)
 
     private var historyRequestNumber = 0
@@ -67,6 +69,11 @@ class MedicalRecordsActivity : AppCompatActivity() {
         btnSaveMedicalRecord = findViewById(R.id.btnSaveMedicalRecord)
         tvNoMedicalRecords = findViewById(R.id.tvNoMedicalRecords)
         medicalRecordsContainer = findViewById(R.id.medicalRecordsContainer)
+
+        // Force the Save button to remain dark brown.
+        btnSaveMedicalRecord.backgroundTintList =
+            ColorStateList.valueOf(darkBrown)
+        btnSaveMedicalRecord.setTextColor(Color.rgb(255, 245, 233))
 
         etVisitDate.setOnClickListener {
             showDatePicker()
@@ -94,7 +101,6 @@ class MedicalRecordsActivity : AppCompatActivity() {
         }
     }
 
-    // Reload pets every time this screen becomes active.
     override fun onResume() {
         super.onResume()
         loadPets()
@@ -104,13 +110,16 @@ class MedicalRecordsActivity : AppCompatActivity() {
         val currentUser = auth.currentUser
 
         if (currentUser == null) {
-            Toast.makeText(this, "Please login first", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Please login first",
+                Toast.LENGTH_SHORT
+            ).show()
             finish()
             return
         }
 
         val requestNumber = ++petsRequestNumber
-
         btnSaveMedicalRecord.isEnabled = false
 
         db.collection("users")
@@ -119,7 +128,9 @@ class MedicalRecordsActivity : AppCompatActivity() {
             .get()
             .addOnSuccessListener { documents ->
 
-                if (requestNumber != petsRequestNumber || isFinishing || isDestroyed) {
+                if (requestNumber != petsRequestNumber ||
+                    isFinishing || isDestroyed
+                ) {
                     return@addOnSuccessListener
                 }
 
@@ -135,15 +146,12 @@ class MedicalRecordsActivity : AppCompatActivity() {
 
                 if (petNames.isEmpty()) {
                     historyRequestNumber++
-
                     petNames.add("No pets available")
-
                     btnSaveMedicalRecord.isEnabled = false
-
                     medicalRecordsContainer.removeAllViews()
 
                     tvNoMedicalRecords.text =
-                        "No pets found yet.\nAdd your lovely pet first to start a health journal."
+                        "No pets found yet.\nAdd your pet first to start a health journal."
 
                     tvNoMedicalRecords.visibility = View.VISIBLE
                 } else {
@@ -164,8 +172,6 @@ class MedicalRecordsActivity : AppCompatActivity() {
 
                 spMedicalPet.adapter = adapter
 
-                // Explicitly load the first pet's history.
-                // Do not depend only on Spinner's selection callback.
                 if (petIds.isNotEmpty()) {
                     spMedicalPet.setSelection(0)
                     loadMedicalHistory(petIds[0])
@@ -173,7 +179,9 @@ class MedicalRecordsActivity : AppCompatActivity() {
             }
             .addOnFailureListener { exception ->
 
-                if (requestNumber != petsRequestNumber || isFinishing || isDestroyed) {
+                if (requestNumber != petsRequestNumber ||
+                    isFinishing || isDestroyed
+                ) {
                     return@addOnFailureListener
                 }
 
@@ -222,14 +230,22 @@ class MedicalRecordsActivity : AppCompatActivity() {
         val currentUser = auth.currentUser
 
         if (currentUser == null) {
-            Toast.makeText(this, "Please login first", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Please login first",
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
         val position = spMedicalPet.selectedItemPosition
 
         if (petIds.isEmpty() || position !in petIds.indices) {
-            Toast.makeText(this, "Please add a pet first", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Please add a pet first",
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
@@ -305,7 +321,6 @@ class MedicalRecordsActivity : AppCompatActivity() {
                 btnSaveMedicalRecord.isEnabled = true
                 btnSaveMedicalRecord.text = "Save Medical Record"
 
-                // Refresh the saved pet's history immediately.
                 loadMedicalHistory(selectedPetId)
             }
             .addOnFailureListener { exception ->
@@ -339,7 +354,6 @@ class MedicalRecordsActivity : AppCompatActivity() {
             .get()
             .addOnSuccessListener { documents ->
 
-                // Ignore old requests if another pet was selected.
                 if (requestNumber != historyRequestNumber ||
                     isFinishing || isDestroyed
                 ) {
@@ -350,7 +364,7 @@ class MedicalRecordsActivity : AppCompatActivity() {
 
                 if (documents.isEmpty) {
                     tvNoMedicalRecords.text =
-                        "No medical visits yet.\nYour pet's health journey will appear here!"
+                        "No medical visits yet.\nYour pet's health history will appear here."
 
                     tvNoMedicalRecords.visibility = View.VISIBLE
                     return@addOnSuccessListener
@@ -358,12 +372,12 @@ class MedicalRecordsActivity : AppCompatActivity() {
 
                 tvNoMedicalRecords.visibility = View.GONE
 
-                // Newest visit first.
                 val sortedDocuments = documents.documents.sortedByDescending {
                     it.getString("visitDate") ?: ""
                 }
 
                 for (document in sortedDocuments) {
+
                     val vetName =
                         document.getString("vetName") ?: "Not provided"
 
@@ -418,10 +432,11 @@ class MedicalRecordsActivity : AppCompatActivity() {
         diagnosis: String,
         treatment: String
     ) {
+
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18), dp(18), dp(18), dp(18))
-            background = roundedBackground(cream, borderBrown, 22)
+            background = roundedBackground(beige, borderBrown, 22)
         }
 
         val cardParams = LinearLayout.LayoutParams(
@@ -462,7 +477,7 @@ class MedicalRecordsActivity : AppCompatActivity() {
         }
 
         val date = TextView(this).apply {
-            text = "📅  $visitDate"
+            text = visitDate
             textSize = 13f
             setTextColor(mutedBrown)
             setPadding(0, dp(4), 0, 0)
@@ -495,9 +510,9 @@ class MedicalRecordsActivity : AppCompatActivity() {
         addCardDivider(card)
 
         addDetail(card, "Doctor", vetName)
-        addDetail(card, "Visit reason", visitReason, softPink)
+        addDetail(card, "Visit Reason", visitReason, cream)
         addDetail(card, "Diagnosis", diagnosis)
-        addDetail(card, "Treatment / Medicines", treatment, softSage)
+        addDetail(card, "Treatment / Medicines", treatment, cream)
 
         medicalRecordsContainer.addView(card, cardParams)
     }
@@ -508,6 +523,7 @@ class MedicalRecordsActivity : AppCompatActivity() {
         value: String,
         accent: Int = Color.TRANSPARENT
     ) {
+
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12), dp(10), dp(12), dp(10))
@@ -565,6 +581,7 @@ class MedicalRecordsActivity : AppCompatActivity() {
         strokeColor: Int,
         radius: Int
     ): GradientDrawable {
+
         return GradientDrawable().apply {
             setColor(fillColor)
             cornerRadius = dp(radius).toFloat()

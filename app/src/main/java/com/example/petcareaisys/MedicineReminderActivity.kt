@@ -8,6 +8,7 @@ import android.app.PendingIntent
 import android.app.TimePickerDialog
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -41,16 +42,17 @@ class MedicineReminderActivity : AppCompatActivity() {
     private lateinit var tvTodayMedicines: TextView
     private lateinit var saveButton: Button
 
-    // Professional beige and brown card colors
     private val pastelColors = intArrayOf(
-        Color.rgb(233, 221, 202), // Warm Beige
-        Color.rgb(216, 197, 168), // Sand Beige
-        Color.rgb(239, 231, 218), // Soft Cream
-        Color.rgb(227, 214, 195), // Taupe Beige
-        Color.rgb(233, 221, 202)  // Warm Beige
+        Color.rgb(233, 221, 202),
+        Color.rgb(216, 197, 168),
+        Color.rgb(239, 231, 218),
+        Color.rgb(227, 214, 195),
+        Color.rgb(233, 221, 202)
     )
 
-    private val darkBrown = Color.rgb(73, 53, 42)
+    private val darkBrown = Color.parseColor("#3B2618")
+    private val textBrown = Color.parseColor("#49352A")
+    private val creamText = Color.parseColor("#FFF5E9")
     private val mutedBrown = Color.rgb(128, 103, 71)
     private val labelBrown = Color.rgb(105, 84, 65)
 
@@ -70,6 +72,11 @@ class MedicineReminderActivity : AppCompatActivity() {
         tvTotalMedicines = findViewById(R.id.tvTotalMedicines)
         tvTodayMedicines = findViewById(R.id.tvTodayMedicines)
         saveButton = findViewById(R.id.btnSaveMedicine)
+
+        // Force the required dark brown button color.
+        saveButton.backgroundTintList =
+            ColorStateList.valueOf(darkBrown)
+        saveButton.setTextColor(creamText)
 
         etMedicineDate.setOnClickListener { showDatePicker() }
         etMedicineTime.setOnClickListener { showTimePicker() }
@@ -186,7 +193,8 @@ class MedicineReminderActivity : AppCompatActivity() {
         try {
             val triggerTime = parseReminderTime(date, time)
 
-            if (triggerTime == null ||
+            if (
+                triggerTime == null ||
                 triggerTime <= System.currentTimeMillis()
             ) {
                 Toast.makeText(
@@ -286,7 +294,8 @@ class MedicineReminderActivity : AppCompatActivity() {
 
         val triggerTime = parseReminderTime(date, time)
 
-        if (triggerTime == null ||
+        if (
+            triggerTime == null ||
             triggerTime <= System.currentTimeMillis()
         ) {
             Toast.makeText(
@@ -324,13 +333,13 @@ class MedicineReminderActivity : AppCompatActivity() {
 
                 Toast.makeText(
                     this,
-                    "Medicine reminder saved! 💜",
+                    "Medicine reminder saved!",
                     Toast.LENGTH_SHORT
                 ).show()
 
                 clearFields()
                 saveButton.isEnabled = true
-                saveButton.text = "Save My Reminder  ♡"
+                saveButton.text = "Save Medicine Reminder"
             }
             .addOnFailureListener { error ->
                 Toast.makeText(
@@ -340,7 +349,7 @@ class MedicineReminderActivity : AppCompatActivity() {
                 ).show()
 
                 saveButton.isEnabled = true
-                saveButton.text = "Save My Reminder  ♡"
+                saveButton.text = "Save Medicine Reminder"
             }
     }
 
@@ -421,26 +430,14 @@ class MedicineReminderActivity : AppCompatActivity() {
                     gravity = Gravity.CENTER_VERTICAL
                 }
 
-                val icon = TextView(this).apply {
-                    text = "💊"
-                    textSize = 25f
-                    gravity = Gravity.CENTER
-                    setPadding(dp(10), dp(8), dp(10), dp(8))
-                    background = roundedBackground(
-                        Color.WHITE,
-                        15
-                    )
-                }
-
                 val titleArea = LinearLayout(this).apply {
                     orientation = LinearLayout.VERTICAL
-                    setPadding(dp(12), 0, 0, 0)
                 }
 
                 val medicineTitle = TextView(this).apply {
                     text = name
                     textSize = 17f
-                    setTextColor(darkBrown)
+                    setTextColor(textBrown)
                     setTypeface(null, Typeface.BOLD)
                 }
 
@@ -454,7 +451,6 @@ class MedicineReminderActivity : AppCompatActivity() {
                 titleArea.addView(medicineTitle)
                 titleArea.addView(petTitle)
 
-                header.addView(icon)
                 header.addView(
                     titleArea,
                     LinearLayout.LayoutParams(
@@ -479,11 +475,11 @@ class MedicineReminderActivity : AppCompatActivity() {
                 header.addView(badge)
                 card.addView(header)
 
-                addDetailRow(card, "🐾 Pet", pet, Color.WHITE)
-                addDetailRow(card, "💉 Dose", dosage, Color.WHITE)
-                addDetailRow(card, "🔁 Frequency", frequency, Color.WHITE)
-                addDetailRow(card, "📅 Date", date, Color.WHITE)
-                addDetailRow(card, "⏰ Time", time, Color.WHITE)
+                addDetailRow(card, "Pet", pet, Color.WHITE)
+                addDetailRow(card, "Dosage", dosage, Color.WHITE)
+                addDetailRow(card, "Frequency", frequency, Color.WHITE)
+                addDetailRow(card, "Date", date, Color.WHITE)
+                addDetailRow(card, "Time", time, Color.WHITE)
 
                 val buttons = LinearLayout(this).apply {
                     orientation = LinearLayout.HORIZONTAL
@@ -585,7 +581,7 @@ class MedicineReminderActivity : AppCompatActivity() {
         val valueView = TextView(this).apply {
             text = value
             textSize = 12f
-            setTextColor(darkBrown)
+            setTextColor(textBrown)
             setTypeface(null, Typeface.BOLD)
             gravity = Gravity.END
         }
@@ -649,7 +645,7 @@ class MedicineReminderActivity : AppCompatActivity() {
         val timeField = addField("Time (hh:mm AM/PM)", time)
 
         AlertDialog.Builder(this)
-            .setTitle("Edit Medicine 💊")
+            .setTitle("Edit Medicine")
             .setView(layout)
             .setNegativeButton("Cancel", null)
             .setPositiveButton("Update") { _, _ ->
@@ -676,7 +672,8 @@ class MedicineReminderActivity : AppCompatActivity() {
 
                 val triggerTime = parseReminderTime(newDate, newTime)
 
-                if (triggerTime == null ||
+                if (
+                    triggerTime == null ||
                     triggerTime <= System.currentTimeMillis()
                 ) {
                     Toast.makeText(
@@ -711,7 +708,7 @@ class MedicineReminderActivity : AppCompatActivity() {
 
                         Toast.makeText(
                             this,
-                            "Medicine updated 💜",
+                            "Medicine updated",
                             Toast.LENGTH_SHORT
                         ).show()
                     }

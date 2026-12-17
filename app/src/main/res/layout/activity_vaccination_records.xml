@@ -14,6 +14,8 @@
         android:paddingTop="28dp"
         android:paddingBottom="25dp">
 
+        <!-- Screen Heading -->
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -33,7 +35,8 @@
             android:gravity="center"
             android:layout_marginBottom="20dp"/>
 
-        <!-- Rounded Image -->
+        <!-- Image -->
+
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="185dp"
@@ -50,7 +53,8 @@
 
         </FrameLayout>
 
-        <!-- Banner -->
+        <!-- Hero Banner -->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -62,7 +66,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="PET HEALTH CARE  ✦"
+                android:text="PET HEALTH CARE"
                 android:textColor="#F2D9BD"
                 android:textSize="12sp"
                 android:textStyle="bold"/>
@@ -87,6 +91,7 @@
         </LinearLayout>
 
         <!-- Form Card -->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -114,6 +119,7 @@
                 android:layout_marginBottom="20dp"/>
 
             <!-- Select Pet -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -133,6 +139,7 @@
                 android:layout_marginBottom="17dp"/>
 
             <!-- Vaccine Name -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -157,6 +164,7 @@
                 android:layout_marginBottom="17dp"/>
 
             <!-- Vaccination Date -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -181,7 +189,8 @@
                 android:textSize="14sp"
                 android:layout_marginBottom="17dp"/>
 
-            <!-- Next Date -->
+            <!-- Next Vaccination Date -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -207,6 +216,7 @@
                 android:layout_marginBottom="17dp"/>
 
             <!-- Vet Name -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -230,12 +240,14 @@
                 android:textSize="14sp"
                 android:layout_marginBottom="22dp"/>
 
+            <!-- Save Button -->
+
             <Button
                 android:id="@+id/btnSaveVaccination"
                 android:layout_width="match_parent"
                 android:layout_height="55dp"
                 android:text="Save Vaccination Record"
-                android:textColor="#FFFFFF"
+                android:textColor="#FFF5E9"
                 android:textStyle="bold"
                 android:textSize="15sp"
                 android:background="@drawable/bg_theme_button"
@@ -244,7 +256,8 @@
 
         </LinearLayout>
 
-        <!-- History -->
+        <!-- Vaccination History -->
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -278,10 +291,12 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"/>
 
+        <!-- Footer -->
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Made with care for your furry friends  ♥"
+            android:text="Dedicated to your pet's well-being."
             android:textColor="#806B59"
             android:textSize="13sp"
             android:gravity="center"

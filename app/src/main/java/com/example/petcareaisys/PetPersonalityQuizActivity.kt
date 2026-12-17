@@ -1,4 +1,3 @@
-
 package com.example.petcareaisys
 
 import android.app.AlertDialog
@@ -25,80 +24,79 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
     )
 
     private val questions = listOf(
-
         QuizQuestion(
-            "Your pet discovers a new box in the living room. What happens?",
+            "Your pet finds a new box. What does it do?",
             listOf(
-                "Jumps straight inside!",
-                "Inspects it carefully!",
-                "Ignores it like royalty!",
-                "Turns it into a game!"
+                "Jumps inside",
+                "Inspects it",
+                "Ignores it",
+                "Plays with it"
             ),
             listOf("PLAYFUL", "CURIOUS", "ROYAL", "SOCIAL")
         ),
 
         QuizQuestion(
-            "A new toy appears. What does your pet do?",
+            "A new toy appears. Your pet...",
             listOf(
-                "Plays with it immediately",
+                "Plays immediately",
                 "Studies it first",
-                "Waits for you to play",
-                "Takes it to a comfy spot"
+                "Waits for you",
+                "Takes it to rest"
             ),
             listOf("PLAYFUL", "CURIOUS", "SOCIAL", "CALM")
         ),
 
         QuizQuestion(
-            "Guests arrive at your home. How does your pet react?",
+            "How does your pet react to guests?",
             listOf(
-                "Greets everyone happily",
-                "Observes from a distance",
-                "Hides for a little while",
-                "Demands everyone's attention"
+                "Greets everyone",
+                "Watches quietly",
+                "Keeps its distance",
+                "Seeks attention"
             ),
             listOf("SOCIAL", "CURIOUS", "CALM", "ROYAL")
         ),
 
         QuizQuestion(
-            "It's a sunny afternoon. What would your pet choose?",
+            "What does your pet enjoy on a sunny day?",
             listOf(
-                "Play outside",
-                "Explore the garden",
-                "Nap in a sunny spot",
-                "Spend time with you"
+                "Outdoor play",
+                "Exploring outside",
+                "A peaceful nap",
+                "Time with you"
             ),
             listOf("PLAYFUL", "CURIOUS", "CALM", "SOCIAL")
         ),
 
         QuizQuestion(
-            "Your pet hears an unusual sound. What happens?",
+            "Your pet hears an unusual sound. It...",
             listOf(
-                "Investigates the sound",
-                "Looks at you first",
-                "Ignores it and relaxes",
-                "Runs to see what's happening"
+                "Investigates it",
+                "Looks at you",
+                "Stays relaxed",
+                "Runs to explore"
             ),
             listOf("CURIOUS", "SOCIAL", "CALM", "PLAYFUL")
         ),
 
         QuizQuestion(
-            "Your pet discovers a new place. What's the move?",
+            "Your pet enters a new place. It...",
             listOf(
-                "Explores every corner",
-                "Peeks around carefully",
-                "Finds a comfy place",
-                "Invites you to join"
+                "Explores freely",
+                "Looks around first",
+                "Finds a quiet spot",
+                "Stays near you"
             ),
             listOf("PLAYFUL", "CURIOUS", "CALM", "SOCIAL")
         ),
 
         QuizQuestion(
-            "It's time for a little celebration. What makes your pet happiest?",
+            "What makes your pet happiest?",
             listOf(
                 "A fun adventure",
-                "A new toy to investigate",
-                "A favourite play session",
-                "A peaceful cuddle"
+                "Something new",
+                "Playtime with you",
+                "A peaceful moment"
             ),
             listOf("PLAYFUL", "CURIOUS", "SOCIAL", "CALM")
         )
@@ -168,7 +166,7 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
             if (selectedOption == -1) {
                 Toast.makeText(
                     this,
-                    "Please select an answer first!",
+                    "Please select an answer first.",
                     Toast.LENGTH_SHORT
                 ).show()
 
@@ -214,9 +212,9 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
 
         nextButton.text =
             if (currentQuestion == questions.size - 1) {
-                "See My Pet's Personality"
+                "View Result"
             } else {
-                "Next Question  ➜"
+                "Next Question"
             }
     }
 
@@ -244,8 +242,6 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
         scores[category] = (scores[category] ?: 0) + 1
     }
 
-    // BEAUTIFUL PERSONALITY RESULT
-
     private fun showResult() {
 
         val winningCategory = scores.maxByOrNull {
@@ -255,103 +251,89 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
         val result = when (winningCategory) {
 
             "PLAYFUL" -> Triple(
-                "🐶🎾",
+                "PL",
                 "The Playful Explorer",
-                "Your pet is a little bundle of energy and happiness! " +
-                        "Every toy is an adventure, every box is a playground, " +
-                        "and every day is a chance for a new game."
+                "Your pet enjoys games, toys and active play. New activities make every day interesting."
             )
 
             "CURIOUS" -> Triple(
-                "🦊🔍",
+                "CU",
                 "The Curious Detective",
-                "Nothing escapes those curious eyes! Your pet loves " +
-                        "discovering new things, investigating sounds, " +
-                        "and exploring the little mysteries of everyday life."
+                "Your pet enjoys exploring and investigating new things. It likes to discover its surroundings."
             )
 
             "SOCIAL" -> Triple(
-                "🐱💚",
-                "The Social Superstar",
-                "Your pet's favourite place is wherever the people are! " +
-                        "Full of affection and companionship, your pet " +
-                        "makes every ordinary moment feel special."
+                "SO",
+                "The Social Companion",
+                "Your pet enjoys company and attention. Spending time with familiar people makes it happy."
             )
 
             "CALM" -> Triple(
-                "🐼☁️",
-                "The Cuddle Champion",
-                "Peace, comfort and cosy moments are your pet's speciality! " +
-                        "Your little companion knows how to enjoy the quiet " +
-                        "side of life and make relaxation an art."
+                "CA",
+                "The Calm Companion",
+                "Your pet prefers comfort and peaceful moments. It enjoys a relaxed environment."
             )
 
             else -> Triple(
-                "🦁👑",
+                "RO",
                 "The Royal Boss",
-                "Your pet knows exactly what it wants! With a royal attitude " +
-                        "and a big personality, your companion deserves " +
-                        "the best seat, the best treats and lots of love."
+                "Your pet has a confident personality and knows what it likes. It enjoys attention and comfort."
             )
         }
 
         val traits = when (winningCategory) {
 
             "PLAYFUL" -> listOf(
-                "🎾 Playful",
-                "⚡ Energetic",
-                "🌈 Adventurous"
+                "Playful",
+                "Energetic",
+                "Adventurous"
             )
 
             "CURIOUS" -> listOf(
-                "🔍 Curious",
-                "🧠 Smart",
-                "🌍 Explorer"
+                "Curious",
+                "Observant",
+                "Explorer"
             )
 
             "SOCIAL" -> listOf(
-                "💚 Friendly",
-                "🐾 Loving",
-                "🤝 Social"
+                "Friendly",
+                "Affectionate",
+                "Social"
             )
 
             "CALM" -> listOf(
-                "☁️ Peaceful",
-                "🌸 Gentle",
-                "😴 Relaxed"
+                "Peaceful",
+                "Gentle",
+                "Relaxed"
             )
 
             else -> listOf(
-                "👑 Confident",
-                "✨ Special",
-                "💎 Royal"
+                "Confident",
+                "Independent",
+                "Expressive"
             )
         }
 
         val quote = when (winningCategory) {
 
             "PLAYFUL" ->
-                "“Life is better with a little playtime!”"
+                "“A little play makes every day better.”"
 
             "CURIOUS" ->
-                "“Every little thing has a story to discover!”"
+                "“Every day brings something new to discover.”"
 
             "SOCIAL" ->
-                "“Happiness is spending time together!”"
+                "“Happiness grows through companionship.”"
 
             "CALM" ->
-                "“Keep calm, stay cosy and enjoy life!”"
+                "“Peace and comfort make a happy day.”"
 
             else ->
-                "“I don't follow the rules. I make them!”"
+                "“Confidence is part of every personality.”"
         }
 
-        // Main result layout
-
         val mainLayout = LinearLayout(this).apply {
-
             orientation = LinearLayout.VERTICAL
-
             gravity = Gravity.CENTER_HORIZONTAL
 
             setPadding(
@@ -365,68 +347,45 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
         }
 
         val scrollView = ScrollView(this).apply {
-
             isFillViewport = true
-
             addView(mainLayout)
         }
 
-        // Quiz completed heading
-
         mainLayout.addView(
             makeText(
-                "🎉  QUIZ COMPLETED  🎉",
-                13f,
+                "QUIZ COMPLETED",
+                14f,
                 "#39765A",
                 true,
                 Gravity.CENTER
             )
         )
 
-        // Personality emoji circle
-
-        val emojiCircle = TextView(this).apply {
+        val personalityCircle = TextView(this).apply {
 
             text = result.first
-
-            textSize = 42f
-
+            textSize = 34f
+            setTextColor(Color.parseColor("#24543D"))
+            typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
 
             background = roundedBackground("#E4F4EC", 100)
 
             layoutParams = LinearLayout.LayoutParams(
-                dp(135),
-                dp(135)
+                dp(115),
+                dp(115)
             ).apply {
-
                 gravity = Gravity.CENTER
-
                 topMargin = dp(20)
-
                 bottomMargin = dp(18)
             }
         }
 
-        mainLayout.addView(emojiCircle)
-
-        // Small decorative heading
+        mainLayout.addView(personalityCircle)
 
         mainLayout.addView(
             makeText(
-                "✨ YOUR PET IS ONE OF A KIND ✨",
-                11f,
-                "#B58B63",
-                true,
-                Gravity.CENTER
-            )
-        )
-
-        // Personality heading
-
-        mainLayout.addView(
-            makeText(
-                "YOUR PET'S PERSONALITY IS...",
+                "YOUR PET'S PERSONALITY",
                 12f,
                 "#718074",
                 true,
@@ -434,27 +393,22 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
             )
         )
 
-        // Personality name
-
         mainLayout.addView(
             makeText(
                 result.second,
-                27f,
+                25f,
                 "#24543D",
                 true,
                 Gravity.CENTER
             ).apply {
-
                 setPadding(
                     0,
                     dp(10),
                     0,
-                    dp(12)
+                    dp(14)
                 )
             }
         )
-
-        // Divider
 
         val divider = View(this).apply {
 
@@ -463,19 +417,15 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
             )
 
             layoutParams = LinearLayout.LayoutParams(
-                dp(90),
+                dp(80),
                 dp(3)
             ).apply {
-
                 gravity = Gravity.CENTER
-
                 bottomMargin = dp(16)
             }
         }
 
         mainLayout.addView(divider)
-
-        // Personality description
 
         mainLayout.addView(
             makeText(
@@ -485,7 +435,6 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
                 false,
                 Gravity.CENTER
             ).apply {
-
                 setPadding(
                     dp(4),
                     0,
@@ -494,23 +443,20 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
                 )
 
                 setLineSpacing(
-                    dp(4).toFloat(),
+                    dp(3).toFloat(),
                     1f
                 )
             }
         )
 
-        // Personality traits heading
-
         mainLayout.addView(
             makeText(
-                "✨ PERSONALITY TRAITS ✨",
+                "PERSONALITY TRAITS",
                 13f,
                 "#39765A",
                 true,
                 Gravity.CENTER
             ).apply {
-
                 setPadding(
                     0,
                     dp(8),
@@ -520,12 +466,8 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
             }
         )
 
-        // Personality traits badges
-
         val traitsLayout = LinearLayout(this).apply {
-
             orientation = LinearLayout.HORIZONTAL
-
             gravity = Gravity.CENTER
         }
 
@@ -534,7 +476,6 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
             val badge = TextView(this).apply {
 
                 text = trait
-
                 textSize = 11f
 
                 setTextColor(
@@ -542,13 +483,12 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
                 )
 
                 typeface = Typeface.DEFAULT_BOLD
-
                 gravity = Gravity.CENTER
 
                 setPadding(
-                    dp(9),
+                    dp(7),
                     dp(10),
-                    dp(9),
+                    dp(7),
                     dp(10)
                 )
 
@@ -562,7 +502,6 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
                     LinearLayout.LayoutParams.WRAP_CONTENT,
                     1f
                 ).apply {
-
                     setMargins(
                         dp(3),
                         0,
@@ -577,13 +516,10 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
 
         mainLayout.addView(traitsLayout)
 
-        // Quote card
-
         val quoteCard = TextView(this).apply {
 
             text = quote
-
-            textSize = 15f
+            textSize = 14f
 
             setTextColor(
                 Color.parseColor("#765637")
@@ -598,9 +534,9 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
 
             setPadding(
                 dp(14),
-                dp(18),
+                dp(16),
                 dp(14),
-                dp(18)
+                dp(16)
             )
 
             background = roundedBackground(
@@ -612,59 +548,35 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply {
-
-                topMargin = dp(22)
-
+                topMargin = dp(20)
                 bottomMargin = dp(14)
             }
         }
 
         mainLayout.addView(quoteCard)
 
-        // Closing message
-
         mainLayout.addView(
             makeText(
-                "Your pet is one of a kind! Keep discovering, " +
-                        "loving and making beautiful memories together. 🐾",
-                13f,
-                "#657168",
+                "This quiz is for fun and is not a professional behaviour assessment.",
+                11f,
+                "#89928A",
                 false,
                 Gravity.CENTER
             ).apply {
-
                 setPadding(
                     dp(5),
                     dp(4),
                     dp(5),
-                    dp(16)
+                    dp(12)
                 )
             }
         )
 
-        // Disclaimer
-
-        mainLayout.addView(
-            makeText(
-                "Note: This is a fun personality quiz, not a " +
-                        "professional behaviour assessment.",
-                10f,
-                "#89928A",
-                false,
-                Gravity.CENTER
-            )
-        )
-
-        // Retake button
-
         val restartButton = Button(this).apply {
 
-            text = "🔄  Retake Quiz"
-
+            text = "Retake Quiz"
             textSize = 14f
-
             isAllCaps = false
-
             setTextColor(Color.WHITE)
 
             backgroundTintList =
@@ -676,21 +588,16 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 dp(52)
             ).apply {
-
-                topMargin = dp(20)
+                topMargin = dp(16)
             }
         }
 
         mainLayout.addView(restartButton)
 
-        // Finish button
-
         val finishButton = Button(this).apply {
 
-            text = "Finish  ✓"
-
+            text = "Finish"
             textSize = 14f
-
             isAllCaps = false
 
             setTextColor(
@@ -706,14 +613,11 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 dp(50)
             ).apply {
-
                 topMargin = dp(8)
             }
         }
 
         mainLayout.addView(finishButton)
-
-        // Result dialog
 
         val dialog = AlertDialog.Builder(this)
             .setView(scrollView)
@@ -721,16 +625,12 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
             .create()
 
         restartButton.setOnClickListener {
-
             dialog.dismiss()
-
             restartQuiz()
         }
 
         finishButton.setOnClickListener {
-
             dialog.dismiss()
-
             finish()
         }
 
@@ -746,8 +646,6 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
         )
     }
 
-    // TextView helper
-
     private fun makeText(
         value: String,
         size: Float,
@@ -759,7 +657,6 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
         return TextView(this).apply {
 
             text = value
-
             textSize = size
 
             setTextColor(
@@ -779,8 +676,6 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
         }
     }
 
-    // Rounded background helper
-
     private fun roundedBackground(
         color: String,
         radius: Int
@@ -796,21 +691,15 @@ class PetPersonalityQuizActivity : AppCompatActivity() {
         }
     }
 
-    // DP helper
-
     private fun dp(value: Int): Int {
-
         return (
                 value * resources.displayMetrics.density
                 ).toInt()
     }
 
-    // Restart quiz
-
     private fun restartQuiz() {
 
         currentQuestion = 0
-
         selectedOption = -1
 
         scores.keys.forEach {

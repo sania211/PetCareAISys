@@ -12,7 +12,6 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Header Image -->
         <ImageView
             android:id="@+id/ivMedicalHeader"
             android:layout_width="match_parent"
@@ -25,7 +24,6 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="18dp" />
 
-        <!-- Main Heading -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -46,7 +44,6 @@
             android:layout_marginTop="7dp"
             android:layout_marginBottom="20dp" />
 
-        <!-- Welcome Banner -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -58,7 +55,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="♡  A LITTLE CARE, A LOT OF LOVE"
+                android:text="PET HEALTH RECORDS"
                 android:textColor="#F8F0E5"
                 android:textSize="12sp"
                 android:textStyle="bold"
@@ -67,7 +64,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Keep your furry friend’s health journey organised in one place."
+                android:text="Keep your pet's health journey organised in one place."
                 android:textColor="#FFF7EC"
                 android:textSize="16sp"
                 android:textStyle="bold"
@@ -75,7 +72,6 @@
 
         </LinearLayout>
 
-        <!-- Form Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -100,7 +96,6 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginBottom="18dp" />
 
-            <!-- Select Pet -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -119,7 +114,6 @@
                 android:paddingEnd="12dp"
                 android:layout_marginBottom="16dp" />
 
-            <!-- Doctor -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -143,7 +137,6 @@
                 android:background="@drawable/bg_theme_input"
                 android:layout_marginBottom="16dp" />
 
-            <!-- Visit Date -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -169,7 +162,6 @@
                 android:background="@drawable/bg_theme_input"
                 android:layout_marginBottom="16dp" />
 
-            <!-- Visit Reason -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -194,7 +186,6 @@
                 android:background="@drawable/bg_theme_input"
                 android:layout_marginBottom="16dp" />
 
-            <!-- Diagnosis -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -219,7 +210,6 @@
                 android:background="@drawable/bg_theme_input"
                 android:layout_marginBottom="16dp" />
 
-            <!-- Treatment -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -244,26 +234,24 @@
                 android:background="@drawable/bg_theme_input"
                 android:layout_marginBottom="20dp" />
 
-            <!-- Save Button -->
             <Button
                 android:id="@+id/btnSaveMedicalRecord"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
                 android:text="Save Medical Record"
                 android:textAllCaps="false"
-                android:textColor="#FFF8EF"
+                android:textColor="#FFF5E9"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:background="@drawable/bg_theme_button"
+                android:backgroundTint="#3B2618"
                 android:stateListAnimator="@null" />
 
         </LinearLayout>
 
-        <!-- History Heading -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="♡  Medical History"
+            android:text="Medical History"
             android:textColor="#49352A"
             android:textSize="23sp"
             android:textStyle="bold"
@@ -278,7 +266,6 @@
             android:textSize="13sp"
             android:layout_marginBottom="14dp" />
 
-        <!-- Empty / Loading State -->
         <TextView
             android:id="@+id/tvNoMedicalRecords"
             android:layout_width="match_parent"
@@ -292,7 +279,6 @@
             android:visibility="gone"
             android:layout_marginBottom="14dp" />
 
-        <!-- Records Container -->
         <LinearLayout
             android:id="@+id/medicalRecordsContainer"
             android:layout_width="match_parent"
@@ -302,7 +288,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Made with love for every little paw  ♡"
+            android:text="Pet Health Journal"
             android:textColor="#987B65"
             android:textSize="12sp"
             android:gravity="center"

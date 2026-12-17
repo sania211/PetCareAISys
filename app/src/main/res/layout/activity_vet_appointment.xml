@@ -14,12 +14,10 @@
         android:paddingEnd="20dp"
         android:paddingBottom="28dp">
 
-        <!-- Top spacing -->
         <View
             android:layout_width="match_parent"
             android:layout_height="90dp" />
 
-        <!-- Full Image: No Cropping -->
         <ImageView
             android:id="@+id/vetAppointmentImage"
             android:layout_width="match_parent"
@@ -44,7 +42,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Vet Appointment 🩺"
+                android:text="Vet Appointment"
                 android:textColor="#FFFFFF"
                 android:textSize="23sp"
                 android:textStyle="bold" />
@@ -53,7 +51,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
-                android:text="A little care goes a long way! 🐾"
+                android:text="Manage your pet's veterinary visits."
                 android:textColor="#F5E7D8"
                 android:textSize="13sp" />
 
@@ -250,7 +248,7 @@
                 android:background="@drawable/bg_theme_button"
                 android:text="Save Appointment"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF"
+                android:textColor="#FFF5E9"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
@@ -262,7 +260,7 @@
                 android:background="@drawable/bg_theme_button_secondary"
                 android:text="Clear Form"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF"
+                android:textColor="#FFF5E9"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -298,22 +296,15 @@
                 android:layout_height="112dp"
                 android:layout_weight="1"
                 android:layout_marginEnd="7dp"
-                android:background="#E9DDF5"
+                android:background="#F5EDE2"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:padding="12dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="📋"
-                    android:textSize="23sp" />
-
-                <TextView
                     android:id="@+id/tvTotalAppointments"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
                     android:text="0"
                     android:textColor="#49352A"
                     android:textSize="25sp"
@@ -322,8 +313,9 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
                     android:text="TOTAL APPOINTMENTS"
-                    android:textColor="#704D8C"
+                    android:textColor="#806B5A"
                     android:textSize="10sp"
                     android:textStyle="bold" />
 
@@ -334,22 +326,15 @@
                 android:layout_height="112dp"
                 android:layout_weight="1"
                 android:layout_marginStart="7dp"
-                android:background="#DDEDE3"
+                android:background="#EDE3D6"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:padding="12dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="📅"
-                    android:textSize="23sp" />
-
-                <TextView
                     android:id="@+id/tvUpcomingAppointments"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
                     android:text="0"
                     android:textColor="#49352A"
                     android:textSize="25sp"
@@ -358,8 +343,9 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
                     android:text="UPCOMING"
-                    android:textColor="#47765A"
+                    android:textColor="#806B5A"
                     android:textSize="10sp"
                     android:textStyle="bold" />
 
@@ -387,10 +373,10 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="#DDEDE3"
+                android:background="#E8EFE5"
                 android:padding="7dp"
                 android:text="ACTIVE"
-                android:textColor="#47765A"
+                android:textColor="#49664A"
                 android:textSize="10sp"
                 android:textStyle="bold" />
 
@@ -404,7 +390,7 @@
             android:background="@drawable/bg_theme_card"
             android:gravity="center"
             android:padding="20dp"
-            android:text="No upcoming appointments. 🐾"
+            android:text="No upcoming appointments."
             android:textColor="#806B5A"
             android:textSize="14sp"
             android:visibility="gone" />
@@ -436,10 +422,10 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="#E9DDF5"
+                android:background="#EDE3D6"
                 android:padding="7dp"
                 android:text="PAST RECORDS"
-                android:textColor="#704D8C"
+                android:textColor="#806B5A"
                 android:textSize="10sp"
                 android:textStyle="bold" />
 

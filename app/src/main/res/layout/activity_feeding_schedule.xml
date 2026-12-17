@@ -12,12 +12,10 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- TOP SPACING -->
         <View
             android:layout_width="match_parent"
             android:layout_height="22dp" />
 
-        <!-- PET IMAGE -->
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="180dp"
@@ -27,7 +25,6 @@
             android:clipToOutline="true"
             android:contentDescription="Pet feeding" />
 
-        <!-- BROWN STRIP WITH FEEDING QUOTE -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -41,7 +38,6 @@
             android:textSize="15sp"
             android:textStyle="bold" />
 
-        <!-- PAGE TITLE -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -52,7 +48,6 @@
             android:textSize="27sp"
             android:textStyle="bold" />
 
-        <!-- ADD MEAL FORM -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -79,7 +74,6 @@
                 android:textColor="#806B5B"
                 android:textSize="13sp" />
 
-            <!-- PET NAME -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -103,7 +97,6 @@
                 android:textSize="14sp"
                 android:singleLine="true" />
 
-            <!-- MEAL NAME -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -127,7 +120,6 @@
                 android:textSize="14sp"
                 android:singleLine="true" />
 
-            <!-- FOOD NAME -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -151,7 +143,6 @@
                 android:textSize="14sp"
                 android:singleLine="true" />
 
-            <!-- FOOD QUANTITY -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -176,7 +167,6 @@
                 android:textSize="14sp"
                 android:singleLine="true" />
 
-            <!-- FEEDING TIME -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -192,28 +182,26 @@
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="20dp"
                 android:background="@drawable/bg_theme_button_secondary"
-                android:backgroundTint="@null"
+                android:backgroundTint="#806B5B"
                 android:text="Select Meal Time"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 
-            <!-- SAVE BUTTON -->
             <Button
                 android:id="@+id/btnSaveMeal"
                 android:layout_width="match_parent"
                 android:layout_height="55dp"
                 android:background="@drawable/bg_theme_button"
-                android:backgroundTint="@null"
+                android:backgroundTint="#3B2618"
                 android:text="Save Feeding Schedule"
                 android:textAllCaps="false"
-                android:textColor="#FFFFFF"
+                android:textColor="#FFF5E9"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
         </LinearLayout>
 
-        <!-- SAVED SCHEDULES -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

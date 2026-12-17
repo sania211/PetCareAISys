@@ -61,10 +61,11 @@ class AIBreedActivity : AppCompatActivity() {
                         imagePreview.setImageBitmap(bitmap)
 
                         txtBreedResult.text =
-                            "Image selected successfully! 🐾\n\nTap Identify Breed to start AI analysis."
+                            "Image selected successfully.\n\nTap Identify Breed to start AI analysis."
 
                         txtBreedSuggestions.text =
                             "Your breed-specific care suggestions will appear here after identification."
+
                     } else {
                         Toast.makeText(
                             this,
@@ -73,6 +74,7 @@ class AIBreedActivity : AppCompatActivity() {
                         ).show()
                     }
                 }
+
             } catch (e: Exception) {
                 Toast.makeText(
                     this,
@@ -120,7 +122,7 @@ class AIBreedActivity : AppCompatActivity() {
             interpreter = Interpreter(loadModelFile())
 
             txtBreedResult.text =
-                "AI Breed Identification is ready! 🌟\n\nSelect your pet's photo to begin."
+                "AI Breed Identification is ready.\n\nSelect your pet's photo to begin."
 
             txtBreedSuggestions.text =
                 "Your pet care guide will appear here after breed identification."
@@ -308,54 +310,50 @@ class AIBreedActivity : AppCompatActivity() {
             val confidence = probabilities[bestIndex] * 100f
 
             val species = if (isCatBreed(breed)) {
-                "Cat 🐱"
+                "Cat"
             } else {
-                "Dog 🐶"
+                "Dog"
             }
 
             val cleanBreed = breed.replace("_", " ")
             val suggestions = getBreedCareSuggestions(breed)
 
-            // Highlighted AI identification card
             txtBreedResult.text = """
-                🐾  SPECIES
+                SPECIES
 
                 $species
 
-                🏅  PREDICTED BREED
+                PREDICTED BREED
 
                 $cleanBreed
 
-                📊  CONFIDENCE
+                CONFIDENCE
 
                 ${String.format(Locale.getDefault(), "%.2f", confidence)}%
 
-                ✓  Identification completed!
+                Identification completed successfully.
             """.trimIndent()
 
-            // Separate care suggestions card
             txtBreedSuggestions.text = """
-                ℹ️  ABOUT THIS BREED
+                ABOUT THIS BREED
 
                 ${suggestions.about}
 
-                🥣  FOOD & NUTRITION
+                FOOD & NUTRITION
 
                 ${suggestions.food}
 
-                🧼  GROOMING
+                GROOMING
 
                 ${suggestions.grooming}
 
-                🎾  EXERCISE & ACTIVITY
+                EXERCISE & ACTIVITY
 
                 ${suggestions.activity}
 
-                🩺  HEALTH REMINDER
+                HEALTH REMINDER
 
                 ${suggestions.health}
-
-                ❤️  Love your pet and keep them healthy!
 
                 Note: These are general care suggestions. Individual pet needs may vary.
             """.trimIndent()

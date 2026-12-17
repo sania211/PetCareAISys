@@ -4,6 +4,7 @@ package com.example.petcareaisys
 import android.Manifest
 import android.app.TimePickerDialog
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -37,6 +38,10 @@ class FeedingScheduleActivity : AppCompatActivity() {
     private val auth = FirebaseAuth.getInstance()
     private val db = FirebaseFirestore.getInstance()
 
+    private val darkBrown = Color.parseColor("#3B2618")
+    private val mediumBrown = Color.parseColor("#806B5B")
+    private val cream = Color.parseColor("#FFF5E9")
+
     private var selectedHour = -1
     private var selectedMinute = -1
 
@@ -57,6 +62,16 @@ class FeedingScheduleActivity : AppCompatActivity() {
         btnSaveMeal = findViewById(R.id.btnSaveMeal)
         tvEmpty = findViewById(R.id.tvFeedingEmpty)
         listContainer = findViewById(R.id.feedingListContainer)
+
+        // Dark brown Save button - same as Daily Care
+        btnSaveMeal.backgroundTintList =
+            ColorStateList.valueOf(darkBrown)
+        btnSaveMeal.setTextColor(cream)
+
+        // Muted brown Time button
+        btnSelectTime.backgroundTintList =
+            ColorStateList.valueOf(mediumBrown)
+        btnSelectTime.setTextColor(Color.WHITE)
 
         requestNotificationPermission()
 
@@ -118,11 +133,6 @@ class FeedingScheduleActivity : AppCompatActivity() {
     }
 
     private fun formatTime(hour: Int, minute: Int): String {
-        val calendar = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, hour)
-            set(Calendar.MINUTE, minute)
-        }
-
         return String.format(
             Locale.getDefault(),
             "%02d:%02d %s",
@@ -139,7 +149,11 @@ class FeedingScheduleActivity : AppCompatActivity() {
         val quantity = etQuantity.text.toString().trim()
 
         if (auth.currentUser == null) {
-            Toast.makeText(this, "Please login again.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Please login again.",
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
@@ -147,12 +161,20 @@ class FeedingScheduleActivity : AppCompatActivity() {
             petName.isEmpty() || mealName.isEmpty() ||
             foodName.isEmpty() || quantity.isEmpty()
         ) {
-            Toast.makeText(this, "Please fill all fields.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Please fill all fields.",
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
         if (selectedHour < 0 || selectedMinute < 0) {
-            Toast.makeText(this, "Please select meal time.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Please select meal time.",
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
@@ -170,6 +192,7 @@ class FeedingScheduleActivity : AppCompatActivity() {
 
         collection.add(mealData)
             .addOnSuccessListener { document ->
+
                 FeedingReminderReceiver.scheduleReminder(
                     this,
                     document.id,
@@ -193,6 +216,7 @@ class FeedingScheduleActivity : AppCompatActivity() {
             }
             .addOnFailureListener { error ->
                 btnSaveMeal.isEnabled = true
+
                 Toast.makeText(
                     this,
                     "Could not save meal: ${error.localizedMessage}",
@@ -209,6 +233,7 @@ class FeedingScheduleActivity : AppCompatActivity() {
 
         selectedHour = -1
         selectedMinute = -1
+
         btnSelectTime.text = "🕒  Select Meal Time"
     }
 
@@ -217,6 +242,7 @@ class FeedingScheduleActivity : AppCompatActivity() {
 
         collection.get()
             .addOnSuccessListener { result ->
+
                 listContainer.removeAllViews()
 
                 val meals = result.documents.sortedByDescending {
@@ -227,6 +253,7 @@ class FeedingScheduleActivity : AppCompatActivity() {
                     if (meals.isEmpty()) View.VISIBLE else View.GONE
 
                 meals.forEach { document ->
+
                     val petName = document.getString("petName") ?: ""
                     val mealName = document.getString("mealName") ?: ""
                     val foodName = document.getString("foodName") ?: ""
@@ -266,7 +293,13 @@ class FeedingScheduleActivity : AppCompatActivity() {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(20), dp(20), dp(20))
-            background = roundedBackground("#F8F0E5", "#DDC8B2", 24, 1)
+
+            background = roundedBackground(
+                "#F8F0E5",
+                "#DDC8B2",
+                24,
+                1
+            )
 
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
@@ -279,22 +312,22 @@ class FeedingScheduleActivity : AppCompatActivity() {
         val heading = TextView(this).apply {
             text = "🍽️  $mealName"
             textSize = 19f
-            setTextColor(Color.rgb(73, 53, 42))
+            setTextColor(darkBrown)
             typeface = Typeface.DEFAULT_BOLD
             setPadding(0, 0, 0, dp(14))
         }
 
         card.addView(heading)
 
-        addInfoRow(card, "🐾", "Pet Name", petName, "#E9E1F2")
-        addInfoRow(card, "🍲", "Food Name", foodName, "#F4DFE3")
-        addInfoRow(card, "⚖️", "Quantity", quantity, "#DFEBDD")
+        addInfoRow(card, "🐾", "Pet Name", petName, "#F1E6D8")
+        addInfoRow(card, "🍲", "Food Name", foodName, "#EFE3D3")
+        addInfoRow(card, "⚖️", "Quantity", quantity, "#E9E0D2")
         addInfoRow(
             card,
             "🕒",
             "Meal Time",
             formatTime(hour, minute),
-            "#F5E5D2"
+            "#F3E9DC"
         )
 
         val deleteButton = Button(this).apply {
@@ -302,7 +335,17 @@ class FeedingScheduleActivity : AppCompatActivity() {
             transformationMethod = null
             textSize = 14f
             setTextColor(Color.WHITE)
-            background = roundedBackground("#8B5144", "#8B5144", 15, 0)
+
+            background = roundedBackground(
+                "#806B5B",
+                "#806B5B",
+                15,
+                0
+            )
+
+            backgroundTintList =
+                ColorStateList.valueOf(mediumBrown)
+
             setPadding(dp(14), dp(5), dp(14), dp(5))
 
             layoutParams = LinearLayout.LayoutParams(
@@ -332,7 +375,13 @@ class FeedingScheduleActivity : AppCompatActivity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(16), dp(17), dp(16), dp(17))
-            background = roundedBackground(backgroundColor, backgroundColor, 17, 0)
+
+            background = roundedBackground(
+                backgroundColor,
+                backgroundColor,
+                17,
+                0
+            )
 
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
@@ -345,7 +394,7 @@ class FeedingScheduleActivity : AppCompatActivity() {
         val labelView = TextView(this).apply {
             text = "$emoji  $label"
             textSize = 14f
-            setTextColor(Color.rgb(73, 53, 42))
+            setTextColor(darkBrown)
             typeface = Typeface.DEFAULT_BOLD
             maxLines = 2
         }
@@ -353,19 +402,27 @@ class FeedingScheduleActivity : AppCompatActivity() {
         val valueView = TextView(this).apply {
             text = value
             textSize = 14f
-            setTextColor(Color.rgb(73, 53, 42))
+            setTextColor(darkBrown)
             gravity = Gravity.END or Gravity.CENTER_VERTICAL
             maxLines = 3
         }
 
         row.addView(
             labelView,
-            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            LinearLayout.LayoutParams(
+                0,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                1f
+            )
         )
 
         row.addView(
             valueView,
-            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            LinearLayout.LayoutParams(
+                0,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                1f
+            )
         )
 
         parent.addView(row)
@@ -374,6 +431,7 @@ class FeedingScheduleActivity : AppCompatActivity() {
     private fun deleteMeal(id: String) {
         collection.document(id).delete()
             .addOnSuccessListener {
+
                 FeedingReminderReceiver.cancelReminder(this, id)
 
                 Toast.makeText(
@@ -404,7 +462,10 @@ class FeedingScheduleActivity : AppCompatActivity() {
             setCornerRadius(dp(cornerRadius).toFloat())
 
             if (strokeWidth > 0) {
-                setStroke(dp(strokeWidth), Color.parseColor(strokeColor))
+                setStroke(
+                    dp(strokeWidth),
+                    Color.parseColor(strokeColor)
+                )
             }
         }
     }
