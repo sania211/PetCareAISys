@@ -94,6 +94,13 @@ class SignupActivity : AppCompatActivity() {
                                     ?.addOnCompleteListener { profileTask ->
 
                                         if (profileTask.isSuccessful) {
+                                            val uid = auth.currentUser?.uid
+                                            if (uid != null) {
+                                                LocalAuthDbHelper(this)
+                                                    .saveOrUpdateUser(uid, name, email, password)
+                                                SessionManager.saveSession(this, uid, email, name)
+                                            }
+
                                             Toast.makeText(
                                                 this,
                                                 "Account created successfully!",

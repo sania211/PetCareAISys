@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F6F0"
+    android:background="#FAF6F0"
     android:fillViewport="true"
     android:scrollbars="none">
 
@@ -19,7 +19,7 @@
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:padding="16dp"
-            android:background="#24543D">
+            android:background="@drawable/bg_theme_hero">
 
             <TextView
                 android:id="@+id/btnQuizBack"

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Floppy ears outer -->
+    <group
+        android:pivotX="25"
+        android:pivotY="48"
+        android:rotation="14">
+        <path
+            android:fillColor="#9E6B47"
+            android:pathData="M14,48 A11,18 0 1,0 36,48 A11,18 0 1,0 14,48 Z" />
+    </group>
+    <group
+        android:pivotX="75"
+        android:pivotY="48"
+        android:rotation="-14">
+        <path
+            android:fillColor="#9E6B47"
+            android:pathData="M64,48 A11,18 0 1,0 86,48 A11,18 0 1,0 64,48 Z" />
+    </group>
+    <!-- Floppy ears inner -->
+    <group
+        android:pivotX="26"
+        android:pivotY="49"
+        android:rotation="14">
+        <path
+            android:fillColor="#7E5132"
+            android:pathData="M19.5,49 A6.5,12 0 1,0 32.5,49 A6.5,12 0 1,0 19.5,49 Z" />
+    </group>
+    <group
+        android:pivotX="74"
+        android:pivotY="49"
+        android:rotation="-14">
+        <path
+            android:fillColor="#7E5132"
+            android:pathData="M67.5,49 A6.5,12 0 1,0 80.5,49 A6.5,12 0 1,0 67.5,49 Z" />
+    </group>
+    <!-- Head base -->
+    <path
+        android:fillColor="#D4A373"
+        android:pathData="M26,48 A24,24 0 1,0 74,48 A24,24 0 1,0 26,48 Z" />
+    <!-- Forehead patch -->
+    <path
+        android:fillAlpha="0.55"
+        android:fillColor="#FAF0E4"
+        android:pathData="M39,36 A11,10 0 1,0 61,36 A11,10 0 1,0 39,36 Z" />
+    <!-- Snout / muzzle -->
+    <path
+        android:fillColor="#FAF0E4"
+        android:pathData="M36.5,56 A13.5,10.5 0 1,0 63.5,56 A13.5,10.5 0 1,0 36.5,56 Z" />
+    <!-- Eyes -->
+    <path
+        android:fillColor="#3B2618"
+        android:pathData="M36.3,45.5 A4.2,4.2 0 1,0 44.7,45.5 A4.2,4.2 0 1,0 36.3,45.5 Z" />
+    <path
+        android:fillColor="#3B2618"
+        android:pathData="M55.3,45.5 A4.2,4.2 0 1,0 63.7,45.5 A4.2,4.2 0 1,0 55.3,45.5 Z" />
+    <!-- Eye sparkles -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M37.6,44 A1.4,1.4 0 1,0 40.4,44 A1.4,1.4 0 1,0 37.6,44 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M56.6,44 A1.4,1.4 0 1,0 59.4,44 A1.4,1.4 0 1,0 56.6,44 Z" />
+    <!-- Soft blush cheeks -->
+    <path
+        android:fillAlpha="0.55"
+        android:fillColor="#E69A8D"
+        android:pathData="M30.8,52 A3.2,1.8 0 1,0 37.2,52 A3.2,1.8 0 1,0 30.8,52 Z" />
+    <path
+        android:fillAlpha="0.55"
+        android:fillColor="#E69A8D"
+        android:pathData="M62.8,52 A3.2,1.8 0 1,0 69.2,52 A3.2,1.8 0 1,0 62.8,52 Z" />
+    <!-- Nose -->
+    <path
+        android:fillColor="#3B2618"
+        android:pathData="M45.8,53 A4.2,3 0 1,0 54.2,53 A4.2,3 0 1,0 45.8,53 Z" />
+    <path
+        android:fillAlpha="0.6"
+        android:fillColor="#7D6A5C"
+        android:pathData="M47.4,52 A1.4,0.8 0 1,0 50.2,52 A1.4,0.8 0 1,0 47.4,52 Z" />
+    <!-- Smile -->
+    <path
+        android:pathData="M50,56V58.5M50,58.5C47.8,60.5 45.2,60 44,58.5M50,58.5C52.2,60.5 54.8,60 56,58.5"
+        android:strokeColor="#3B2618"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2" />
+    <!-- Collar & heart tag -->
+    <path
+        android:pathData="M35,72C40,76.5 60,76.5 65,72"
+        android:strokeColor="#7B434B"
+        android:strokeLineCap="round"
+        android:strokeWidth="5.5" />
+    <path
+        android:fillColor="#F2C94C"
+        android:pathData="M45.5,79 A4.5,4.5 0 1,0 54.5,79 A4.5,4.5 0 1,0 45.5,79 Z" />
+</vector>

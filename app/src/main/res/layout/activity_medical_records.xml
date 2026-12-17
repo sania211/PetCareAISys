@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#EADBC8"
+    android:background="#FAF6F0"
     android:fillViewport="true"
     android:clipToPadding="false">
 
@@ -52,7 +52,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="18dp"
-            android:background="@drawable/bg_medical_banner"
+            android:background="@drawable/bg_theme_hero"
             android:layout_marginBottom="20dp">
 
             <TextView
@@ -81,7 +81,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="18dp"
-            android:background="@drawable/bg_medical_card">
+            android:background="@drawable/bg_theme_card">
 
             <TextView
                 android:layout_width="match_parent"
@@ -114,7 +114,7 @@
                 android:id="@+id/spMedicalPet"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:background="@drawable/bg_medical_input"
+                android:background="@drawable/bg_theme_input"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
                 android:layout_marginBottom="16dp" />
@@ -140,7 +140,7 @@
                 android:textColor="#49352A"
                 android:textColorHint="#A58C79"
                 android:textSize="14sp"
-                android:background="@drawable/bg_medical_input"
+                android:background="@drawable/bg_theme_input"
                 android:layout_marginBottom="16dp" />
 
             <!-- Visit Date -->
@@ -166,7 +166,7 @@
                 android:textColor="#49352A"
                 android:textColorHint="#A58C79"
                 android:textSize="14sp"
-                android:background="@drawable/bg_medical_input"
+                android:background="@drawable/bg_theme_input"
                 android:layout_marginBottom="16dp" />
 
             <!-- Visit Reason -->
@@ -191,7 +191,7 @@
                 android:textColor="#49352A"
                 android:textColorHint="#A58C79"
                 android:textSize="14sp"
-                android:background="@drawable/bg_medical_input"
+                android:background="@drawable/bg_theme_input"
                 android:layout_marginBottom="16dp" />
 
             <!-- Diagnosis -->
@@ -216,7 +216,7 @@
                 android:textColor="#49352A"
                 android:textColorHint="#A58C79"
                 android:textSize="14sp"
-                android:background="@drawable/bg_medical_input"
+                android:background="@drawable/bg_theme_input"
                 android:layout_marginBottom="16dp" />
 
             <!-- Treatment -->
@@ -241,7 +241,7 @@
                 android:textColor="#49352A"
                 android:textColorHint="#A58C79"
                 android:textSize="14sp"
-                android:background="@drawable/bg_medical_input"
+                android:background="@drawable/bg_theme_input"
                 android:layout_marginBottom="20dp" />
 
             <!-- Save Button -->
@@ -254,7 +254,7 @@
                 android:textColor="#FFF8EF"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:background="@drawable/bg_medical_button"
+                android:background="@drawable/bg_theme_button"
                 android:stateListAnimator="@null" />
 
         </LinearLayout>
@@ -288,7 +288,7 @@
             android:textSize="14sp"
             android:gravity="center"
             android:padding="22dp"
-            android:background="@drawable/bg_medical_empty"
+            android:background="@drawable/bg_theme_empty"
             android:visibility="gone"
             android:layout_marginBottom="14dp" />
 

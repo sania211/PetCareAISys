@@ -41,13 +41,18 @@ class MedicineReminderActivity : AppCompatActivity() {
     private lateinit var tvTodayMedicines: TextView
     private lateinit var saveButton: Button
 
+    // Professional beige and brown card colors
     private val pastelColors = intArrayOf(
-        Color.rgb(239, 229, 250),
-        Color.rgb(250, 226, 237),
-        Color.rgb(226, 241, 235),
-        Color.rgb(250, 239, 215),
-        Color.rgb(235, 231, 248)
+        Color.rgb(233, 221, 202), // Warm Beige
+        Color.rgb(216, 197, 168), // Sand Beige
+        Color.rgb(239, 231, 218), // Soft Cream
+        Color.rgb(227, 214, 195), // Taupe Beige
+        Color.rgb(233, 221, 202)  // Warm Beige
     )
+
+    private val darkBrown = Color.rgb(73, 53, 42)
+    private val mutedBrown = Color.rgb(128, 103, 71)
+    private val labelBrown = Color.rgb(105, 84, 65)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -435,14 +440,14 @@ class MedicineReminderActivity : AppCompatActivity() {
                 val medicineTitle = TextView(this).apply {
                     text = name
                     textSize = 17f
-                    setTextColor(Color.rgb(73, 54, 83))
+                    setTextColor(darkBrown)
                     setTypeface(null, Typeface.BOLD)
                 }
 
                 val petTitle = TextView(this).apply {
                     text = "For $pet"
                     textSize = 12f
-                    setTextColor(Color.rgb(117, 98, 128))
+                    setTextColor(mutedBrown)
                     setPadding(0, dp(3), 0, 0)
                 }
 
@@ -463,7 +468,7 @@ class MedicineReminderActivity : AppCompatActivity() {
                     text = "REMINDER"
                     textSize = 9f
                     setTypeface(null, Typeface.BOLD)
-                    setTextColor(Color.rgb(103, 75, 119))
+                    setTextColor(mutedBrown)
                     setPadding(dp(9), dp(7), dp(9), dp(7))
                     background = roundedBackground(
                         Color.WHITE,
@@ -490,7 +495,7 @@ class MedicineReminderActivity : AppCompatActivity() {
                     text = "Edit"
                     isAllCaps = false
                     textSize = 12f
-                    setTextColor(Color.rgb(83, 61, 104))
+                    setTextColor(mutedBrown)
                     background = roundedBackground(
                         Color.WHITE,
                         14
@@ -516,7 +521,7 @@ class MedicineReminderActivity : AppCompatActivity() {
                     textSize = 12f
                     setTextColor(Color.WHITE)
                     background = roundedBackground(
-                        Color.rgb(185, 105, 133),
+                        mutedBrown,
                         14
                     )
                     setPadding(dp(15), 0, dp(15), 0)
@@ -574,13 +579,13 @@ class MedicineReminderActivity : AppCompatActivity() {
         val labelView = TextView(this).apply {
             text = label
             textSize = 12f
-            setTextColor(Color.rgb(105, 84, 115))
+            setTextColor(labelBrown)
         }
 
         val valueView = TextView(this).apply {
             text = value
             textSize = 12f
-            setTextColor(Color.rgb(73, 54, 83))
+            setTextColor(darkBrown)
             setTypeface(null, Typeface.BOLD)
             gravity = Gravity.END
         }

@@ -149,7 +149,7 @@ class PetExpenseActivity : AppCompatActivity() {
     }
 
     private fun saveExpense() {
-        val uid = auth.currentUser?.uid
+        val uid = SessionManager.getUid(this)
 
         if (uid == null) {
             Toast.makeText(
@@ -236,7 +236,7 @@ class PetExpenseActivity : AppCompatActivity() {
     }
 
     private fun loadExpenses() {
-        val uid = auth.currentUser?.uid
+        val uid = SessionManager.getUid(this)
 
         if (uid == null) {
             tvExpenseEmpty.visibility = View.VISIBLE
@@ -632,7 +632,7 @@ class PetExpenseActivity : AppCompatActivity() {
     }
 
     private fun deleteExpense(documentId: String) {
-        val uid = auth.currentUser?.uid ?: return
+        val uid = SessionManager.getUid(this) ?: return
 
         db.collection("users")
             .document(uid)

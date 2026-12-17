@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#EADBC8"
+    android:background="#FAF6F0"
     android:fillViewport="true"
     android:scrollbars="none">
 
@@ -32,7 +32,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:background="@drawable/bg_feeding_banner"
+            android:background="@drawable/bg_theme_hero"
+            android:elevation="3dp"
             android:gravity="center"
             android:padding="17dp"
             android:text="Good food, happy tummy, healthy paws! 🐾"
@@ -46,7 +47,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
             android:text="Feeding Schedule"
-            android:textColor="#49352A"
+            android:fontFamily="serif"
+            android:textColor="#3B2618"
             android:textSize="27sp"
             android:textStyle="bold" />
 
@@ -55,7 +57,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            android:background="@drawable/bg_feeding_card"
+            android:background="@drawable/bg_theme_card"
+            android:elevation="2dp"
             android:orientation="vertical"
             android:padding="20dp">
 
@@ -91,7 +94,7 @@
                 android:layout_height="52dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="16dp"
-                android:background="@drawable/bg_feeding_input"
+                android:background="@drawable/bg_theme_input"
                 android:hint="Enter pet name"
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
@@ -115,7 +118,7 @@
                 android:layout_height="52dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="16dp"
-                android:background="@drawable/bg_feeding_input"
+                android:background="@drawable/bg_theme_input"
                 android:hint="Breakfast, Lunch, Dinner"
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
@@ -139,7 +142,7 @@
                 android:layout_height="52dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="16dp"
-                android:background="@drawable/bg_feeding_input"
+                android:background="@drawable/bg_theme_input"
                 android:hint="e.g. Chicken, Dry Food"
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
@@ -163,7 +166,7 @@
                 android:layout_height="52dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="18dp"
-                android:background="@drawable/bg_feeding_input"
+                android:background="@drawable/bg_theme_input"
                 android:hint="e.g. 1 cup, 200 grams"
                 android:inputType="text"
                 android:paddingStart="14dp"
@@ -188,11 +191,11 @@
                 android:layout_height="54dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="20dp"
-                android:background="@drawable/bg_feeding_time_button"
+                android:background="@drawable/bg_theme_button_secondary"
                 android:backgroundTint="@null"
                 android:text="Select Meal Time"
                 android:textAllCaps="false"
-                android:textColor="#49352A"
+                android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 
             <!-- SAVE BUTTON -->
@@ -200,7 +203,7 @@
                 android:id="@+id/btnSaveMeal"
                 android:layout_width="match_parent"
                 android:layout_height="55dp"
-                android:background="@drawable/bg_feeding_button"
+                android:background="@drawable/bg_theme_button"
                 android:backgroundTint="@null"
                 android:text="Save Feeding Schedule"
                 android:textAllCaps="false"
@@ -216,7 +219,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:text="MY FEEDING SCHEDULES"
-            android:textColor="#49352A"
+            android:fontFamily="serif"
+            android:textColor="#3B2618"
             android:textSize="19sp"
             android:textStyle="bold" />
 
@@ -225,7 +229,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:background="@drawable/bg_feeding_empty"
+            android:background="@drawable/bg_theme_empty"
             android:gravity="center"
             android:padding="22dp"
             android:text="No feeding schedules yet. Add your first meal!"

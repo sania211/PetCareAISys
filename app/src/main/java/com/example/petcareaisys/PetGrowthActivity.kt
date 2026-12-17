@@ -277,7 +277,7 @@ class PetGrowthActivity : AppCompatActivity() {
             return
         }
 
-        val uid = auth.currentUser?.uid
+        val uid = SessionManager.getUid(this)
         if (uid == null) {
             Toast.makeText(this, "Please login again", Toast.LENGTH_LONG).show()
             return
@@ -348,7 +348,7 @@ class PetGrowthActivity : AppCompatActivity() {
     }
 
     private fun loadGrowthRecords() {
-        val uid = auth.currentUser?.uid ?: return
+        val uid = SessionManager.getUid(this) ?: return
 
         db.collection("users").document(uid)
             .collection("pet_weight_records")
@@ -379,7 +379,8 @@ class PetGrowthActivity : AppCompatActivity() {
 
                 val documents = snapshot.documents
                 val grouped = documents.groupBy {
-                    it.getString("petName")?.trim()?.ifEmpty { "Pet" } ?: "Pet"
+                    it.getString("petName")?.trim()?.ifEmpty { "Pet" }
+                        ?.lowercase(Locale.getDefault()) ?: "pet"
                 }
 
                 val firstPetRecords = grouped.values.firstOrNull().orEmpty()
@@ -427,8 +428,9 @@ class PetGrowthActivity : AppCompatActivity() {
                     )
                 }
 
-                val summary = grouped.map { (petName, petRecords) ->
+                val summary = grouped.map { (_, petRecords) ->
                     val latestRecord = petRecords.last()
+                    val petName = latestRecord.getString("petName")?.trim()?.ifEmpty { "Pet" } ?: "Pet"
                     val weight = readMeasurement(latestRecord, "weightKg")
                     val dob = latestRecord.getLong("dobMillis") ?: 0L
                     val age = if (dob > 0) calculateAge(dob) else "Not provided"
@@ -443,19 +445,18 @@ class PetGrowthActivity : AppCompatActivity() {
 
                 addSectionHeading("🌱  Growth Overview")
 
-                grouped.forEach { (petName, petRecords) ->
-                    addGrowthStatusCard(petName, petRecords)
+                grouped.forEach { (_, petRecords) ->
+                    val displayName = petRecords.last().getString("petName")?.trim()?.ifEmpty { "Pet" } ?: "Pet"
+                    addGrowthStatusCard(displayName, petRecords)
                 }
 
-                val chartPetName = grouped.keys.firstOrNull()
-                val chartRecords = if (chartPetName != null) {
-                    grouped[chartPetName].orEmpty().mapNotNull { document ->
-                        val weight = readMeasurement(document, "weightKg")
-                        val date = document.getLong("dateMillis")
-                        if (weight > 0 && date != null) Pair(date, weight) else null
-                    }
-                } else {
-                    emptyList()
+                val chartPetKey = grouped.keys.firstOrNull()
+                val chartPetRecords = if (chartPetKey != null) grouped[chartPetKey].orEmpty() else emptyList()
+                val chartPetName = chartPetRecords.lastOrNull()?.getString("petName")?.trim()?.ifEmpty { "Pet" } ?: "Pet"
+                val chartRecords = chartPetRecords.mapNotNull { document ->
+                    val weight = readMeasurement(document, "weightKg")
+                    val date = document.getLong("dateMillis")
+                    if (weight > 0 && date != null) Pair(date, weight) else null
                 }
 
                 growthChart.setWeightPoints(chartRecords)

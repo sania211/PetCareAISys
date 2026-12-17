@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#EADBC8"
+    android:background="#FAF6F0"
     android:fillViewport="true">
 
     <LinearLayout
@@ -55,7 +55,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/bg_vaccination_banner"
+            android:background="@drawable/bg_theme_hero"
             android:padding="21dp"
             android:layout_marginBottom="22dp">
 
@@ -91,7 +91,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/bg_vaccination_card"
+            android:background="@drawable/bg_theme_card"
             android:padding="21dp"
             android:elevation="3dp"
             android:layout_marginBottom="25dp">
@@ -127,7 +127,7 @@
                 android:id="@+id/spVaccinationPet"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:background="@drawable/bg_vaccination_input"
+                android:background="@drawable/bg_theme_input"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
                 android:layout_marginBottom="17dp"/>
@@ -146,7 +146,7 @@
                 android:id="@+id/etVaccineName"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:background="@drawable/bg_vaccination_input"
+                android:background="@drawable/bg_theme_input"
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
                 android:hint="e.g. Rabies Vaccine"
@@ -170,7 +170,7 @@
                 android:id="@+id/etVaccinationDate"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:background="@drawable/bg_vaccination_input"
+                android:background="@drawable/bg_theme_input"
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
                 android:hint="Choose vaccination date"
@@ -195,7 +195,7 @@
                 android:id="@+id/etNextVaccinationDate"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:background="@drawable/bg_vaccination_input"
+                android:background="@drawable/bg_theme_input"
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
                 android:hint="Choose next vaccination date"
@@ -220,7 +220,7 @@
                 android:id="@+id/etVaccinationVetName"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:background="@drawable/bg_vaccination_input"
+                android:background="@drawable/bg_theme_input"
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
                 android:hint="Enter vet or doctor name"
@@ -238,7 +238,7 @@
                 android:textColor="#FFFFFF"
                 android:textStyle="bold"
                 android:textSize="15sp"
-                android:background="@drawable/bg_vaccination_button"
+                android:background="@drawable/bg_theme_button"
                 android:backgroundTint="@null"
                 android:elevation="2dp"/>
 

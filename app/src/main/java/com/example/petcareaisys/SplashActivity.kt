@@ -14,7 +14,12 @@ class SplashActivity : AppCompatActivity() {
     private val handler = Handler(Looper.getMainLooper())
 
     private val navigateRunnable = Runnable {
-        startActivity(Intent(this, LoginActivity::class.java))
+        val destination = if (SessionManager.isLoggedIn(this)) {
+            DashboardActivity::class.java
+        } else {
+            LoginActivity::class.java
+        }
+        startActivity(Intent(this, destination))
         finish()
     }
 

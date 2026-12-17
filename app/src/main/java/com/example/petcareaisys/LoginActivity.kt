@@ -1,7 +1,10 @@
 
 package com.example.petcareaisys
 
+import android.content.Context
 import android.content.Intent
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.os.Bundle
 import android.util.Patterns
 import android.widget.Button
@@ -62,39 +65,48 @@ class LoginActivity : AppCompatActivity() {
                 else -> {
                     btnLogin.isEnabled = false
 
-                    auth.signInWithEmailAndPassword(email, password)
-                        .addOnCompleteListener(this) { task ->
+                    if (isInternetAvailable()) {
+                        auth.signInWithEmailAndPassword(email, password)
+                            .addOnCompleteListener(this) { task ->
+                                if (task.isSuccessful) {
+                                    val user = auth.currentUser
+                                    if (user != null) {
+                                        val displayName = user.displayName ?: email.substringBefore("@")
+                                        LocalAuthDbHelper(this)
+                                            .saveOrUpdateUser(user.uid, displayName, email, password)
+                                        SessionManager.saveSession(this, user.uid, email, displayName)
+                                    }
 
-                            if (task.isSuccessful) {
+                                    Toast.makeText(
+                                        this,
+                                        "Login successful!",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
 
-                                Toast.makeText(
-                                    this,
-                                    "Login successful!",
-                                    Toast.LENGTH_SHORT
-                                ).show()
-
-                                val intent = Intent(
-                                    this,
-                                    DashboardActivity::class.java
-                                )
-                                intent.flags =
-                                    Intent.FLAG_ACTIVITY_NEW_TASK or
-                                            Intent.FLAG_ACTIVITY_CLEAR_TASK
-
-                                startActivity(intent)
-                                finish()
-
-                            } else {
-                                btnLogin.isEnabled = true
-
-                                Toast.makeText(
-                                    this,
-                                    task.exception?.localizedMessage
-                                        ?: "Login failed",
-                                    Toast.LENGTH_LONG
-                                ).show()
+                                    navigateToDashboard()
+                                } else {
+                                    // Fallback to local SQLite if offline/network error
+                                    if (!tryOfflineLogin(email, password)) {
+                                        btnLogin.isEnabled = true
+                                        Toast.makeText(
+                                            this,
+                                            task.exception?.localizedMessage
+                                                ?: "Login failed",
+                                            Toast.LENGTH_LONG
+                                        ).show()
+                                    }
+                                }
                             }
+                    } else {
+                        if (!tryOfflineLogin(email, password)) {
+                            btnLogin.isEnabled = true
+                            Toast.makeText(
+                                this,
+                                "No internet. Offline login requires an account previously created or logged in on this device.",
+                                Toast.LENGTH_LONG
+                            ).show()
                         }
+                    }
                 }
             }
         }
@@ -102,5 +114,32 @@ class LoginActivity : AppCompatActivity() {
         tvCreateAccount.setOnClickListener {
             startActivity(Intent(this, SignupActivity::class.java))
         }
+    }
+
+    private fun tryOfflineLogin(email: String, password: String): Boolean {
+        val localUser = LocalAuthDbHelper(this).verifyUser(email, password) ?: return false
+        SessionManager.saveSession(this, localUser.uid, localUser.email, localUser.name)
+        Toast.makeText(
+            this,
+            "Logged in offline!",
+            Toast.LENGTH_SHORT
+        ).show()
+        navigateToDashboard()
+        return true
+    }
+
+    private fun navigateToDashboard() {
+        val intent = Intent(this, DashboardActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
+        finish()
+    }
+
+    private fun isInternetAvailable(): Boolean {
+        val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val network = cm.activeNetwork ?: return false
+        val caps = cm.getNetworkCapabilities(network) ?: return false
+        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
     }
 }
